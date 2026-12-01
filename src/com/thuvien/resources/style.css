@@ -33,7 +33,7 @@
     -fx-border-light: #E5E7EB;
     
     /* Font Base */
-    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-font-family: 'Segoe UI';
     -fx-font-size: 14px;
 }
 
@@ -66,7 +66,7 @@
 }
 
 .sidebar-title {
-    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-font-family: 'Segoe UI';
     -fx-font-weight: 800;
     -fx-font-size: 24px;
     -fx-text-fill: -fx-text-sidebar;
@@ -74,10 +74,13 @@
 }
 
 .sidebar-divider {
-    -fx-background-color: rgba(245, 245, 245, 0.35);
-    -fx-pref-height: 1px;
-    -fx-max-height: 1px;
-    -fx-margin: 8px 0;
+    -fx-background-color: transparent;
+    -fx-padding: 8px 0;
+}
+
+.sidebar-divider .line {
+    -fx-border-color: rgba(245, 245, 245, 0.35);
+    -fx-border-width: 1px 0 0 0;
 }
 
 .sidebar-menu-container {
@@ -89,14 +92,13 @@
 .sidebar-menu-btn {
     -fx-background-color: transparent;
     -fx-text-fill: -fx-text-sidebar;
-    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-font-family: 'Segoe UI';
     -fx-font-size: 16px;
     -fx-font-weight: 500;
     -fx-alignment: center-left;
     -fx-padding: 12px 16px;
     -fx-background-radius: 8px;
     -fx-cursor: hand;
-    -fx-max-width: infinity;
 }
 
 .sidebar-menu-btn:hover {
@@ -141,14 +143,14 @@
 }
 
 .user-profile-name {
-    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-font-family: 'Segoe UI';
     -fx-font-weight: 600;
     -fx-font-size: 16px;
     -fx-text-fill: -fx-text-sidebar;
 }
 
 .user-profile-role {
-    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-font-family: 'Segoe UI';
     -fx-font-weight: 400;
     -fx-font-size: 12px;
     -fx-text-fill: rgba(245, 245, 245, 0.8);
@@ -164,7 +166,6 @@
     -fx-padding: 10px 16px;
     -fx-background-radius: 8px;
     -fx-cursor: hand;
-    -fx-max-width: infinity;
 }
 
 .logout-btn:hover {
@@ -190,7 +191,7 @@
 .header-back-btn {
     -fx-background-color: transparent;
     -fx-text-fill: -fx-primary-color;
-    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-font-family: 'Segoe UI';
     -fx-font-size: 18px;
     -fx-font-weight: 600;
     -fx-cursor: hand;
@@ -222,7 +223,7 @@
     -fx-min-width: 320px;
     -fx-pref-width: 580px;
     -fx-padding: 8px 18px;
-    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-font-family: 'Segoe UI';
     -fx-font-size: 15px;
     -fx-prompt-text-fill: -fx-text-placeholder;
     -fx-text-fill: #1F2937;
@@ -241,7 +242,7 @@
 }
 
 .header-brand-title {
-    -fx-font-family: 'Inter', 'Segoe UI', sans-serif;
+    -fx-font-family: 'Segoe UI';
     -fx-font-style: italic;
     -fx-font-weight: 700;
     -fx-font-size: 22px;
@@ -271,4 +272,86 @@
     -fx-text-fill: #03543F;
     -fx-font-size: 11px;
     -fx-font-weight: 600;
+}
+
+/* --- 6. CUSTOM COMPONENT CLASSES (HeaderView & SidebarView) --- */
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-sidebar;
+    -fx-font-family: 'Segoe UI';
+    -fx-font-size: 16px;
+    -fx-font-weight: 500;
+    -fx-alignment: center-left;
+    -fx-padding: 12px 16px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.menu-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-text-fill: #FFFFFF;
+}
+
+.menu-btn:pressed {
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+}
+
+.menu-btn-active {
+    -fx-background-color: rgba(255, 255, 255, 0.28);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: 700;
+}
+
+.user-box {
+    -fx-background-color: -fx-bg-user-card;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 16px;
+    -fx-alignment: center-left;
+}
+
+.user-avatar {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 999px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-alignment: center;
+    -fx-font-weight: 700;
+    -fx-font-size: 16px;
+    -fx-text-fill: -fx-primary-color;
+}
+
+.user-name {
+    -fx-font-family: 'Segoe UI';
+    -fx-font-weight: 600;
+    -fx-font-size: 16px;
+    -fx-text-fill: -fx-text-sidebar;
+}
+
+.search-field {
+    -fx-background-color: -fx-bg-search;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-border-color: transparent;
+    -fx-border-width: 1.5px;
+    -fx-padding: 8px 18px;
+    -fx-font-family: 'Segoe UI';
+    -fx-font-size: 15px;
+    -fx-prompt-text-fill: -fx-text-placeholder;
+    -fx-text-fill: #1F2937;
+}
+
+.search-field:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: -fx-primary-color;
+    -fx-effect: dropshadow(three-pass-box, rgba(14, 101, 200, 0.25), 6, 0, 0, 0);
+}
+
+.header-brand-text {
+    -fx-font-family: 'Segoe UI';
+    -fx-font-style: italic;
+    -fx-font-weight: 700;
+    -fx-font-size: 20px;
+    -fx-text-fill: -fx-text-dark;
 }

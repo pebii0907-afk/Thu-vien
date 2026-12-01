@@ -1,6 +1,5 @@
 package com.thuvien.view;
 
-import com.thuvien.view.components.FooterView;
 import com.thuvien.view.components.HeaderView;
 import com.thuvien.view.components.SidebarView;
 import com.thuvien.view.pages.TrangChuView;
@@ -16,14 +15,12 @@ import java.net.URL;
  * - LEFT: SidebarView (Thanh điều hướng cố định)
  * - TOP (phía phải Sidebar): HeaderView (Thanh tiêu đề, tìm kiếm, logo)
  * - CENTER: contentArea (Vùng nội dung động cho các trang view/pages/)
- * - BOTTOM (phía phải Sidebar): FooterView (Thanh trạng thái hệ thống)
  */
 public class MainView extends BorderPane {
 
     // Các thành phần cố định (Persistent Components)
     private SidebarView sidebarView;
     private HeaderView headerView;
-    private FooterView footerView;
 
     // Vùng chứa nội dung trang động (Dynamic Content Container)
     private StackPane contentArea;
@@ -52,15 +49,6 @@ public class MainView extends BorderPane {
         contentArea = new StackPane();
         contentArea.getStyleClass().add("content-area");
 
-        // Nạp trang mặc định (TrangChuView)
-        TrangChuView defaultPage = new TrangChuView();
-        contentArea.getChildren().add(defaultPage);
-        rightContainer.setCenter(contentArea);
-
-        // 2.3 Footer ở chân trang
-        footerView = new FooterView();
-        rightContainer.setBottom(footerView);
-
         // Đặt rightContainer vào vùng CENTER của MainView
         this.setCenter(rightContainer);
     }
@@ -85,7 +73,9 @@ public class MainView extends BorderPane {
     }
 
     /**
-     * Thay đổi trang hiển thị tại vùng dynamic content mà không tải lại toàn bộ khung
+     * Thay đổi trang hiển thị tại vùng dynamic content mà không tải lại toàn bộ
+     * khung
+     * 
      * @param page View trang chức năng mới (kế thừa Node)
      */
     public void setView(Node page) {
@@ -105,10 +95,6 @@ public class MainView extends BorderPane {
 
     public HeaderView getHeaderView() {
         return headerView;
-    }
-
-    public FooterView getFooterView() {
-        return footerView;
     }
 
     public StackPane getContentArea() {
