@@ -3,12 +3,25 @@ package com.thuvien.view.pages;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.*;
+import javafx.scene.effect.BlurType;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 /**
- * TrangChuView - Trang giao diện Dashboard mặc định tại vùng CENTER
- * Tuân thủ hệ lưới 8px và token thẩm mỹ
+ * TrangChuView - Trang giao diện Dashboard mặc định tại vùng CENTER (100%
+ * JavaFX thuần, không CSS)
  */
 public class TrangChuView extends VBox {
 
@@ -20,17 +33,18 @@ public class TrangChuView extends VBox {
     }
 
     private void initUI() {
-        this.getStyleClass().add("content-area");
         this.setSpacing(24);
         this.setPadding(new Insets(24));
 
         // 1. Banner chào mừng
         VBox welcomeBox = new VBox(8);
         lblWelcome = new Label("Chào mừng trở lại, User 1234! 👋");
-        lblWelcome.setStyle("-fx-font-size: 24px; -fx-font-weight: 800; -fx-text-fill: #1F2937;");
+        lblWelcome.setFont(Font.font("System", FontWeight.EXTRA_BOLD, 24));
+        lblWelcome.setTextFill(Color.web("#1F2937"));
 
         lblSubTitle = new Label("Hệ thống quản lý thư viện - Tổng quan hoạt động hôm nay");
-        lblSubTitle.setStyle("-fx-font-size: 14px; -fx-text-fill: #6B7280;");
+        lblSubTitle.setFont(Font.font("System", FontWeight.NORMAL, 14));
+        lblSubTitle.setTextFill(Color.web("#6B7280"));
 
         welcomeBox.getChildren().addAll(lblWelcome, lblSubTitle);
 
@@ -42,20 +56,28 @@ public class TrangChuView extends VBox {
                 createStatCard("📚 Tổng số sách", "12,450", "+120 trong tháng", "#0E65C8"),
                 createStatCard("👥 Độc giả hoạt động", "1,820", "+45 thành viên mới", "#10B981"),
                 createStatCard("🔄 Lượt mượn hiện tại", "342", "28 phiếu mới hôm nay", "#F59E0B"),
-                createStatCard("⚠️ Sách quá hạn", "18", "Cần gửi thông báo", "#EF4444")
-        );
+                createStatCard("⚠️ Sách quá hạn", "18", "Cần gửi thông báo", "#EF4444"));
 
-        // 3. Vùng placeholder hướng dẫn nghiệp vụ
+        // 3. Vùng hướng dẫn nghiệp vụ
         VBox guideBox = new VBox(12);
-        guideBox.setStyle("-fx-background-color: #F9FAFB; -fx-background-radius: 12px; -fx-padding: 24px; -fx-border-color: #E5E7EB; -fx-border-radius: 12px;");
+        guideBox.setPadding(new Insets(24));
+        guideBox.setBackground(new Background(
+                new BackgroundFill(Color.web("#F9FAFB"), new CornerRadii(12), Insets.EMPTY)));
+        guideBox.setBorder(new Border(
+                new BorderStroke(Color.web("#E5E7EB"), BorderStrokeStyle.SOLID, new CornerRadii(12),
+                        new BorderWidths(1))));
 
         Label lblGuideTitle = new Label("📌 Hướng dẫn thao tác nhanh");
-        lblGuideTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #1F2937;");
+        lblGuideTitle.setFont(Font.font("System", FontWeight.BOLD, 16));
+        lblGuideTitle.setTextFill(Color.web("#1F2937"));
 
-        Label lblGuideDesc = new Label("• Chọn menu 'Quản lý sách' trên Sidebar để tra cứu, thêm mới hoặc cập nhật sách.\n"
-                + "• Chọn 'Quản lý mượn' hoặc 'Trả sách' để lập phiếu mượn/trả.\n"
-                + "• Sử dụng thanh tìm kiếm phía trên Header để lọc nhanh thông tin độc giả hoặc tài liệu.");
-        lblGuideDesc.setStyle("-fx-font-size: 14px; -fx-text-fill: #4B5563; -fx-line-spacing: 6px;");
+        Label lblGuideDesc = new Label(
+                "• Chọn menu 'Quản lý sách' trên Sidebar để tra cứu, thêm mới hoặc cập nhật sách.\n"
+                        + "• Chọn 'Quản lý mượn' hoặc 'Trả sách' để lập phiếu mượn/trả.\n"
+                        + "• Sử dụng thanh tìm kiếm phía trên Header để lọc nhanh thông tin độc giả hoặc tài liệu.");
+        lblGuideDesc.setFont(Font.font("System", FontWeight.NORMAL, 14));
+        lblGuideDesc.setTextFill(Color.web("#4B5563"));
+        lblGuideDesc.setLineSpacing(6);
 
         guideBox.getChildren().addAll(lblGuideTitle, lblGuideDesc);
 
@@ -64,29 +86,44 @@ public class TrangChuView extends VBox {
 
     private VBox createStatCard(String title, String value, String subText, String accentColor) {
         VBox card = new VBox(8);
-        card.setStyle(String.format(
-                "-fx-background-color: #FFFFFF; "
-                + "-fx-background-radius: 12px; "
-                + "-fx-padding: 18px 20px; "
-                + "-fx-border-color: #E5E7EB; "
-                + "-fx-border-width: 1px; "
-                + "-fx-border-radius: 12px; "
-                + "-fx-border-left-color: %s; "
-                + "-fx-border-left-width: 4px; "
-                + "-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 8, 0, 0, 2);",
-                accentColor
-        ));
+        card.setPadding(new Insets(18, 20, 18, 20));
         card.setPrefWidth(260);
         HBox.setHgrow(card, Priority.ALWAYS);
 
+        // Màu nền trắng, bo góc 12px
+        card.setBackground(new Background(
+                new BackgroundFill(Color.web("#FFFFFF"), new CornerRadii(12), Insets.EMPTY)));
+
+        // Viền ngoài #E5E7EB dày 1px, riêng cạnh trái màu accentColor dày 4px
+        Color borderGrey = Color.web("#E5E7EB");
+        Color borderLeft = Color.web(accentColor);
+        card.setBorder(new Border(new BorderStroke(
+                borderGrey, borderGrey, borderGrey, borderLeft,
+                BorderStrokeStyle.SOLID, BorderStrokeStyle.SOLID, BorderStrokeStyle.SOLID, BorderStrokeStyle.SOLID,
+                new CornerRadii(12),
+                new BorderWidths(1, 1, 1, 4),
+                Insets.EMPTY)));
+
+        // Hiệu ứng đổ bóng (thay thế -fx-effect: dropshadow)
+        DropShadow shadow = new DropShadow();
+        shadow.setBlurType(BlurType.THREE_PASS_BOX);
+        shadow.setColor(Color.rgb(0, 0, 0, 0.04));
+        shadow.setRadius(8);
+        shadow.setOffsetX(0);
+        shadow.setOffsetY(2);
+        card.setEffect(shadow);
+
         Label lblCardTitle = new Label(title);
-        lblCardTitle.setStyle("-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #6B7280;");
+        lblCardTitle.setFont(Font.font("System", FontWeight.SEMI_BOLD, 13));
+        lblCardTitle.setTextFill(Color.web("#6B7280"));
 
         Label lblCardValue = new Label(value);
-        lblCardValue.setStyle("-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #111827;");
+        lblCardValue.setFont(Font.font("System", FontWeight.EXTRA_BOLD, 26));
+        lblCardValue.setTextFill(Color.web("#111827"));
 
         Label lblCardSub = new Label(subText);
-        lblCardSub.setStyle("-fx-font-size: 12px; -fx-text-fill: #9CA3AF;");
+        lblCardSub.setFont(Font.font("System", FontWeight.NORMAL, 12));
+        lblCardSub.setTextFill(Color.web("#9CA3AF"));
 
         card.getChildren().addAll(lblCardTitle, lblCardValue, lblCardSub);
         return card;

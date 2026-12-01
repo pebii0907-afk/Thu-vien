@@ -2,15 +2,17 @@ package com.thuvien.view;
 
 import com.thuvien.view.components.HeaderView;
 import com.thuvien.view.components.SidebarView;
-import com.thuvien.view.pages.TrangChuView;
+import javafx.geometry.Insets;
 import javafx.scene.Node;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.StackPane;
-
-import java.net.URL;
+import javafx.scene.paint.Color;
 
 /**
- * MainView - Khung Dashboard chính của ứng dụng
+ * MainView - Khung Dashboard chính của ứng dụng (JavaFX thuần, không dùng CSS)
  * Tuân thủ kiến trúc Single-Window Dashboard (BorderPane)
  * - LEFT: SidebarView (Thanh điều hướng cố định)
  * - TOP (phía phải Sidebar): HeaderView (Thanh tiêu đề, tìm kiếm, logo)
@@ -27,18 +29,21 @@ public class MainView extends BorderPane {
 
     public MainView() {
         initUI();
-        loadStyles();
     }
 
     private void initUI() {
-        this.getStyleClass().add("main-view");
+        // Kích thước mặc định của khung chính
         this.setPrefSize(1440, 900);
+
+        // Màu nền tổng thể cho MainView (xám nhạt #F4F6F9)
+        this.setBackground(new Background(
+                new BackgroundFill(Color.web("#F4F6F9"), CornerRadii.EMPTY, Insets.EMPTY)));
 
         // 1. Khởi tạo Sidebar bên trái
         sidebarView = new SidebarView();
         this.setLeft(sidebarView);
 
-        // 2. Khung bên phải chứa Header, Content và Footer
+        // 2. Khung bên phải chứa Header và Content
         BorderPane rightContainer = new BorderPane();
 
         // 2.1 Header ở phía trên
@@ -47,35 +52,24 @@ public class MainView extends BorderPane {
 
         // 2.2 Vùng nội dung động ở giữa (StackPane)
         contentArea = new StackPane();
-        contentArea.getStyleClass().add("content-area");
+        contentArea.setPadding(new Insets(20)); // Khoảng đệm 20px các cạnh
+        contentArea.setBackground(new Background(
+                new BackgroundFill(Color.WHITE, new CornerRadii(8), Insets.EMPTY)));
+
+        // Tạo khoảng cách viền ngoài cho vùng contentArea so với Header và mép cửa sổ
+        BorderPane.setMargin(contentArea, new Insets(15));
+
+        // Gắn contentArea vào vùng CENTER của rightContainer
+        rightContainer.setCenter(contentArea);
 
         // Đặt rightContainer vào vùng CENTER của MainView
         this.setCenter(rightContainer);
     }
 
     /**
-     * Nạp file style.css chuẩn của JavaFX
-     */
-    private void loadStyles() {
-        try {
-            // Thử nạp từ /com/thuvien/resources/style.css
-            URL cssUrl = getClass().getResource("/com/thuvien/resources/style.css");
-            if (cssUrl == null) {
-                // Thử nạp từ /resources/style.css
-                cssUrl = getClass().getResource("/resources/style.css");
-            }
-            if (cssUrl != null) {
-                this.getStylesheets().add(cssUrl.toExternalForm());
-            }
-        } catch (Exception e) {
-            System.err.println("Không thể nạp file style.css: " + e.getMessage());
-        }
-    }
-
-    /**
      * Thay đổi trang hiển thị tại vùng dynamic content mà không tải lại toàn bộ
      * khung
-     * 
+     *
      * @param page View trang chức năng mới (kế thừa Node)
      */
     public void setView(Node page) {
