@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="MainApp" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.thuvien.main.MainApp" />
+    <module name="Thu-vien" />
+    <option name="VM_PARAMETERS" value="--module-path &quot;C:\Do_An\Java\javafx-sdk-27\lib&quot; --add-modules javafx.controls,javafx.fxml" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
+
