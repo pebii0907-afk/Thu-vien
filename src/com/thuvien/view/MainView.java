@@ -2,6 +2,11 @@ package com.thuvien.view;
 
 import com.thuvien.view.components.HeaderView;
 import com.thuvien.view.components.SidebarView;
+import com.thuvien.view.pages.TrangChuView;
+import com.thuvien.view.pages.khachhang.IndexKhachHangView;
+import com.thuvien.view.pages.khachhang.SuaKhachHangView;
+import com.thuvien.view.pages.khachhang.ThemKhachHangView;
+import com.thuvien.view.pages.khachhang.XoaKhachHangView;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.layout.Background;
@@ -26,6 +31,7 @@ public class MainView extends BorderPane {
 
     // Vùng chứa nội dung trang động (Dynamic Content Container)
     private StackPane contentArea;
+    private IndexKhachHangView indexKhachHangView;
 
     public MainView() {
         initUI();
@@ -64,6 +70,55 @@ public class MainView extends BorderPane {
 
         // Đặt rightContainer vào vùng CENTER của MainView
         this.setCenter(rightContainer);
+
+        // 3. Gắn điều hướng mặc định cho các nút trên Sidebar
+        bindSidebarNavigation();
+    }
+
+    /**
+     * Kết nối sự kiện chuyển trang giữa SidebarView và các trang trong contentArea
+     */
+    private void bindSidebarNavigation() {
+        sidebarView.getBtnTrangChu().setOnAction(e -> {
+            sidebarView.setActiveButton(sidebarView.getBtnTrangChu());
+            setView(new TrangChuView());
+        });
+
+        sidebarView.getBtnQuanLyKH().setOnAction(e -> {
+            sidebarView.setActiveButton(sidebarView.getBtnQuanLyKH());
+            showIndexKhachHang();
+        });
+    }
+
+    public void showIndexKhachHang() {
+        if (indexKhachHangView == null) {
+            indexKhachHangView = new IndexKhachHangView();
+            indexKhachHangView.getBtnThemKhachHang().setOnAction(e -> showThemKhachHang());
+            indexKhachHangView.getBtnSuaKhachHang().setOnAction(e -> showSuaKhachHang());
+            indexKhachHangView.getBtnXoaKhachHang().setOnAction(e -> showXoaKhachHang());
+        }
+        setView(indexKhachHangView);
+    }
+
+    public void showThemKhachHang() {
+        ThemKhachHangView themView = new ThemKhachHangView();
+        themView.getBtnQuayLai().setOnAction(e -> showIndexKhachHang());
+        themView.getBtnHuy().setOnAction(e -> showIndexKhachHang());
+        setView(themView);
+    }
+
+    public void showSuaKhachHang() {
+        SuaKhachHangView suaView = new SuaKhachHangView();
+        suaView.getBtnQuayLai().setOnAction(e -> showIndexKhachHang());
+        suaView.getBtnHuy().setOnAction(e -> showIndexKhachHang());
+        setView(suaView);
+    }
+
+    public void showXoaKhachHang() {
+        XoaKhachHangView xoaView = new XoaKhachHangView();
+        xoaView.getBtnQuayLai().setOnAction(e -> showIndexKhachHang());
+        xoaView.getBtnHuy().setOnAction(e -> showIndexKhachHang());
+        setView(xoaView);
     }
 
     /**
