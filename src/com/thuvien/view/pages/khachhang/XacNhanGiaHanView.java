@@ -69,6 +69,15 @@ public class XacNhanGiaHanView extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        Pane root = createContent();
+
+        Scene scene = new Scene(root, 1465, 920);
+        primaryStage.setTitle("Thư viện - Xác nhận gia hạn");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public Pane createContent() {
         Pane root = new Pane();
         root.setPrefSize(1465, 920);
         root.setStyle("-fx-background-color: #FFFFFF;");
@@ -213,10 +222,7 @@ public class XacNhanGiaHanView extends Application {
                 confirmButton
         );
 
-        Scene scene = new Scene(root, 1465, 920);
-        primaryStage.setTitle("Thư viện - Xác nhận gia hạn");
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        return root;
     }
 
     private Text createStyledText(String content, double size, FontWeight weight, FontPosture posture, String hexColor, boolean underline) {

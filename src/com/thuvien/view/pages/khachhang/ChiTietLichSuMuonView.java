@@ -22,6 +22,15 @@ public class ChiTietLichSuMuonView extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        Pane root = createContent();
+
+        Scene scene = new Scene(root, 1465, 970);
+        primaryStage.setTitle("Quản lý mượn / Gia hạn sách - JavaFX");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public Pane createContent() {
         Pane root = new Pane();
         root.setPrefSize(1465, 970);
         root.setStyle("-fx-background-color: #FFFFFF;");
@@ -209,10 +218,7 @@ public class ChiTietLichSuMuonView extends Application {
             rect43, btnAddToList, lblPhone
         );
 
-        Scene scene = new Scene(root, 1465, 970);
-        primaryStage.setTitle("Quản lý mượn / Gia hạn sách - JavaFX");
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        return root;
     }
 
     private Rectangle createRect(double x, double y, double w, double h, double radius, String hexColor, double opacity) {

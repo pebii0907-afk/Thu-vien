@@ -3,7 +3,16 @@ package com.thuvien.view;
 import com.thuvien.view.components.HeaderView;
 import com.thuvien.view.components.SidebarView;
 import com.thuvien.view.pages.TrangChuView;
+import com.thuvien.view.pages.khachhang.ChiTietLichSuMuonView;
+import com.thuvien.view.pages.khachhang.ChiTietTreHanView;
 import com.thuvien.view.pages.khachhang.GiaHanView;
+import com.thuvien.view.pages.khachhang.LichSuMuaView;
+import com.thuvien.view.pages.khachhang.LichSuMuonView;
+import com.thuvien.view.pages.khachhang.MuaSachView;
+import com.thuvien.view.pages.khachhang.TrangChuKhachHangView;
+import com.thuvien.view.pages.khachhang.TreHanView;
+import com.thuvien.view.pages.khachhang.XacNhanGiaHanView;
+import com.thuvien.view.pages.khachhang.XacNhanMuaSachView;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.layout.Background;
@@ -29,6 +38,16 @@ public class MainView extends BorderPane {
     // Vùng chứa nội dung trang động (Dynamic Content Container)
     private StackPane contentArea;
     private GiaHanView indexKhachHangView;
+    private TrangChuKhachHangView trangChuKhachHangView;
+    private MuaSachView muaSachView;
+    private LichSuMuaView lichSuMuaView;
+    private XacNhanMuaSachView xacNhanMuaSachView;
+    private GiaHanView giaHanView;
+    private LichSuMuonView lichSuMuonView;
+    private ChiTietLichSuMuonView chiTietLichSuMuonView;
+    private TreHanView treHanView;
+    private ChiTietTreHanView chiTietTreHanView;
+    private XacNhanGiaHanView xacNhanGiaHanView;
 
     public MainView() {
         initUI();
@@ -81,9 +100,24 @@ public class MainView extends BorderPane {
             setView(new TrangChuView());
         });
 
+        sidebarView.getBtnMuaSach().setOnAction(e -> {
+            sidebarView.setActiveButton(sidebarView.getBtnMuaSach());
+            showMuaSach();
+        });
+
+        sidebarView.getBtnQuanLyMuon().setOnAction(e -> {
+            sidebarView.setActiveButton(sidebarView.getBtnQuanLyMuon());
+            showTreHan();
+        });
+
         sidebarView.getBtnQuanLyKH().setOnAction(e -> {
             sidebarView.setActiveButton(sidebarView.getBtnQuanLyKH());
             showIndexKhachHang();
+        });
+
+        sidebarView.getBtnGiaHan().setOnAction(e -> {
+            sidebarView.setActiveButton(sidebarView.getBtnGiaHan());
+            showGiaHan();
         });
     }
 
@@ -92,6 +126,76 @@ public class MainView extends BorderPane {
             indexKhachHangView = new GiaHanView();
         }
         setView(indexKhachHangView.createContent());
+    }
+
+    public void showMuaSach() {
+        if (muaSachView == null) {
+            muaSachView = new MuaSachView();
+        }
+        setView(muaSachView.createContent());
+    }
+
+    public void showLichSuMua() {
+        if (lichSuMuaView == null) {
+            lichSuMuaView = new LichSuMuaView();
+        }
+        setView(lichSuMuaView.createContent());
+    }
+
+    public void showXacNhanMuaSach() {
+        if (xacNhanMuaSachView == null) {
+            xacNhanMuaSachView = new XacNhanMuaSachView();
+        }
+        setView(xacNhanMuaSachView.createContent());
+    }
+
+    public void showGiaHan() {
+        if (giaHanView == null) {
+            giaHanView = new GiaHanView();
+        }
+        setView(giaHanView.createContent());
+    }
+
+    public void showTrangChuKhachHang() {
+        if (trangChuKhachHangView == null) {
+            trangChuKhachHangView = new TrangChuKhachHangView();
+        }
+        setView(trangChuKhachHangView.createContent());
+    }
+
+    public void showLichSuMuon() {
+        if (lichSuMuonView == null) {
+            lichSuMuonView = new LichSuMuonView();
+        }
+        setView(lichSuMuonView.createContent());
+    }
+
+    public void showChiTietLichSuMuon() {
+        if (chiTietLichSuMuonView == null) {
+            chiTietLichSuMuonView = new ChiTietLichSuMuonView();
+        }
+        setView(chiTietLichSuMuonView.createContent());
+    }
+
+    public void showTreHan() {
+        if (treHanView == null) {
+            treHanView = new TreHanView();
+        }
+        setView(treHanView.createContent());
+    }
+
+    public void showChiTietTreHan() {
+        if (chiTietTreHanView == null) {
+            chiTietTreHanView = new ChiTietTreHanView();
+        }
+        setView(chiTietTreHanView.createContent());
+    }
+
+    public void showXacNhanGiaHan() {
+        if (xacNhanGiaHanView == null) {
+            xacNhanGiaHanView = new XacNhanGiaHanView();
+        }
+        setView(xacNhanGiaHanView.createContent());
     }
 
     /**

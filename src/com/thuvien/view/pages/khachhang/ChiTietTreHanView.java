@@ -61,6 +61,15 @@ public class ChiTietTreHanView extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        Pane root = createContent();
+
+        Scene scene = new Scene(root, 1465, 920);
+        primaryStage.setTitle("Chi tiết trễ hạn - JavaFX");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public Pane createContent() {
         Pane root = new Pane();
         root.setPrefSize(1465, 920);
         root.setStyle("-fx-background-color: #FFFFFF;");
@@ -216,10 +225,7 @@ public class ChiTietTreHanView extends Application {
 
         renderBorrowedBooks(root);
 
-        Scene scene = new Scene(root, 1465, 920);
-        primaryStage.setTitle("Chi tiết trễ hạn - JavaFX");
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        return root;
     }
 
     private void renderBorrowedBooks(Pane root) {
