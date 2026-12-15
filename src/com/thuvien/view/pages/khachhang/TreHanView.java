@@ -5,9 +5,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
@@ -21,46 +21,62 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class TreHanView extends Application {
 
-    public static class BorrowRow {
-        private final String customerCode;
+    public static class OverdueItem {
+        private final String ticketCode;
         private final String bookCode;
         private final String bookName;
         private final int quantity;
         private final String status;
+        private final String penaltyNote;
 
-        public BorrowRow(String customerCode, String bookCode, String bookName, int quantity, String status) {
-            this.customerCode = customerCode;
+        public OverdueItem(
+            String ticketCode,
+            String bookCode,
+            String bookName,
+            int quantity,
+            String status,
+            String penaltyNote
+        ) {
+            this.ticketCode = ticketCode;
             this.bookCode = bookCode;
             this.bookName = bookName;
             this.quantity = quantity;
             this.status = status;
+            this.penaltyNote = penaltyNote;
         }
 
-        public String getCustomerCode() { return customerCode; }
+        public String getTicketCode() { return ticketCode; }
         public String getBookCode() { return bookCode; }
         public String getBookName() { return bookName; }
         public int getQuantity() { return quantity; }
         public String getStatus() { return status; }
+        public String getPenaltyNote() { return penaltyNote; }
     }
 
-    private final ObservableList<BorrowRow> masterData = FXCollections.observableArrayList(
-        new BorrowRow("KH01", "S01", "Tin học đại cương", 10, "Trễ hạn"),
-        new BorrowRow("",     "S02", "Lập trình C++", 20, "Trễ hạn"),
-        new BorrowRow("KH02", "S03", "Giải tích 1", 10, "Trễ hạn"),
-        new BorrowRow("",     "S04", "Giải tích 2", 15, "Trễ hạn")
+    private final ObservableList<OverdueItem> masterData = FXCollections.observableArrayList(
+        new OverdueItem("PM001", "S01", "Tin học đại cương", 10, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
+        new OverdueItem("PM002", "S02", "Lập trình C++", 20, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
+        new OverdueItem("PM003", "S03", "Giải tích 1", 10, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
+        new OverdueItem("PM004", "S04", "Giải tích 2", 15, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày")
     );
 
-    private final List<javafx.scene.Node> dynamicRowNodes = new ArrayList<>();
+    private final List<Node> dynamicRowNodes = new ArrayList<>();
+    private Consumer<OverdueItem> onSelectOverdueBook;
+
+    public void setOnSelectOverdueBook(Consumer<OverdueItem> onSelectOverdueBook) {
+        this.onSelectOverdueBook = onSelectOverdueBook;
+    }
 
     @Override
     public void start(Stage primaryStage) {
         Pane root = createContent();
 
         Scene scene = new Scene(root, 1040, 730);
-        primaryStage.setTitle("Quản lý mượn / Trễ hạn - JavaFX");
+        primaryStage.setTitle("Trễ hạn - Khách hàng");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -91,45 +107,23 @@ public class TreHanView extends Application {
         lblHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
         lblHome.setUnderline(true);
 
-        // "Quản lý mượn"
-        Label lblBorrowMgmt = new Label("Quản lý mượn");
-        lblBorrowMgmt.setLayoutX(136);
-        lblBorrowMgmt.setLayoutY(54);
-        lblBorrowMgmt.setPrefSize(220, 24);
-        lblBorrowMgmt.setAlignment(Pos.CENTER_LEFT);
-        lblBorrowMgmt.setTextFill(Color.web("#1B4ECE"));
-        lblBorrowMgmt.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-
-        // Nút "+ Thêm phiếu"
-        Rectangle rect7 = createRect(816, 18, 200, 54, 8, "#EAEAEA", 1.0);
-        rect7.setStroke(Color.web("#0E65C8"));
-        rect7.setStrokeWidth(1);
-
-        Button btnAddSlip = new Button("+ Thêm phiếu");
-        btnAddSlip.setLayoutX(816);
-        btnAddSlip.setLayoutY(18);
-        btnAddSlip.setPrefSize(200, 54);
-        btnAddSlip.setAlignment(Pos.CENTER);
-        btnAddSlip.setTextFill(Color.BLACK);
-        btnAddSlip.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-        btnAddSlip.setUnderline(true);
-        btnAddSlip.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
-        btnAddSlip.setOnAction(e -> {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Thêm phiếu mượn");
-            alert.setHeaderText(null);
-            alert.setContentText("Mở form tạo phiếu mượn mới.");
-            alert.showAndWait();
-        });
+        // "Trễ hạn"
+        Label lblOverdueCrumb = new Label("Trễ hạn");
+        lblOverdueCrumb.setLayoutX(136);
+        lblOverdueCrumb.setLayoutY(54);
+        lblOverdueCrumb.setPrefSize(220, 24);
+        lblOverdueCrumb.setAlignment(Pos.CENTER_LEFT);
+        lblOverdueCrumb.setTextFill(Color.web("#1B4ECE"));
+        lblOverdueCrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
 
         // Khung danh sách chính
         Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
 
-        // "Danh sách"
-        Label lblListTitle = new Label("Danh sách");
+        // "Danh sách trễ hạn"
+        Label lblListTitle = new Label("Danh sách trễ hạn");
         lblListTitle.setLayoutX(36);
         lblListTitle.setLayoutY(108);
-        lblListTitle.setPrefSize(220, 42);
+        lblListTitle.setPrefSize(280, 42);
         lblListTitle.setAlignment(Pos.CENTER_LEFT);
         lblListTitle.setTextFill(Color.BLACK);
         lblListTitle.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 26));
@@ -138,11 +132,11 @@ public class TreHanView extends Application {
         // Ô tìm kiếm
         Rectangle rect9 = createRect(584, 108, 420, 42, 8, "#D9D9D9", 1.0);
         TextField txtSearch = new TextField();
-        txtSearch.setPromptText("Tìm kiếm");
+        txtSearch.setPromptText("Tìm kiếm mã phiếu, mã hoặc tên sách...");
         txtSearch.setLayoutX(584);
         txtSearch.setLayoutY(108);
         txtSearch.setPrefSize(420, 42);
-        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 16));
         txtSearch.setStyle(
             "-fx-background-color: transparent;" +
             "-fx-text-fill: #000000;" +
@@ -153,11 +147,11 @@ public class TreHanView extends Application {
         // Đường kẻ phân cách ngang dưới thanh tìm kiếm
         Line topDivider = createHLine(32, 164, 976, "#9A9393", 1.5);
 
-        // Tiêu đề các cột bảng
-        Label colCustomer = createHeaderLabel("Mã khách", 36, 184, 130);
-        Label colBookCode = createHeaderLabel("Mã sách", 166, 184, 150);
-        Label colBookName = createHeaderLabel("Tên sách", 316, 184, 330);
-        Label colQuantity = createHeaderLabel("Số lượng", 646, 184, 160);
+        // Tiêu đề các cột bảng (góc nhìn khách hàng: Mã phiếu | Mã sách | Tên sách | Số lượng | Trạng thái)
+        Label colTicket   = createHeaderLabel("Mã phiếu",  36,  184, 130);
+        Label colBookCode = createHeaderLabel("Mã sách",   166, 184, 150);
+        Label colBookName = createHeaderLabel("Tên sách",  316, 184, 330);
+        Label colQuantity = createHeaderLabel("Số lượng",  646, 184, 160);
         Label colStatus   = createHeaderLabel("Trạng thái", 806, 184, 198);
 
         // Các đường kẻ ngang
@@ -175,14 +169,14 @@ public class TreHanView extends Application {
         Line line11 = createVLine(646, 184, 460, "#D9D9D9", 1.5);
         Line line12 = createVLine(806, 184, 460, "#D9D9D9", 1.5);
 
-        FilteredList<BorrowRow> filteredData = new FilteredList<>(masterData, p -> true);
+        FilteredList<OverdueItem> filteredData = new FilteredList<>(masterData, p -> true);
         txtSearch.textProperty().addListener((obs, oldVal, newVal) -> {
             String keyword = newVal == null ? "" : newVal.trim().toLowerCase();
             filteredData.setPredicate(row -> {
                 if (keyword.isEmpty()) {
                     return true;
                 }
-                return row.getCustomerCode().toLowerCase().contains(keyword)
+                return row.getTicketCode().toLowerCase().contains(keyword)
                         || row.getBookCode().toLowerCase().contains(keyword)
                         || row.getBookName().toLowerCase().contains(keyword)
                         || row.getStatus().toLowerCase().contains(keyword);
@@ -191,9 +185,9 @@ public class TreHanView extends Application {
         });
 
         root.getChildren().addAll(
-            lblLibrary, lblHome, lblBorrowMgmt, rect7, btnAddSlip,
+            lblLibrary, lblHome, lblOverdueCrumb,
             rect8, lblListTitle, rect9, txtSearch, topDivider,
-            colCustomer, colBookCode, colBookName, colQuantity, colStatus,
+            colTicket, colBookCode, colBookName, colQuantity, colStatus,
             line1, line2, line3, line4, line5, line6, line8,
             line9, line10, line11, line12
         );
@@ -203,22 +197,33 @@ public class TreHanView extends Application {
         return root;
     }
 
-    private void renderRows(Pane root, ObservableList<BorrowRow> rows) {
+    private void renderRows(Pane root, ObservableList<OverdueItem> rows) {
         root.getChildren().removeAll(dynamicRowNodes);
         dynamicRowNodes.clear();
 
         int limit = Math.min(rows.size(), 7);
         for (int i = 0; i < limit; i++) {
-            BorrowRow row = rows.get(i);
+            OverdueItem row = rows.get(i);
             double rowY = 224 + i * 60;
 
-            Label lblCustomer = createCellLabel(row.getCustomerCode(), 36, rowY, 130, 56, Pos.CENTER);
+            Label lblTicket   = createCellLabel(row.getTicketCode(), 36, rowY, 130, 56, Pos.CENTER);
             Label lblBookCode = createCellLabel(row.getBookCode(), 166, rowY, 150, 56, Pos.CENTER);
-            Label lblBookName = createCellLabel(row.getBookName(), 316, rowY, 330, 56, Pos.CENTER_LEFT);
-            Label lblQty      = createCellLabel(String.valueOf(row.getQuantity()), 646, rowY, 160, 56, Pos.CENTER);
-            Label lblStatus   = createCellLabel(row.getStatus(), 806, rowY, 198, 56, Pos.CENTER);
 
-            dynamicRowNodes.add(lblCustomer);
+            Label lblBookName = createCellLabel(row.getBookName(), 316, rowY, 330, 56, Pos.CENTER_LEFT);
+            lblBookName.setTextFill(Color.web("#0E65C8"));
+            lblBookName.setUnderline(true);
+            lblBookName.setStyle("-fx-cursor: hand;");
+            lblBookName.setOnMouseEntered(e -> lblBookName.setTextFill(Color.web("#1B4ECE")));
+            lblBookName.setOnMouseExited(e -> lblBookName.setTextFill(Color.web("#0E65C8")));
+            lblBookName.setOnMouseClicked(e -> handleOverdueBookClick(row));
+
+            Label lblQty = createCellLabel(String.valueOf(row.getQuantity()), 646, rowY, 160, 56, Pos.CENTER);
+
+            Label lblStatus = createCellLabel(row.getStatus(), 806, rowY, 198, 56, Pos.CENTER);
+            lblStatus.setTextFill(Color.web("#DC2626"));
+            lblStatus.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+
+            dynamicRowNodes.add(lblTicket);
             dynamicRowNodes.add(lblBookCode);
             dynamicRowNodes.add(lblBookName);
             dynamicRowNodes.add(lblQty);
@@ -226,6 +231,23 @@ public class TreHanView extends Application {
         }
 
         root.getChildren().addAll(dynamicRowNodes);
+    }
+
+    private void handleOverdueBookClick(OverdueItem item) {
+        if (onSelectOverdueBook != null) {
+            onSelectOverdueBook.accept(item);
+        } else {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Cảnh báo sách trễ hạn");
+            alert.setHeaderText("Sách \"" + item.getBookName() + "\" (" + item.getBookCode() + ") đang trễ hạn");
+            alert.setContentText(
+                "Mã phiếu: " + item.getTicketCode() +
+                "\nTrạng thái: " + item.getStatus() +
+                "\nHạn chế áp dụng: Không còn quyền gia hạn trực tuyến hoặc mượn thêm sách mới cho đến khi hoàn tất trả sách/thanh toán phí phạt." +
+                "\nGhi chú: " + item.getPenaltyNote()
+            );
+            alert.showAndWait();
+        }
     }
 
     private Rectangle createRect(double x, double y, double w, double h, double radius, String hexColor, double opacity) {

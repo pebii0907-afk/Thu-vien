@@ -1,15 +1,18 @@
 package com.thuvien.view.pages.khachhang;
 
 import javafx.application.Application;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
@@ -20,8 +23,6 @@ import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 public class TrangChuKhachHangView extends Application {
@@ -78,7 +79,6 @@ public class TrangChuKhachHangView extends Application {
     );
 
     private final FilteredList<PersonalBorrowRecord> filteredRecords = new FilteredList<>(masterRecords, r -> true);
-    private final List<Node> dynamicRowNodes = new ArrayList<>();
 
     private TextField txtSearch;
     private Consumer<PersonalBorrowRecord> onSelectBookDetail;
@@ -123,10 +123,9 @@ public class TrangChuKhachHangView extends Application {
         btnHome.setUnderline(true);
         btnHome.setStyle("-fx-background-color: transparent; -fx-cursor: hand; -fx-padding: 0;");
 
-        // Khung nền bảng / nội dung
+        // Khung nền nội dung
         Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
 
-        // Khối nội dung chính bên trong card
         Pane frame5 = new Pane();
         frame5.setLayoutX(16);
         frame5.setLayoutY(94);
@@ -148,7 +147,7 @@ public class TrangChuKhachHangView extends Application {
         txtSearch.setLayoutY(14);
         txtSearch.setPrefSize(420, 42);
         txtSearch.setPromptText("Tìm kiếm theo mã, tên sách hoặc trạng thái...");
-        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 16));
+        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 15));
         txtSearch.setStyle(
             "-fx-background-color: transparent;" +
             "-fx-text-fill: #000000;" +
@@ -167,7 +166,6 @@ public class TrangChuKhachHangView extends Application {
                     || item.getDueDate().toLowerCase().contains(keyword)
                     || item.getStatus().toLowerCase().contains(keyword);
             });
-            renderTableRows(frame5);
         });
 
         Line topDivider = createLine(20, 68, 988, 68, "#9A9393", 1.5);
@@ -180,38 +178,15 @@ public class TrangChuKhachHangView extends Application {
         lblSectionPersonal.setTextFill(Color.BLACK);
         lblSectionPersonal.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 24));
 
-        // Tiêu đề các cột bảng (tổng chiều rộng 968px: 20..988)
-        Label colBookCode = createColumnHeader("Mã sách", 20, 126, 130);
-        Label colBookName = createColumnHeader("Tên sách", 150, 126, 278);
-        Label colBorrowDate = createColumnHeader("Ngày mượn", 428, 126, 180);
-        Label colDueDate = createColumnHeader("Hạn trả", 608, 126, 180);
-        Label colStatus = createColumnHeader("Trạng thái", 788, 126, 200);
-
-        // Các đường kẻ dọc phân cột
-        Line line34 = createLine(150, 126, 150, 594, "#D1D5DB", 1.2);
-        Line line35 = createLine(428, 126, 428, 594, "#D1D5DB", 1.2);
-        Line line36 = createLine(608, 126, 608, 594, "#D1D5DB", 1.2);
-        Line line37 = createLine(788, 126, 788, 594, "#D1D5DB", 1.2);
-
-        // Các đường kẻ ngang
-        Line line38 = createLine(20, 174, 988, 174, "#9A9393", 1.2);
-        Line line39 = createLine(20, 234, 988, 234, "#D1D5DB", 1.2);
-        Line line40 = createLine(20, 294, 988, 294, "#D1D5DB", 1.2);
-        Line line41 = createLine(20, 354, 988, 354, "#D1D5DB", 1.2);
-        Line line42 = createLine(20, 414, 988, 414, "#D1D5DB", 1.2);
-        Line line43 = createLine(20, 474, 988, 474, "#D1D5DB", 1.2);
-        Line line44 = createLine(20, 534, 988, 534, "#D1D5DB", 1.2);
-        Line line45 = createLine(20, 594, 988, 594, "#9A9393", 1.2);
+        TableView<PersonalBorrowRecord> table = createBorrowTable(frame5);
+        table.setLayoutX(20);
+        table.setLayoutY(126);
+        table.setPrefSize(968, 472);
 
         frame5.getChildren().addAll(
             lblSectionLibrary, rect9, txtSearch,
-            topDivider, lblSectionPersonal,
-            colBookCode, colBookName, colBorrowDate, colDueDate, colStatus,
-            line34, line35, line36, line37,
-            line38, line39, line40, line41, line42, line43, line44, line45
+            topDivider, lblSectionPersonal, table
         );
-
-        renderTableRows(frame5);
 
         root.getChildren().addAll(
             lblLibrary, btnHome, rect8, frame5
@@ -220,41 +195,98 @@ public class TrangChuKhachHangView extends Application {
         return root;
     }
 
-    private void renderTableRows(Pane frame5) {
-        frame5.getChildren().removeAll(dynamicRowNodes);
-        dynamicRowNodes.clear();
+    private TableView<PersonalBorrowRecord> createBorrowTable(Pane frame5) {
+        TableView<PersonalBorrowRecord> table = new TableView<>();
+        table.setItems(filteredRecords);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setFixedCellSize(46);
+        table.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #D9D9D9; -fx-background-radius: 8; -fx-border-radius: 8;");
 
-        double[] rowTops = {180, 240, 300, 360, 420, 480, 540};
-        int limit = Math.min(filteredRecords.size(), rowTops.length);
+        TableColumn<PersonalBorrowRecord, String> codeCol = new TableColumn<>("Mã sách");
+        codeCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBookCode()));
+        codeCol.setPrefWidth(120);
+        codeCol.setCellFactory(col -> createCenteredCell("#111827", FontWeight.MEDIUM));
 
-        for (int i = 0; i < limit; i++) {
-            PersonalBorrowRecord item = filteredRecords.get(i);
-            double baseY = rowTops[i];
-
-            Label lblCode = createCellLabel(item.getBookCode(), 28, baseY, 114);
-
-            Label lblName = createCellLabel(item.getBookName(), 158, baseY, 262);
-            lblName.setTextFill(Color.web("#0E65C8"));
-            lblName.setUnderline(true);
-            lblName.setStyle("-fx-cursor: hand;");
-            lblName.setOnMouseEntered(e -> lblName.setTextFill(Color.web("#1B4ECE")));
-            lblName.setOnMouseExited(e -> lblName.setTextFill(Color.web("#0E65C8")));
-            lblName.setOnMouseClicked(e -> handleBookClick(item, frame5));
-
-            Label lblBorrow = createCellLabel(item.getBorrowDate(), 436, baseY, 164);
-            Label lblDue = createCellLabel(item.getDueDate(), 616, baseY, 164);
-
-            Label lblStatus = createCellLabel(item.getStatus(), 796, baseY, 184);
-            if ("Trễ hạn".equalsIgnoreCase(item.getStatus())) {
-                lblStatus.setTextFill(Color.web("#DC2626"));
-            } else if ("Đã trả".equalsIgnoreCase(item.getStatus())) {
-                lblStatus.setTextFill(Color.web("#15803D"));
+        TableColumn<PersonalBorrowRecord, String> nameCol = new TableColumn<>("Tên sách");
+        nameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBookName()));
+        nameCol.setPrefWidth(318);
+        nameCol.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String name, boolean empty) {
+                super.updateItem(name, empty);
+                if (empty || name == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    setText(name);
+                    setAlignment(Pos.CENTER_LEFT);
+                    setTextFill(Color.web("#0E65C8"));
+                    setUnderline(true);
+                    setFont(Font.font("Inter", FontWeight.MEDIUM, 15));
+                    setStyle("-fx-cursor: hand;");
+                    setOnMouseClicked(e -> {
+                        PersonalBorrowRecord item = getTableView().getItems().get(getIndex());
+                        handleBookClick(item, frame5);
+                    });
+                }
             }
+        });
 
-            dynamicRowNodes.addAll(List.of(lblCode, lblName, lblBorrow, lblDue, lblStatus));
-        }
+        TableColumn<PersonalBorrowRecord, String> borrowCol = new TableColumn<>("Ngày mượn");
+        borrowCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBorrowDate()));
+        borrowCol.setPrefWidth(170);
+        borrowCol.setCellFactory(col -> createCenteredCell("#374151", FontWeight.NORMAL));
 
-        frame5.getChildren().addAll(dynamicRowNodes);
+        TableColumn<PersonalBorrowRecord, String> dueCol = new TableColumn<>("Hạn trả");
+        dueCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDueDate()));
+        dueCol.setPrefWidth(170);
+        dueCol.setCellFactory(col -> createCenteredCell("#374151", FontWeight.NORMAL));
+
+        TableColumn<PersonalBorrowRecord, String> statusCol = new TableColumn<>("Trạng thái");
+        statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
+        statusCol.setPrefWidth(190);
+        statusCol.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+                if (empty || status == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    setText(status);
+                    setAlignment(Pos.CENTER);
+                    setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 15));
+                    if ("Trễ hạn".equalsIgnoreCase(status)) {
+                        setTextFill(Color.web("#DC2626"));
+                    } else if ("Đã trả".equalsIgnoreCase(status)) {
+                        setTextFill(Color.web("#15803D"));
+                    } else {
+                        setTextFill(Color.web("#1B4ECE"));
+                    }
+                }
+            }
+        });
+
+        table.getColumns().addAll(codeCol, nameCol, borrowCol, dueCol, statusCol);
+        return table;
+    }
+
+    private TableCell<PersonalBorrowRecord, String> createCenteredCell(String colorHex, FontWeight weight) {
+        return new TableCell<>() {
+            @Override
+            protected void updateItem(String text, boolean empty) {
+                super.updateItem(text, empty);
+                if (empty || text == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    setText(text);
+                    setAlignment(Pos.CENTER);
+                    setTextFill(Color.web(colorHex));
+                    setFont(Font.font("Inter", weight, 15));
+                }
+            }
+        };
     }
 
     private void handleBookClick(PersonalBorrowRecord item, Pane frame5) {
@@ -289,28 +321,6 @@ public class TrangChuKhachHangView extends Application {
         line.setStroke(Color.web(hexColor));
         line.setStrokeWidth(strokeWidth);
         return line;
-    }
-
-    private Label createColumnHeader(String text, double x, double y, double width) {
-        Label lbl = new Label(text);
-        lbl.setLayoutX(x + 8);
-        lbl.setLayoutY(y);
-        lbl.setPrefSize(width - 16, 40);
-        lbl.setAlignment(Pos.CENTER_LEFT);
-        lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-        return lbl;
-    }
-
-    private Label createCellLabel(String text, double x, double y, double width) {
-        Label lbl = new Label(text);
-        lbl.setLayoutX(x);
-        lbl.setLayoutY(y);
-        lbl.setPrefSize(width, 48);
-        lbl.setAlignment(Pos.CENTER_LEFT);
-        lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.NORMAL, 18));
-        return lbl;
     }
 
     public static void main(String[] args) {

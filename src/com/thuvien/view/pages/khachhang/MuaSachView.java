@@ -18,6 +18,8 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
@@ -66,9 +68,14 @@ public class MuaSachView extends Application {
 
     private TextField txtSearch;
     private Consumer<XacNhanMuaSachView> onSelectBookToBuy;
+    private Runnable onOpenLichSuMua;
 
     public void setOnSelectBookToBuy(Consumer<XacNhanMuaSachView> onSelectBookToBuy) {
         this.onSelectBookToBuy = onSelectBookToBuy;
+    }
+
+    public void setOnOpenLichSuMua(Runnable onOpenLichSuMua) {
+        this.onOpenLichSuMua = onOpenLichSuMua;
     }
 
     @Override
@@ -87,7 +94,7 @@ public class MuaSachView extends Application {
         root.setMinSize(1040, 730);
         root.setStyle("-fx-background-color: #FFFFFF;");
 
-        // ================= TIÊU ĐỀ TRANG, TÌM KIẾM & NÚT + MUA SÁCH =================
+        // ================= TIÊU ĐỀ TRANG, TÌM KIẾM & NÚT LỊCH SỬ MUA =================
         Label lblPageTitle = new Label("Thư viện");
         lblPageTitle.setLayoutX(24);
         lblPageTitle.setLayoutY(10);
@@ -97,14 +104,19 @@ public class MuaSachView extends Application {
         lblPageTitle.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
         lblPageTitle.setUnderline(true);
 
-        Label lblBreadcrumb = new Label("Mua sách");
-        lblBreadcrumb.setLayoutX(24);
-        lblBreadcrumb.setLayoutY(54);
-        lblBreadcrumb.setPrefSize(180, 26);
-        lblBreadcrumb.setAlignment(Pos.CENTER_LEFT);
-        lblBreadcrumb.setTextFill(Color.web("#1B4ECE"));
-        lblBreadcrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-        lblBreadcrumb.setUnderline(true);
+        Text txtHomeCrumb = new Text("Trang chủ / ");
+        txtHomeCrumb.setFill(Color.web("#9A9393"));
+        txtHomeCrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+
+        Text txtBuyCrumb = new Text("Mua sách");
+        txtBuyCrumb.setFill(Color.web("#1B4ECE"));
+        txtBuyCrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        txtBuyCrumb.setUnderline(true);
+
+        TextFlow breadcrumbFlow = new TextFlow(txtHomeCrumb, txtBuyCrumb);
+        breadcrumbFlow.setLayoutX(24);
+        breadcrumbFlow.setLayoutY(54);
+        breadcrumbFlow.setPrefSize(260, 26);
 
         Rectangle rectSearchBg = createRect(360, 24, 420, 44, 10, "#E5E7EB", 1.0);
 
@@ -136,23 +148,21 @@ public class MuaSachView extends Application {
         rectAddBuy.setStroke(Color.web("#0E65C8"));
         rectAddBuy.setStrokeWidth(1.0);
 
-        Button btnAddBuy = new Button("+ Mua sách");
-        btnAddBuy.setLayoutX(816);
-        btnAddBuy.setLayoutY(18);
-        btnAddBuy.setPrefSize(200, 54);
-        btnAddBuy.setAlignment(Pos.CENTER);
-        btnAddBuy.setTextFill(Color.BLACK);
-        btnAddBuy.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-        btnAddBuy.setUnderline(true);
-        btnAddBuy.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
-        btnAddBuy.setOnAction(e -> {
-            int nextIndex = masterBooks.size() + 1;
-            masterBooks.add(new BookPurchaseItem(
-                String.format("S%02d", nextIndex),
-                "Sách mới " + nextIndex,
-                "50.000"
-            ));
-            renderBookRows(root);
+        Button btnHistoryBuy = new Button("Lịch sử mua");
+        btnHistoryBuy.setLayoutX(816);
+        btnHistoryBuy.setLayoutY(18);
+        btnHistoryBuy.setPrefSize(200, 54);
+        btnHistoryBuy.setAlignment(Pos.CENTER);
+        btnHistoryBuy.setTextFill(Color.BLACK);
+        btnHistoryBuy.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        btnHistoryBuy.setUnderline(true);
+        btnHistoryBuy.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
+        btnHistoryBuy.setOnAction(e -> {
+            if (onOpenLichSuMua != null) {
+                onOpenLichSuMua.run();
+            } else {
+                showInfo("Lịch sử mua", "Mở màn hình lịch sử mua sách.");
+            }
         });
 
         // ================= KHUNG BẢNG NỘI DUNG =================
@@ -178,7 +188,7 @@ public class MuaSachView extends Application {
         Label colPrice = createHeaderLabel("Giá tiền(đ)", 756, 122, 248, 32);
 
         root.getChildren().addAll(
-            lblPageTitle, lblBreadcrumb, rectSearchBg, txtSearch, rectAddBuy, btnAddBuy,
+            lblPageTitle, breadcrumbFlow, rectSearchBg, txtSearch, rectAddBuy, btnHistoryBuy,
             rectContentPanel,
             line21, line22,
             line24, line25, line26, line28, line27, line29, line30, line31,
