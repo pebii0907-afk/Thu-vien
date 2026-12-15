@@ -3,10 +3,7 @@ package com.thuvien.view;
 import com.thuvien.view.components.HeaderView;
 import com.thuvien.view.components.SidebarView;
 import com.thuvien.view.pages.TrangChuView;
-import com.thuvien.view.pages.khachhang.IndexKhachHangView;
-import com.thuvien.view.pages.khachhang.SuaKhachHangView;
-import com.thuvien.view.pages.khachhang.ThemKhachHangView;
-import com.thuvien.view.pages.khachhang.XoaKhachHangView;
+import com.thuvien.view.pages.khachhang.GiaHanView;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.layout.Background;
@@ -31,7 +28,7 @@ public class MainView extends BorderPane {
 
     // Vùng chứa nội dung trang động (Dynamic Content Container)
     private StackPane contentArea;
-    private IndexKhachHangView indexKhachHangView;
+    private GiaHanView indexKhachHangView;
 
     public MainView() {
         initUI();
@@ -92,33 +89,9 @@ public class MainView extends BorderPane {
 
     public void showIndexKhachHang() {
         if (indexKhachHangView == null) {
-            indexKhachHangView = new IndexKhachHangView();
-            indexKhachHangView.getBtnThemKhachHang().setOnAction(e -> showThemKhachHang());
-            indexKhachHangView.getBtnSuaKhachHang().setOnAction(e -> showSuaKhachHang());
-            indexKhachHangView.getBtnXoaKhachHang().setOnAction(e -> showXoaKhachHang());
+            indexKhachHangView = new GiaHanView();
         }
-        setView(indexKhachHangView);
-    }
-
-    public void showThemKhachHang() {
-        ThemKhachHangView themView = new ThemKhachHangView();
-        themView.getBtnQuayLai().setOnAction(e -> showIndexKhachHang());
-        themView.getBtnHuy().setOnAction(e -> showIndexKhachHang());
-        setView(themView);
-    }
-
-    public void showSuaKhachHang() {
-        SuaKhachHangView suaView = new SuaKhachHangView();
-        suaView.getBtnQuayLai().setOnAction(e -> showIndexKhachHang());
-        suaView.getBtnHuy().setOnAction(e -> showIndexKhachHang());
-        setView(suaView);
-    }
-
-    public void showXoaKhachHang() {
-        XoaKhachHangView xoaView = new XoaKhachHangView();
-        xoaView.getBtnQuayLai().setOnAction(e -> showIndexKhachHang());
-        xoaView.getBtnHuy().setOnAction(e -> showIndexKhachHang());
-        setView(xoaView);
+        setView(indexKhachHangView.createContent());
     }
 
     /**
