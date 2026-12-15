@@ -71,7 +71,7 @@ public class XacNhanGiaHanView extends Application {
     public void start(Stage primaryStage) {
         Pane root = createContent();
 
-        Scene scene = new Scene(root, 1465, 920);
+        Scene scene = new Scene(root, 1040, 730);
         primaryStage.setTitle("Thư viện - Xác nhận gia hạn");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -79,68 +79,62 @@ public class XacNhanGiaHanView extends Application {
 
     public Pane createContent() {
         Pane root = new Pane();
-        root.setPrefSize(1465, 920);
+        root.setPrefSize(1040, 730);
+        root.setMinSize(1040, 730);
         root.setStyle("-fx-background-color: #FFFFFF;");
 
-        // Khung nền chính (#D9D9D9, bo góc 16px)
-        Rectangle bgCard = new Rectangle(1451, 915);
-        bgCard.setArcWidth(32);
-        bgCard.setArcHeight(32);
-        bgCard.setFill(Color.web("#D9D9D9"));
-        bgCard.relocate(7, -3);
-
         // Tiêu đề "Thư viện"
-        Text titleText = createStyledText("Thư viện", 32, FontWeight.BOLD, FontPosture.ITALIC, "#1B4ECE", true);
-        titleText.relocate(361, 112);
+        Text titleText = createStyledText("Thư viện", 30, FontWeight.BOLD, FontPosture.ITALIC, "#1B4ECE", true);
+        titleText.relocate(24, 10);
 
         // Breadcrumb điều hướng
-        Text homeCrumb = createStyledText("Trang chủ /", 20, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#9A9393", true);
-        homeCrumb.relocate(386, 174);
+        Text homeCrumb = createStyledText("Trang chủ /", 18, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#9A9393", true);
+        homeCrumb.relocate(24, 54);
 
-        Text historyCrumb = createStyledText("Quản lý mượn / Lịch sử mượn sách /", 20, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
-        historyCrumb.relocate(504, 167);
+        Text historyCrumb = createStyledText("Quản lý mượn / Lịch sử mượn sách /", 18, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
+        historyCrumb.relocate(128, 54);
 
-        Text detailCrumb = createStyledText("Chi tiết / Gia hạn", 20, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
-        detailCrumb.relocate(842, 167);
+        Text detailCrumb = createStyledText("Chi tiết / Gia hạn", 18, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
+        detailCrumb.relocate(438, 54);
 
         // Khung nội dung chính (#F5F5F5, bo góc 8px)
-        Rectangle contentPanel = new Rectangle(1112, 688);
+        Rectangle contentPanel = new Rectangle(1008, 620);
         contentPanel.setArcWidth(16);
         contentPanel.setArcHeight(16);
         contentPanel.setFill(Color.web("#F5F5F5"));
-        contentPanel.relocate(324, 212);
+        contentPanel.relocate(16, 94);
 
         // Tiêu đề "Xác nhận gia hạn"
-        Text confirmTitle = createStyledText("Xác nhận gia hạn", 28, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#000000", false);
-        confirmTitle.relocate(368, 237);
+        Text confirmTitle = createStyledText("Xác nhận gia hạn", 26, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#000000", false);
+        confirmTitle.relocate(36, 112);
 
-        // Rectangle 9 + Ô nhập "Tìm kiếm"
+        // Ô nhập "Tìm kiếm"
         TextField searchField = new TextField();
         searchField.setPromptText("Tìm kiếm");
-        searchField.setPrefSize(458, 45);
-        searchField.setFont(Font.font(FONT_FAMILY, FontWeight.SEMI_BOLD, 20));
+        searchField.setPrefSize(420, 42);
+        searchField.setFont(Font.font(FONT_FAMILY, FontWeight.SEMI_BOLD, 18));
         searchField.setStyle(
                 "-fx-background-color: #D9D9D9;" +
                 "-fx-background-radius: 8;" +
                 "-fx-text-fill: #000000;" +
-                "-fx-prompt-text-fill: #9A9393;" +
+                "-fx-prompt-text-fill: #757575;" +
                 "-fx-padding: 0 14 0 14;"
         );
-        searchField.relocate(897, 245);
+        searchField.relocate(584, 108);
 
         // Đường phân cách ngang dưới header
-        Line topDivider = new Line(324, 298, 1436, 298);
+        Line topDivider = new Line(32, 164, 1008, 164);
         topDivider.setStroke(Color.web("#D9D9D9"));
         topDivider.setStrokeWidth(1.5);
 
         // Tiêu đề "Thông tin phiếu mượn"
-        Text ticketInfoTitle = createStyledText("Thông tin phiếu mượn", 28, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#000000", false);
-        ticketInfoTitle.relocate(347, 352);
+        Text ticketInfoTitle = createStyledText("Thông tin phiếu mượn", 24, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#000000", false);
+        ticketInfoTitle.relocate(36, 184);
 
         // Bảng "Thông tin phiếu mượn"
         TableView<BorrowTicketItem> ticketTable = createTicketTable();
-        ticketTable.setPrefSize(1075, 250);
-        ticketTable.relocate(347, 412);
+        ticketTable.setPrefSize(968, 360);
+        ticketTable.relocate(36, 228);
 
         // Lọc tìm kiếm theo mã phiếu hoặc tên sách
         ObservableList<BorrowTicketItem> masterData = ticketTable.getItems();
@@ -160,18 +154,18 @@ public class XacNhanGiaHanView extends Application {
             }
         });
 
-        // Rectangle 15: Nút "Hủy" (141x65 tại 993, 803)
+        // Nút "Hủy"
         Button cancelButton = new Button("Hủy");
-        cancelButton.setPrefSize(141, 65);
+        cancelButton.setPrefSize(140, 56);
         cancelButton.setAlignment(Pos.CENTER);
-        cancelButton.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 26));
+        cancelButton.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 22));
         cancelButton.setStyle(
-                "-fx-background-color: #D9D9D9;" +
+                "-fx-background-color: #9CA3AF;" +
                 "-fx-background-radius: 8;" +
                 "-fx-text-fill: #FFFFFF;" +
                 "-fx-cursor: hand;"
         );
-        cancelButton.relocate(993, 803);
+        cancelButton.relocate(626, 622);
         cancelButton.setOnAction(e -> {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Hủy thao tác");
@@ -180,18 +174,18 @@ public class XacNhanGiaHanView extends Application {
             alert.showAndWait();
         });
 
-        // Rectangle 14: Nút "Xác nhận" (238x65 tại 1145, 803, nền #2952BA)
+        // Nút "Xác nhận"
         Button confirmButton = new Button("Xác nhận");
-        confirmButton.setPrefSize(238, 65);
+        confirmButton.setPrefSize(218, 56);
         confirmButton.setAlignment(Pos.CENTER);
-        confirmButton.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 26));
+        confirmButton.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 22));
         confirmButton.setStyle(
                 "-fx-background-color: #2952BA;" +
                 "-fx-background-radius: 8;" +
                 "-fx-text-fill: #FFFFFF;" +
                 "-fx-cursor: hand;"
         );
-        confirmButton.relocate(1145, 803);
+        confirmButton.relocate(786, 622);
         confirmButton.setOnAction(e -> {
             String nextDate = LocalDate.now().plusDays(14).format(DATE_FORMAT);
             for (BorrowTicketItem item : masterData) {
@@ -207,7 +201,6 @@ public class XacNhanGiaHanView extends Application {
         });
 
         root.getChildren().addAll(
-                bgCard,
                 titleText,
                 homeCrumb,
                 historyCrumb,

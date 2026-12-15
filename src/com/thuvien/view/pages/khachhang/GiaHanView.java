@@ -6,7 +6,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -27,11 +26,13 @@ import javafx.stage.Stage;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.function.Consumer;
 
 public class GiaHanView extends Application {
 
     private static final String FONT_FAMILY = "Inter";
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final int EXTEND_DAYS = 14;
 
     public static class LoanItem {
         private final String ticketCode;
@@ -71,11 +72,17 @@ public class GiaHanView extends Application {
         }
     }
 
+    private Consumer<XacNhanGiaHanView> onOpenXacNhanGiaHan;
+
+    public void setOnOpenXacNhanGiaHan(Consumer<XacNhanGiaHanView> onOpenXacNhanGiaHan) {
+        this.onOpenXacNhanGiaHan = onOpenXacNhanGiaHan;
+    }
+
     @Override
     public void start(Stage primaryStage) {
         Pane root = createContent();
 
-        Scene scene = new Scene(root, 1465, 920);
+        Scene scene = new Scene(root, 1040, 730);
         primaryStage.setTitle("Thư viện - Gia hạn sách");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -83,78 +90,70 @@ public class GiaHanView extends Application {
 
     public Pane createContent() {
         Pane root = new Pane();
-        root.setPrefSize(1465, 920);
+        root.setPrefSize(1040, 730);
+        root.setMinSize(1040, 730);
         root.setStyle("-fx-background-color: #FFFFFF;");
 
-        // Rectangle 1: Khung nền chính (#D9D9D9, bo góc 16px)
-        Rectangle bgCard = new Rectangle(1451, 915);
-        bgCard.setArcWidth(32); // border-radius: 16px -> arcWidth/arcHeight = 32
-        bgCard.setArcHeight(32);
-        bgCard.setFill(Color.web("#D9D9D9"));
-        bgCard.relocate(7, -3);
+        // Tiêu đề "Thư viện"
+        Text titleText = createStyledText("Thư viện", 30, FontWeight.BOLD, FontPosture.ITALIC, "#1B4ECE", true);
+        titleText.relocate(24, 10);
 
-        // Tiêu đề "Thư viện" (in đậm, nghiêng, gạch chân, #1B4ECE)
-        Text titleText = createStyledText("Thư viện", 32, FontWeight.BOLD, FontPosture.ITALIC, "#1B4ECE", true);
-        titleText.relocate(361, 112);
+        // Breadcrumb
+        Text homeCrumb = createStyledText("Trang chủ /", 18, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#9A9393", true);
+        homeCrumb.relocate(24, 54);
 
-        // Breadcrumb: "Trang chủ /" (#9A9393, gạch chân)
-        Text homeCrumb = createStyledText("Trang chủ /", 20, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#9A9393", true);
-        homeCrumb.relocate(386, 174);
+        Text historyCrumb = createStyledText("Quản lý mượn / Lịch sử mượn sách /", 18, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
+        historyCrumb.relocate(128, 54);
 
-        // Breadcrumb: "Quản lý mượn / Lịch sử mượn sách /" (#1B4ECE)
-        Text historyCrumb = createStyledText("Quản lý mượn / Lịch sử mượn sách /", 20, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
-        historyCrumb.relocate(504, 167);
+        Text detailCrumb = createStyledText("Chi tiết / Gia hạn", 18, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
+        detailCrumb.relocate(438, 54);
 
-        // Breadcrumb: "Chi tiết / Gia hạn" (#1B4ECE)
-        Text detailCrumb = createStyledText("Chi tiết / Gia hạn", 20, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
-        detailCrumb.relocate(842, 167);
-
-        // Rectangle 8: Khung nội dung trắng xám nhạt (#F5F5F5, bo góc 8px)
-        Rectangle contentPanel = new Rectangle(1112, 688);
+        // Khung nội dung trắng xám nhạt (#F5F5F5, bo góc 8px)
+        Rectangle contentPanel = new Rectangle(1008, 620);
         contentPanel.setArcWidth(16);
         contentPanel.setArcHeight(16);
         contentPanel.setFill(Color.web("#F5F5F5"));
-        contentPanel.relocate(324, 212);
+        contentPanel.relocate(16, 94);
 
         // Tiêu đề tab "Gia hạn"
-        Text renewHeader = createStyledText("Gia hạn", 28, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#000000", false);
-        renewHeader.relocate(368, 237);
+        Text renewHeader = createStyledText("Gia hạn", 26, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#000000", false);
+        renewHeader.relocate(36, 112);
 
-        // Rectangle 9 + Ô nhập "Tìm kiếm"
+        // Ô nhập "Tìm kiếm"
         TextField searchField = new TextField();
         searchField.setPromptText("Tìm kiếm");
-        searchField.setPrefSize(458, 45);
-        searchField.setFont(Font.font(FONT_FAMILY, FontWeight.SEMI_BOLD, 20));
+        searchField.setPrefSize(420, 42);
+        searchField.setFont(Font.font(FONT_FAMILY, FontWeight.SEMI_BOLD, 18));
         searchField.setStyle(
                 "-fx-background-color: #D9D9D9;" +
                 "-fx-background-radius: 8;" +
                 "-fx-text-fill: #000000;" +
-                "-fx-prompt-text-fill: #9A9393;" +
+                "-fx-prompt-text-fill: #757575;" +
                 "-fx-padding: 0 14 0 14;"
         );
-        searchField.relocate(897, 245);
+        searchField.relocate(584, 108);
 
         // Đường phân cách ngang dưới thanh tìm kiếm / header
-        Line topDivider = new Line(324, 298, 1436, 298);
+        Line topDivider = new Line(32, 164, 1008, 164);
         topDivider.setStroke(Color.web("#D9D9D9"));
         topDivider.setStrokeWidth(1.5);
 
-        // Rectangle 38: Thẻ thống kê "Số sách đang mượn"
+        // Thẻ thống kê "Số sách đang mượn"
         VBox borrowedCard = createStatCard("Số sách đang mượn", "02");
-        borrowedCard.relocate(376, 337);
+        borrowedCard.relocate(36, 184);
 
-        // Rectangle 39: Thẻ thống kê "Số sách trễ hạn"
+        // Thẻ thống kê "Số sách trễ hạn"
         VBox overdueCard = createStatCard("Số sách trễ hạn", "00");
-        overdueCard.relocate(701, 339);
+        overdueCard.relocate(316, 184);
 
         // Tiêu đề "Danh sách sách cần gia hạn"
-        Text listTitle = createStyledText("Danh sách sách cần gia hạn", 35, FontWeight.BOLD, FontPosture.REGULAR, "#000000", false);
-        listTitle.relocate(355, 577);
+        Text listTitle = createStyledText("Danh sách sách cần gia hạn", 24, FontWeight.BOLD, FontPosture.REGULAR, "#000000", false);
+        listTitle.relocate(36, 362);
 
         // Bảng "Danh sách sách cần gia hạn"
-        TableView<LoanItem> tableView = createRenewalTable();
-        tableView.setPrefSize(1075, 225);
-        tableView.relocate(343, 675);
+        TableView<LoanItem> tableView = createRenewalTable(root);
+        tableView.setPrefSize(968, 290);
+        tableView.relocate(36, 404);
 
         // Lọc tìm kiếm theo mã phiếu hoặc tên sách
         ObservableList<LoanItem> masterData = tableView.getItems();
@@ -175,7 +174,6 @@ public class GiaHanView extends Application {
         });
 
         root.getChildren().addAll(
-                bgCard,
                 titleText,
                 homeCrumb,
                 historyCrumb,
@@ -202,28 +200,28 @@ public class GiaHanView extends Application {
     }
 
     private VBox createStatCard(String title, String value) {
-        VBox box = new VBox(12);
-        box.setPrefSize(283, 219);
+        VBox box = new VBox(10);
+        box.setPrefSize(250, 156);
         box.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
         box.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
         box.setAlignment(Pos.CENTER);
-        box.setStyle("-fx-background-color: #D9D9D9; -fx-padding: 16;");
+        box.setStyle("-fx-background-color: #D9D9D9; -fx-background-radius: 8; -fx-padding: 14;");
 
         Label titleLabel = new Label(title);
-        titleLabel.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 28));
+        titleLabel.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 22));
         titleLabel.setTextFill(Color.BLACK);
         titleLabel.setWrapText(true);
         titleLabel.setAlignment(Pos.CENTER);
 
         Label valueLabel = new Label(value);
-        valueLabel.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 34));
+        valueLabel.setFont(Font.font(FONT_FAMILY, FontWeight.BOLD, 32));
         valueLabel.setTextFill(Color.web("#1B4ECE"));
 
         box.getChildren().addAll(titleLabel, valueLabel);
         return box;
     }
 
-    private TableView<LoanItem> createRenewalTable() {
+    private TableView<LoanItem> createRenewalTable(Pane currentRoot) {
         TableView<LoanItem> table = new TableView<>();
         table.setStyle("-fx-background-color: transparent; -fx-border-color: #D9D9D9;");
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -253,20 +251,27 @@ public class GiaHanView extends Application {
                 renewBtn.setFont(Font.font(FONT_FAMILY, FontWeight.MEDIUM, 18));
                 renewBtn.setStyle(
                         "-fx-background-color: transparent;" +
-                        "-fx-text-fill: #000000;" +
+                        "-fx-text-fill: #0E65C8;" +
                         "-fx-underline: true;" +
                         "-fx-cursor: hand;"
                 );
+                renewBtn.setOnMouseEntered(e -> renewBtn.setStyle(
+                        "-fx-background-color: transparent;" +
+                        "-fx-text-fill: #1B4ECE;" +
+                        "-fx-underline: true;" +
+                        "-fx-cursor: hand;"
+                ));
+                renewBtn.setOnMouseExited(e -> renewBtn.setStyle(
+                        "-fx-background-color: transparent;" +
+                        "-fx-text-fill: #0E65C8;" +
+                        "-fx-underline: true;" +
+                        "-fx-cursor: hand;"
+                ));
                 renewBtn.setOnAction(event -> {
                     LoanItem item = getTableView().getItems().get(getIndex());
-                    String updatedDate = LocalDate.now().plusDays(14).format(DATE_FORMAT);
+                    String updatedDate = LocalDate.now().plusDays(EXTEND_DAYS).format(DATE_FORMAT);
                     item.setNewDueDate(updatedDate);
-
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Gia hạn thành công");
-                    alert.setHeaderText(null);
-                    alert.setContentText("Đã gia hạn sách \"" + item.getBookTitle() + "\" đến ngày " + updatedDate + ".");
-                    alert.showAndWait();
+                    openXacNhanGiaHan(item, currentRoot);
                 });
             }
 
@@ -284,7 +289,6 @@ public class GiaHanView extends Application {
 
         table.getColumns().addAll(codeCol, bookCol, oldDateCol, newDateCol, actionCol);
 
-        // Dữ liệu mẫu lấy từ các text có sẵn trong CSS
         ObservableList<LoanItem> items = FXCollections.observableArrayList(
                 new LoanItem("PM001", "Kinh tế chính trị Mác - Lênin", "XX/YY/VVVV", "XX/YY/VVVV"),
                 new LoanItem("PM002", "Chủ nghĩa xã hội khoa học", "XX/YY/VVVV", "XX/YY/VVVV"),
@@ -292,6 +296,20 @@ public class GiaHanView extends Application {
         );
         table.setItems(items);
         return table;
+    }
+
+    private void openXacNhanGiaHan(LoanItem item, Pane currentRoot) {
+        XacNhanGiaHanView confirmView = new XacNhanGiaHanView();
+
+        if (onOpenXacNhanGiaHan != null) {
+            onOpenXacNhanGiaHan.accept(confirmView);
+        } else if (currentRoot.getScene() != null && currentRoot.getScene().getRoot() instanceof Pane rootPane) {
+            if (rootPane.getChildren().size() == 1 && rootPane.getChildren().get(0) == currentRoot) {
+                rootPane.getChildren().setAll(confirmView.createContent());
+                return;
+            }
+            currentRoot.getChildren().setAll(confirmView.createContent());
+        }
     }
 
     public static void main(String[] args) {
