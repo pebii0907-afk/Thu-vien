@@ -57,15 +57,6 @@ public class TreHanView extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        Pane root = createContent();
-
-        Scene scene = new Scene(root, 1465, 920);
-        primaryStage.setTitle("Quản lý mượn / Trễ hạn - JavaFX");
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
-
-    public Pane createContent() {
         Pane root = new Pane();
         root.setPrefSize(1465, 920);
         root.setStyle("-fx-background-color: #FFFFFF;");
@@ -202,7 +193,10 @@ public class TreHanView extends Application {
 
         renderRows(root, filteredData);
 
-        return root;
+        Scene scene = new Scene(root, 1465, 920);
+        primaryStage.setTitle("Quản lý mượn / Trễ hạn - JavaFX");
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
 
     private void renderRows(Pane root, ObservableList<BorrowRow> rows) {
