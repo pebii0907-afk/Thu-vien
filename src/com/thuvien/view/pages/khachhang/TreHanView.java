@@ -59,7 +59,7 @@ public class TreHanView extends Application {
     public void start(Stage primaryStage) {
         Pane root = createContent();
 
-        Scene scene = new Scene(root, 1040, 730);
+        Scene scene = new Scene(root, 1465, 920);
         primaryStage.setTitle("Quản lý mượn / Trễ hạn - JavaFX");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -67,51 +67,53 @@ public class TreHanView extends Application {
 
     public Pane createContent() {
         Pane root = new Pane();
-        root.setPrefSize(1040, 730);
-        root.setMinSize(1040, 730);
+        root.setPrefSize(1465, 920);
         root.setStyle("-fx-background-color: #FFFFFF;");
+
+        // Rectangle 1: Khung nền lớn
+        Rectangle rect1 = createRect(7, -3, 1451, 915, 16, "#D9D9D9", 1.0);
 
         // "Thư viện"
         Label lblLibrary = new Label("Thư viện");
-        lblLibrary.setLayoutX(24);
-        lblLibrary.setLayoutY(10);
-        lblLibrary.setPrefSize(210, 44);
-        lblLibrary.setAlignment(Pos.CENTER_LEFT);
+        lblLibrary.setLayoutX(361);
+        lblLibrary.setLayoutY(112);
+        lblLibrary.setPrefSize(210, 55);
+        lblLibrary.setAlignment(Pos.CENTER);
         lblLibrary.setTextFill(Color.web("#1B4ECE"));
-        lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
+        lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 32));
         lblLibrary.setUnderline(true);
 
         // "Trang chủ /"
         Label lblHome = new Label("Trang chủ /");
-        lblHome.setLayoutX(24);
-        lblHome.setLayoutY(54);
-        lblHome.setPrefSize(112, 24);
+        lblHome.setLayoutX(317);
+        lblHome.setLayoutY(167);
+        lblHome.setPrefSize(160, 24);
         lblHome.setAlignment(Pos.CENTER_LEFT);
         lblHome.setTextFill(Color.web("#9A9393"));
-        lblHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        lblHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
         lblHome.setUnderline(true);
 
         // "Quản lý mượn"
         Label lblBorrowMgmt = new Label("Quản lý mượn");
-        lblBorrowMgmt.setLayoutX(136);
-        lblBorrowMgmt.setLayoutY(54);
-        lblBorrowMgmt.setPrefSize(220, 24);
+        lblBorrowMgmt.setLayoutX(407);
+        lblBorrowMgmt.setLayoutY(160);
+        lblBorrowMgmt.setPrefSize(239, 28);
         lblBorrowMgmt.setAlignment(Pos.CENTER_LEFT);
         lblBorrowMgmt.setTextFill(Color.web("#1B4ECE"));
-        lblBorrowMgmt.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        lblBorrowMgmt.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
 
-        // Nút "+ Thêm phiếu"
-        Rectangle rect7 = createRect(816, 18, 200, 54, 8, "#EAEAEA", 1.0);
+        // Rectangle 7 + Nút "+ Thêm phiếu"
+        Rectangle rect7 = createRect(1185, 143, 235, 67, 8, "#EAEAEA", 1.0);
         rect7.setStroke(Color.web("#0E65C8"));
         rect7.setStrokeWidth(1);
 
         Button btnAddSlip = new Button("+ Thêm phiếu");
-        btnAddSlip.setLayoutX(816);
-        btnAddSlip.setLayoutY(18);
-        btnAddSlip.setPrefSize(200, 54);
+        btnAddSlip.setLayoutX(1185);
+        btnAddSlip.setLayoutY(143);
+        btnAddSlip.setPrefSize(235, 67);
         btnAddSlip.setAlignment(Pos.CENTER);
         btnAddSlip.setTextFill(Color.BLACK);
-        btnAddSlip.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        btnAddSlip.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 24));
         btnAddSlip.setUnderline(true);
         btnAddSlip.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
         btnAddSlip.setOnAction(e -> {
@@ -122,58 +124,58 @@ public class TreHanView extends Application {
             alert.showAndWait();
         });
 
-        // Khung danh sách chính
-        Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
+        // Rectangle 8: Khung danh sách chính
+        Rectangle rect8 = createRect(338, 215, 1079, 686, 8, "#F5F5F5", 1.0);
 
         // "Danh sách"
         Label lblListTitle = new Label("Danh sách");
-        lblListTitle.setLayoutX(36);
-        lblListTitle.setLayoutY(108);
-        lblListTitle.setPrefSize(220, 42);
+        lblListTitle.setLayoutX(361);
+        lblListTitle.setLayoutY(233);
+        lblListTitle.setPrefSize(236, 65);
         lblListTitle.setAlignment(Pos.CENTER_LEFT);
         lblListTitle.setTextFill(Color.BLACK);
-        lblListTitle.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 26));
+        lblListTitle.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 28));
         lblListTitle.setUnderline(true);
 
-        // Ô tìm kiếm
-        Rectangle rect9 = createRect(584, 108, 420, 42, 8, "#D9D9D9", 1.0);
+        // Rectangle 9 + Ô tìm kiếm
+        Rectangle rect9 = createRect(897, 245, 458, 45, 8, "#D9D9D9", 1.0);
         TextField txtSearch = new TextField();
         txtSearch.setPromptText("Tìm kiếm");
-        txtSearch.setLayoutX(584);
-        txtSearch.setLayoutY(108);
-        txtSearch.setPrefSize(420, 42);
-        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        txtSearch.setLayoutX(897);
+        txtSearch.setLayoutY(245);
+        txtSearch.setPrefSize(458, 45);
+        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
         txtSearch.setStyle(
             "-fx-background-color: transparent;" +
             "-fx-text-fill: #000000;" +
-            "-fx-prompt-text-fill: #757575;" +
+            "-fx-prompt-text-fill: #9A9393;" +
             "-fx-padding: 0 12 0 12;"
         );
 
         // Đường kẻ phân cách ngang dưới thanh tìm kiếm
-        Line topDivider = createHLine(32, 164, 976, "#9A9393", 1.5);
+        Line topDivider = createHLine(338, 309, 1079, "#9A9393", 1.5);
 
         // Tiêu đề các cột bảng
-        Label colCustomer = createHeaderLabel("Mã khách", 36, 184, 130);
-        Label colBookCode = createHeaderLabel("Mã sách", 166, 184, 150);
-        Label colBookName = createHeaderLabel("Tên sách", 316, 184, 330);
-        Label colQuantity = createHeaderLabel("Số lượng", 646, 184, 160);
-        Label colStatus   = createHeaderLabel("Trạng thái", 806, 184, 198);
+        Label colCustomer = createHeaderLabel("Mã khách", 375, 343, 127);
+        Label colBookCode = createHeaderLabel("Mã sách", 484, 343, 193);
+        Label colBookName = createHeaderLabel("Tên sách", 750, 343, 240);
+        Label colQuantity = createHeaderLabel("Số lượng", 1014, 343, 159);
+        Label colStatus   = createHeaderLabel("Trạng thái", 1207, 343, 159);
 
-        // Các đường kẻ ngang
-        Line line1 = createHLine(36, 224, 968, "#D9D9D9", 1.5);
-        Line line2 = createHLine(36, 284, 968, "#D9D9D9", 1.5);
-        Line line3 = createHLine(36, 344, 968, "#D9D9D9", 1.5);
-        Line line4 = createHLine(36, 404, 968, "#D9D9D9", 1.5);
-        Line line5 = createHLine(36, 464, 968, "#D9D9D9", 1.5);
-        Line line6 = createHLine(36, 524, 968, "#D9D9D9", 1.5);
-        Line line8 = createHLine(36, 644, 968, "#D9D9D9", 1.5);
+        // Các đường kẻ ngang (Line 1 -> Line 6 và Line 8)
+        Line line1 = createHLine(376, 388, 1024, "#D9D9D9", 1.5);
+        Line line2 = createHLine(376, 444, 1024, "#D9D9D9", 1.5);
+        Line line3 = createHLine(375, 507, 1024, "#D9D9D9", 1.5);
+        Line line4 = createHLine(376, 570, 1024, "#D9D9D9", 1.5);
+        Line line5 = createHLine(376, 633, 1024, "#D9D9D9", 1.5);
+        Line line6 = createHLine(376, 696, 1024, "#D9D9D9", 1.5);
+        Line line8 = createHLine(376, 822, 1024, "#D9D9D9", 1.5);
 
-        // Các đường kẻ dọc phân cách cột
-        Line line9  = createVLine(166, 184, 460, "#D9D9D9", 1.5);
-        Line line10 = createVLine(316, 184, 460, "#D9D9D9", 1.5);
-        Line line11 = createVLine(646, 184, 460, "#D9D9D9", 1.5);
-        Line line12 = createVLine(806, 184, 460, "#D9D9D9", 1.5);
+        // Các đường kẻ dọc phân cách cột (Line 9 -> Line 12)
+        Line line9  = createVLine(509,  347, 566, "#D9D9D9", 1.5);
+        Line line10 = createVLine(692,  345, 566, "#D9D9D9", 1.5);
+        Line line11 = createVLine(995,  345, 566, "#D9D9D9", 1.5);
+        Line line12 = createVLine(1190, 345, 566, "#D9D9D9", 1.5);
 
         FilteredList<BorrowRow> filteredData = new FilteredList<>(masterData, p -> true);
         txtSearch.textProperty().addListener((obs, oldVal, newVal) -> {
@@ -191,7 +193,7 @@ public class TreHanView extends Application {
         });
 
         root.getChildren().addAll(
-            lblLibrary, lblHome, lblBorrowMgmt, rect7, btnAddSlip,
+            rect1, lblLibrary, lblHome, lblBorrowMgmt, rect7, btnAddSlip,
             rect8, lblListTitle, rect9, txtSearch, topDivider,
             colCustomer, colBookCode, colBookName, colQuantity, colStatus,
             line1, line2, line3, line4, line5, line6, line8,
@@ -207,16 +209,15 @@ public class TreHanView extends Application {
         root.getChildren().removeAll(dynamicRowNodes);
         dynamicRowNodes.clear();
 
-        int limit = Math.min(rows.size(), 7);
-        for (int i = 0; i < limit; i++) {
+        for (int i = 0; i < rows.size(); i++) {
             BorrowRow row = rows.get(i);
-            double rowY = 224 + i * 60;
+            double rowY = 388 + i * 60;
 
-            Label lblCustomer = createCellLabel(row.getCustomerCode(), 36, rowY, 130, 56, Pos.CENTER);
-            Label lblBookCode = createCellLabel(row.getBookCode(), 166, rowY, 150, 56, Pos.CENTER);
-            Label lblBookName = createCellLabel(row.getBookName(), 316, rowY, 330, 56, Pos.CENTER_LEFT);
-            Label lblQty      = createCellLabel(String.valueOf(row.getQuantity()), 646, rowY, 160, 56, Pos.CENTER);
-            Label lblStatus   = createCellLabel(row.getStatus(), 806, rowY, 198, 56, Pos.CENTER);
+            Label lblCustomer = createCellLabel(row.getCustomerCode(), 376, rowY, 133, 56, Pos.CENTER);
+            Label lblBookCode = createCellLabel(row.getBookCode(), 509, rowY, 183, 56, Pos.CENTER);
+            Label lblBookName = createCellLabel(row.getBookName(), 692, rowY, 303, 56, Pos.CENTER_LEFT);
+            Label lblQty      = createCellLabel(String.valueOf(row.getQuantity()), 995, rowY, 195, 56, Pos.CENTER);
+            Label lblStatus   = createCellLabel(row.getStatus(), 1190, rowY, 210, 56, Pos.CENTER);
 
             dynamicRowNodes.add(lblCustomer);
             dynamicRowNodes.add(lblBookCode);

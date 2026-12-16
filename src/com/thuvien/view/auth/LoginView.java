@@ -75,15 +75,13 @@ public class LoginView extends Pane {
         sloganBox.setLayoutX(48);
         sloganBox.setLayoutY(680);
         sloganBox.setPrefSize(690, 76);
-        sloganBox.setPadding(new Insets(0, 16, 0, 16));
         sloganBox.setStyle("-fx-background-color: #FFFFFF; -fx-background-radius: 16px;");
 
         Label lblSlogan = new Label("Quản lý thông minh – Kết nối tri thức");
-        lblSlogan.setAlignment(Pos.CENTER);
         lblSlogan.setStyle(
                 "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
                         "-fx-font-weight: bold;" +
-                        "-fx-font-size: 28px;" +
+                        "-fx-font-size: 32px;" +
                         "-fx-text-fill: #0A3887;");
         sloganBox.getChildren().add(lblSlogan);
 
@@ -135,7 +133,7 @@ public class LoginView extends Pane {
         txtUsername.setPromptText("Hãy nhập tài khoản");
         txtUsername.setLayoutX(780);
         txtUsername.setLayoutY(352);
-        txtUsername.setPrefSize(556, 61.5);
+        txtUsername.setPrefSize(547, 61.5);
         txtUsername.setPadding(new Insets(0, 20, 0, 24));
         txtUsername.setStyle(
                 "-fx-background-color: #D9D9D9;" +
@@ -165,7 +163,7 @@ public class LoginView extends Pane {
         txtPassword.setPromptText("Hãy nhập mật khẩu");
         txtPassword.setLayoutX(780);
         txtPassword.setLayoutY(480);
-        txtPassword.setPrefSize(556, 61);
+        txtPassword.setPrefSize(547, 61);
         txtPassword.setPadding(new Insets(0, 20, 0, 24));
         txtPassword.setStyle(
                 "-fx-background-color: #D9D9D9;" +
@@ -175,20 +173,9 @@ public class LoginView extends Pane {
                         "-fx-text-fill: #1E1E1E;" +
                         "-fx-prompt-text-fill: #4E4A4A;");
 
-        Label lblError = new Label("");
-        lblError.setLayoutX(780);
-        lblError.setLayoutY(562);
-        lblError.setPrefWidth(360);
-        lblError.setStyle(
-                "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
-                        "-fx-font-size: 16px;" +
-                        "-fx-text-fill: #E81313;");
-
         Hyperlink linkForgot = new Hyperlink("Quên mật khẩu ?");
-        linkForgot.setLayoutX(1150);
+        linkForgot.setLayoutX(1160);
         linkForgot.setLayoutY(562);
-        linkForgot.setPrefWidth(186);
-        linkForgot.setAlignment(Pos.CENTER_RIGHT);
         linkForgot.setStyle(
                 "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
                         "-fx-font-size: 20px;" +
@@ -208,35 +195,18 @@ public class LoginView extends Pane {
                         "-fx-text-fill: #FFFFFF;" +
                         "-fx-cursor: hand;");
 
-        // SỰ KIỆN ĐĂNG NHẬP: PHÂN NHÁNH KHÁCH HÀNG / ADMIN
+        // SỰ KIỆN ĐĂNG NHẬP -> CHUYỂN SANG MainView
         btnLogin.setOnAction(e -> {
             String user = txtUsername.getText().trim();
             String pass = txtPassword.getText().trim();
-            Stage targetStage = (stage != null) ? stage : (Stage) btnLogin.getScene().getWindow();
 
-            if (user.isEmpty() || pass.isEmpty()) {
-                lblError.setText("Vui lòng nhập đầy đủ tài khoản và mật khẩu!");
-                return;
-            }
-
-            // 1. Tài khoản khách hàng -> mở giao diện khách hàng
-            if (user.equals("khach") && pass.equals("123")) {
-                lblError.setText("");
-                MainView mainView = new MainView();
-                targetStage.setScene(new Scene(mainView, 1440, 900));
-                return;
-            }
-
-            // 2. Tài khoản admin -> giữ chỗ để nối màn hình của bạn làm phần admin
+            // Kiểm tra tài khoản (sau này nối với AuthController / MySQL)
             if (user.equals("admin") && pass.equals("123")) {
-                // TODO: Khi gộp/nối màn hình admin, mở màn hình admin của bạn kia tại đây, ví dụ:
-                // AdminMainView adminView = new AdminMainView();
-                // targetStage.setScene(new Scene(adminView, 1440, 900));
-                lblError.setText("Nhánh admin đang chờ nối màn hình của bạn phụ trách admin!");
-                return;
+                MainView mainView = new MainView(); // Truyền stage nếu MainView có nhận Stage
+                stage.setScene(new Scene(mainView, 1440, 900));
+            } else {
+                System.out.println("Sai tài khoản hoặc mật khẩu!");
             }
-
-            lblError.setText("Sai tài khoản hoặc mật khẩu! (Khách: khach / 123)");
         });
 
         Label lblNoAccount = new Label("Chưa có tài khoản ?");
@@ -259,6 +229,6 @@ public class LoginView extends Pane {
         this.getChildren().addAll(
                 imageContainer, sloganBox, loginCard, lblTitle, lblSubtitle,
                 lblUsername, lblStarUser, txtUsername, lblPassword, lblStarPass,
-                txtPassword, lblError, linkForgot, btnLogin, lblNoAccount, linkRegister);
+                txtPassword, linkForgot, btnLogin, lblNoAccount, linkRegister);
     }
 }

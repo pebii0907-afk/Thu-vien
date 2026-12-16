@@ -24,7 +24,7 @@ public class ChiTietLichSuMuonView extends Application {
     public void start(Stage primaryStage) {
         Pane root = createContent();
 
-        Scene scene = new Scene(root, 1040, 730);
+        Scene scene = new Scene(root, 1465, 970);
         primaryStage.setTitle("Quản lý mượn / Gia hạn sách - JavaFX");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -32,124 +32,126 @@ public class ChiTietLichSuMuonView extends Application {
 
     public Pane createContent() {
         Pane root = new Pane();
-        root.setPrefSize(1040, 730);
-        root.setMinSize(1040, 730);
+        root.setPrefSize(1465, 970);
         root.setStyle("-fx-background-color: #FFFFFF;");
+
+        // Rectangle 1: Khung nền lớn
+        Rectangle rect1 = createRect(7, -3, 1451, 915, 16, "#D9D9D9", 1.0);
 
         // Tiêu đề "Thư viện"
         Label lblLibrary = new Label("Thư viện");
-        lblLibrary.setLayoutX(24);
-        lblLibrary.setLayoutY(10);
-        lblLibrary.setPrefSize(210, 44);
-        lblLibrary.setAlignment(Pos.CENTER_LEFT);
+        lblLibrary.setLayoutX(361);
+        lblLibrary.setLayoutY(112);
+        lblLibrary.setPrefSize(210, 55);
+        lblLibrary.setAlignment(Pos.CENTER);
         lblLibrary.setTextFill(Color.web("#1B4ECE"));
-        lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
+        lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 32));
         lblLibrary.setUnderline(true);
 
         // "Trang chủ /"
         Label lblHome = new Label("Trang chủ /");
-        lblHome.setLayoutX(24);
-        lblHome.setLayoutY(54);
-        lblHome.setPrefSize(112, 24);
+        lblHome.setLayoutX(386);
+        lblHome.setLayoutY(174);
+        lblHome.setPrefSize(160, 24);
         lblHome.setAlignment(Pos.CENTER_LEFT);
         lblHome.setTextFill(Color.web("#9A9393"));
-        lblHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        lblHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
         lblHome.setUnderline(true);
 
         // "Quản lý mượn / Lịch sử mượn sách"
         Label lblBorrowMgmt = new Label("Quản lý mượn / Lịch sử mượn sách");
-        lblBorrowMgmt.setLayoutX(136);
-        lblBorrowMgmt.setLayoutY(54);
-        lblBorrowMgmt.setPrefSize(380, 24);
+        lblBorrowMgmt.setLayoutX(498);
+        lblBorrowMgmt.setLayoutY(167);
+        lblBorrowMgmt.setPrefSize(399, 28);
         lblBorrowMgmt.setAlignment(Pos.CENTER_LEFT);
         lblBorrowMgmt.setTextFill(Color.web("#1B4ECE"));
-        lblBorrowMgmt.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        lblBorrowMgmt.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
 
-        // Khung nội dung chính
-        Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
+        // Rectangle 8: Khung nội dung chính
+        Rectangle rect8 = createRect(324, 212, 1112, 688, 8, "#F5F5F5", 1.0);
 
         // "Chọn gia hạn"
         Label lblSelectRenew = new Label("Chọn gia hạn");
-        lblSelectRenew.setLayoutX(36);
-        lblSelectRenew.setLayoutY(106);
-        lblSelectRenew.setPrefSize(260, 46);
-        lblSelectRenew.setAlignment(Pos.CENTER_LEFT);
+        lblSelectRenew.setLayoutX(312);
+        lblSelectRenew.setLayoutY(233);
+        lblSelectRenew.setPrefSize(285, 65);
+        lblSelectRenew.setAlignment(Pos.CENTER);
         lblSelectRenew.setTextFill(Color.BLACK);
-        lblSelectRenew.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 26));
+        lblSelectRenew.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 28));
 
-        // Ô tìm kiếm
-        Rectangle rect9 = createRect(584, 108, 420, 42, 8, "#D9D9D9", 1.0);
+        // Rectangle 9 + Ô tìm kiếm
+        Rectangle rect9 = createRect(897, 245, 458, 45, 8, "#D9D9D9", 1.0);
         TextField txtSearch = new TextField();
         txtSearch.setPromptText("Tìm kiếm");
-        txtSearch.setLayoutX(584);
-        txtSearch.setLayoutY(108);
-        txtSearch.setPrefSize(420, 42);
-        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        txtSearch.setLayoutX(897);
+        txtSearch.setLayoutY(245);
+        txtSearch.setPrefSize(458, 45);
+        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
         txtSearch.setStyle(
             "-fx-background-color: transparent;" +
             "-fx-text-fill: #000000;" +
-            "-fx-prompt-text-fill: #757575;" +
+            "-fx-prompt-text-fill: #9A9393;" +
             "-fx-padding: 0 12 0 12;"
         );
 
         // Đường kẻ phân cách ngang dưới thanh tìm kiếm / tiêu đề
-        Line divider = new Line(32, 164, 1008, 164);
+        Line divider = new Line(324, 309, 1436, 309);
         divider.setStroke(Color.web("#9A9393"));
         divider.setStrokeWidth(1.5);
 
-        // Khung ảnh & mô tả sách bên trái
-        Rectangle rect40 = createRect(56, 192, 280, 380, 0, "#D9D9D9", 0.7);
+        // Rectangle 40: Khung ảnh & mô tả sách bên trái
+        Rectangle rect40 = createRect(376, 360, 268, 386, 0, "#D9D9D9", 0.7);
 
         Label lblBookDesc = new Label("Mô tả sách");
-        lblBookDesc.setLayoutX(76);
-        lblBookDesc.setLayoutY(390);
-        lblBookDesc.setPrefSize(240, 36);
+        lblBookDesc.setLayoutX(397);
+        lblBookDesc.setLayoutY(586);
+        lblBookDesc.setPrefSize(226, 43);
         lblBookDesc.setAlignment(Pos.CENTER_LEFT);
         lblBookDesc.setTextFill(Color.BLACK);
-        lblBookDesc.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
+        lblBookDesc.setFont(Font.font("Inter", FontWeight.MEDIUM, 22));
 
         Label lblPrice = new Label("Giá thành");
-        lblPrice.setLayoutX(76);
-        lblPrice.setLayoutY(500);
-        lblPrice.setPrefSize(240, 36);
+        lblPrice.setLayoutX(455);
+        lblPrice.setLayoutY(696);
+        lblPrice.setPrefSize(159, 43);
         lblPrice.setAlignment(Pos.CENTER_LEFT);
         lblPrice.setTextFill(Color.BLACK);
-        lblPrice.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
+        lblPrice.setFont(Font.font("Inter", FontWeight.MEDIUM, 22));
 
-        // Thanh số lượng
-        Rectangle rect41 = createRect(380, 192, 604, 58, 0, "#D9D9D9", 0.4);
+        // Rectangle 41: Thanh số lượng
+        Rectangle rect41 = createRect(720, 359.5, 625, 59, 0, "#D9D9D9", 0.4);
 
         Label lblQuantityTitle = new Label("Số lượng");
-        lblQuantityTitle.setLayoutX(404);
-        lblQuantityTitle.setLayoutY(206);
-        lblQuantityTitle.setPrefSize(150, 30);
+        lblQuantityTitle.setLayoutX(746);
+        lblQuantityTitle.setLayoutY(374);
+        lblQuantityTitle.setPrefSize(184, 27);
         lblQuantityTitle.setAlignment(Pos.CENTER_LEFT);
         lblQuantityTitle.setTextFill(Color.BLACK);
-        lblQuantityTitle.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
+        lblQuantityTitle.setFont(Font.font("Inter", FontWeight.MEDIUM, 22));
 
         // Nút giảm (-), ô hiển thị số lượng, nút tăng (+)
         Button btnMinus = new Button("-");
-        btnMinus.setLayoutX(576);
-        btnMinus.setLayoutY(202);
+        btnMinus.setLayoutX(928);
+        btnMinus.setLayoutY(369);
         btnMinus.setPrefSize(41, 37);
         btnMinus.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-        btnMinus.setStyle("-fx-background-color: #D9D9D9; -fx-text-fill: #000000; -fx-background-radius: 0; -fx-cursor: hand;");
+        btnMinus.setStyle("-fx-background-color: #D9D9D9; -fx-text-fill: #000000; -fx-background-radius: 0;");
 
         Label lblQuantityValue = new Label(String.valueOf(quantity));
-        lblQuantityValue.setLayoutX(632);
-        lblQuantityValue.setLayoutY(202);
-        lblQuantityValue.setPrefSize(46, 37);
+        lblQuantityValue.setLayoutX(985);
+        lblQuantityValue.setLayoutY(369);
+        lblQuantityValue.setPrefSize(41, 37);
         lblQuantityValue.setAlignment(Pos.CENTER);
         lblQuantityValue.setTextFill(Color.BLACK);
         lblQuantityValue.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
         lblQuantityValue.setStyle("-fx-background-color: rgba(217, 217, 217, 0.67);");
 
         Button btnPlus = new Button("+");
-        btnPlus.setLayoutX(692);
-        btnPlus.setLayoutY(202);
+        btnPlus.setLayoutX(1041);
+        btnPlus.setLayoutY(369);
         btnPlus.setPrefSize(40, 37);
         btnPlus.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-        btnPlus.setStyle("-fx-background-color: #D9D9D9; -fx-text-fill: #000000; -fx-background-radius: 0; -fx-cursor: hand;");
+        btnPlus.setStyle("-fx-background-color: #D9D9D9; -fx-text-fill: #000000; -fx-background-radius: 0;");
 
         btnMinus.setOnAction(e -> {
             if (quantity > 1) {
@@ -163,28 +165,28 @@ public class ChiTietLichSuMuonView extends Application {
             lblQuantityValue.setText(String.valueOf(quantity));
         });
 
-        // Khung thông tin mượn / gia hạn
-        Rectangle rect42 = createRect(380, 276, 320, 296, 0, "#D9D9D9", 0.7);
+        // Rectangle 42: Khung thông tin mượn / gia hạn
+        Rectangle rect42 = createRect(720, 450, 268, 296, 0, "#D9D9D9", 0.7);
 
         Label lblInfo = new Label("Thông tin");
-        lblInfo.setLayoutX(404);
-        lblInfo.setLayoutY(302);
-        lblInfo.setPrefSize(270, 30);
+        lblInfo.setLayoutX(742);
+        lblInfo.setLayoutY(480);
+        lblInfo.setPrefSize(220, 30);
         lblInfo.setAlignment(Pos.CENTER_LEFT);
         lblInfo.setTextFill(Color.BLACK);
         lblInfo.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
 
-        Label lblBorrowDate = createInfoLabel("Ngày mượn", 404, 344);
-        Label lblOldDueDate = createInfoLabel("Ngày hẹn trả cũ", 404, 384);
-        Label lblNewDueDate = createInfoLabel("Ngày hẹn trả mới", 404, 424);
+        Label lblBorrowDate = createInfoLabel("Ngày mượn", 742, 514);
+        Label lblOldDueDate = createInfoLabel("Ngày hẹn trả cũ", 742, 546);
+        Label lblNewDueDate = createInfoLabel("Ngày hẹn trả mới", 742, 578);
 
-        // Nút "Thêm vào danh sách"
-        Rectangle rect43 = createRect(380, 616, 268, 56, 6, "#D9D9D9", 0.7);
+        // Rectangle 43 + Nút "Thêm vào danh sách"
+        Rectangle rect43 = createRect(723, 830, 268, 59, 0, "#D9D9D9", 0.7);
 
         Button btnAddToList = new Button("Thêm vào danh sách");
-        btnAddToList.setLayoutX(380);
-        btnAddToList.setLayoutY(616);
-        btnAddToList.setPrefSize(268, 56);
+        btnAddToList.setLayoutX(723);
+        btnAddToList.setLayoutY(830);
+        btnAddToList.setPrefSize(268, 59);
         btnAddToList.setAlignment(Pos.CENTER);
         btnAddToList.setTextFill(Color.BLACK);
         btnAddToList.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
@@ -198,17 +200,17 @@ public class ChiTietLichSuMuonView extends Application {
             alert.showAndWait();
         });
 
-        // Nhãn "09********"
+        // Nhãn "09********" ở cuối
         Label lblPhone = new Label("09********");
-        lblPhone.setLayoutX(720);
-        lblPhone.setLayoutY(620);
-        lblPhone.setPrefSize(260, 48);
+        lblPhone.setLayoutX(992);
+        lblPhone.setLayoutY(906);
+        lblPhone.setPrefSize(302, 55);
         lblPhone.setAlignment(Pos.CENTER);
         lblPhone.setTextFill(Color.BLACK);
-        lblPhone.setFont(Font.font("Inter", FontWeight.MEDIUM, 22));
+        lblPhone.setFont(Font.font("Inter", FontWeight.MEDIUM, 24));
 
         root.getChildren().addAll(
-            lblLibrary, lblHome, lblBorrowMgmt, rect8,
+            rect1, lblLibrary, lblHome, lblBorrowMgmt, rect8,
             lblSelectRenew, rect9, txtSearch, divider,
             rect40, lblBookDesc, lblPrice,
             rect41, lblQuantityTitle, btnMinus, lblQuantityValue, btnPlus,
@@ -234,10 +236,10 @@ public class ChiTietLichSuMuonView extends Application {
         Label lbl = new Label(text);
         lbl.setLayoutX(x);
         lbl.setLayoutY(y);
-        lbl.setPrefSize(270, 30);
+        lbl.setPrefSize(230, 30);
         lbl.setAlignment(Pos.CENTER_LEFT);
         lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.LIGHT, 18));
+        lbl.setFont(Font.font("Inter", FontWeight.LIGHT, 20));
         return lbl;
     }
 

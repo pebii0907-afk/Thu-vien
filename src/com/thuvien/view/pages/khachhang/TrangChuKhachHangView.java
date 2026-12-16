@@ -7,7 +7,6 @@ import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -22,7 +21,6 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 
 public class TrangChuKhachHangView extends Application {
 
@@ -69,29 +67,24 @@ public class TrangChuKhachHangView extends Application {
     }
 
     private final ObservableList<PersonalBorrowRecord> masterRecords = FXCollections.observableArrayList(
-        new PersonalBorrowRecord("S01", "Tin học đại cương", "01/12/2026", "15/12/2026", "Đang mượn"),
-        new PersonalBorrowRecord("S02", "Lập trình C++", "03/12/2026", "17/12/2026", "Đang mượn"),
-        new PersonalBorrowRecord("S03", "Giải tích 1", "10/11/2026", "24/11/2026", "Đã trả"),
-        new PersonalBorrowRecord("S04", "Cơ sở dữ liệu & SQL", "18/11/2026", "02/12/2026", "Trễ hạn"),
-        new PersonalBorrowRecord("S05", "Kiến trúc máy tính", "25/11/2026", "09/12/2026", "Đã gia hạn"),
-        new PersonalBorrowRecord("S06", "Triết học Mác - Lênin", "05/12/2026", "19/12/2026", "Đang mượn")
+        new PersonalBorrowRecord("MS1", "MS1", "MS1", "MS1", "MS1"),
+        new PersonalBorrowRecord("MS1", "MS1", "MS1", "MS1", "MS1"),
+        new PersonalBorrowRecord("MS1", "MS1", "MS1", "MS1", "MS1"),
+        new PersonalBorrowRecord("MS1", "MS1", "MS1", "MS1", "MS1"),
+        new PersonalBorrowRecord("MS1", "MS1", "MS1", "MS1", "MS1"),
+        new PersonalBorrowRecord("MS1", "MS1", "MS1", "MS1", "MS1")
     );
 
     private final FilteredList<PersonalBorrowRecord> filteredRecords = new FilteredList<>(masterRecords, r -> true);
     private final List<Node> dynamicRowNodes = new ArrayList<>();
 
     private TextField txtSearch;
-    private Consumer<PersonalBorrowRecord> onSelectBookDetail;
-
-    public void setOnSelectBookDetail(Consumer<PersonalBorrowRecord> onSelectBookDetail) {
-        this.onSelectBookDetail = onSelectBookDetail;
-    }
 
     @Override
     public void start(Stage primaryStage) {
         Pane root = createContent();
 
-        Scene scene = new Scene(root, 1040, 730);
+        Scene scene = new Scene(root, 1465, 920);
         primaryStage.setTitle("Thư viện cá nhân - JavaFX");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -99,56 +92,72 @@ public class TrangChuKhachHangView extends Application {
 
     public Pane createContent() {
         Pane root = new Pane();
-        root.setPrefSize(1040, 730);
-        root.setMinSize(1040, 730);
+        root.setPrefSize(1465, 920);
         root.setStyle("-fx-background-color: #FFFFFF;");
 
-        // Tiêu đề & breadcrumb
+        // Rectangle 1: Khung nền lớn
+        Rectangle rect1 = createRect(7, -3, 1451, 915, 16, "#D9D9D9", 1.0);
+
+        // Rectangle 8: Khung nền bảng / nội dung
+        Rectangle rect8 = createRect(324, 212, 1112, 688, 8, "#F5F5F5", 1.0);
+
+        // Các đường kẻ dọc (Line 34 -> Line 37)
+        Line line34 = createLine(473, 397, 475, 900, "#000000", 1.0);
+        Line line35 = createLine(736, 397, 739, 875, "#000000", 1.0);
+        Line line36 = createLine(955, 397, 958, 875, "#000000", 1.0);
+        Line line37 = createLine(1219, 398, 1222, 876, "#000000", 1.0);
+
+        // Các nhãn "MS1" ở hàng cuối (top: 812..817)
+        Label lblFooterCode1 = createFooterLabel("MS1", 344, 815);
+        Label lblFooterCode2 = createFooterLabel("MS1", 502, 817);
+        Label lblFooterCode3 = createFooterLabel("MS1", 754, 815);
+        Label lblFooterCode4 = createFooterLabel("MS1", 973, 812);
+        Label lblFooterCode5 = createFooterLabel("MS1", 1236, 812);
+
+        // Frame 5: Khối nội dung chính (tọa độ tương đối theo left: 317, top: 82)
+        Pane frame5 = new Pane();
+        frame5.setLayoutX(317);
+        frame5.setLayoutY(82);
+        frame5.setPrefSize(1123, 776);
+
         Label lblLibrary = new Label("Thư viện");
-        lblLibrary.setLayoutX(24);
-        lblLibrary.setLayoutY(10);
-        lblLibrary.setPrefSize(210, 44);
+        lblLibrary.setLayoutX(44);
+        lblLibrary.setLayoutY(30);
+        lblLibrary.setPrefSize(210, 55);
         lblLibrary.setAlignment(Pos.CENTER_LEFT);
         lblLibrary.setTextFill(Color.web("#1B4ECE"));
-        lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
+        lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 32));
         lblLibrary.setUnderline(true);
 
         Button btnHome = new Button("Trang chủ");
-        btnHome.setLayoutX(24);
-        btnHome.setLayoutY(54);
-        btnHome.setPrefSize(140, 24);
+        btnHome.setLayoutX(69);
+        btnHome.setLayoutY(92);
+        btnHome.setPrefSize(160, 24);
         btnHome.setAlignment(Pos.CENTER_LEFT);
         btnHome.setTextFill(Color.web("#9A9393"));
-        btnHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        btnHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
         btnHome.setUnderline(true);
         btnHome.setStyle("-fx-background-color: transparent; -fx-cursor: hand; -fx-padding: 0;");
 
-        // Khung nền bảng / nội dung
-        Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
+        // Rectangle 9 + Ô tìm kiếm
+        Rectangle rect9 = createRect(580, 163, 458, 45, 8, "#D9D9D9", 1.0);
 
-        // Khối nội dung chính bên trong card
-        Pane frame5 = new Pane();
-        frame5.setLayoutX(16);
-        frame5.setLayoutY(94);
-        frame5.setPrefSize(1008, 620);
-
-        Label lblSectionLibrary = new Label("Thư viện");
-        lblSectionLibrary.setLayoutX(20);
-        lblSectionLibrary.setLayoutY(14);
-        lblSectionLibrary.setPrefSize(240, 38);
-        lblSectionLibrary.setAlignment(Pos.CENTER_LEFT);
-        lblSectionLibrary.setTextFill(Color.BLACK);
-        lblSectionLibrary.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 24));
-
-        // Ô tìm kiếm
-        Rectangle rect9 = createRect(568, 14, 420, 42, 8, "#D9D9D9", 1.0);
+        Label lblSearchHint = new Label("Tìm kiếm");
+        lblSearchHint.setLayoutX(570);
+        lblSearchHint.setLayoutY(174);
+        lblSearchHint.setPrefSize(150, 23);
+        lblSearchHint.setAlignment(Pos.CENTER_LEFT);
+        lblSearchHint.setTextFill(Color.web("#9A9393"));
+        lblSearchHint.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 22));
+        lblSearchHint.setUnderline(true);
+        lblSearchHint.setMouseTransparent(true);
 
         txtSearch = new TextField();
-        txtSearch.setLayoutX(568);
-        txtSearch.setLayoutY(14);
-        txtSearch.setPrefSize(420, 42);
-        txtSearch.setPromptText("Tìm kiếm theo mã, tên sách hoặc trạng thái...");
-        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 16));
+        txtSearch.setLayoutX(580);
+        txtSearch.setLayoutY(163);
+        txtSearch.setPrefSize(458, 45);
+        txtSearch.setPromptText("Tìm kiếm theo mã hoặc tên sách...");
+        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
         txtSearch.setStyle(
             "-fx-background-color: transparent;" +
             "-fx-text-fill: #000000;" +
@@ -170,51 +179,63 @@ public class TrangChuKhachHangView extends Application {
             renderTableRows(frame5);
         });
 
-        Line topDivider = createLine(20, 68, 988, 68, "#9A9393", 1.5);
+        Label lblDividerUnderline = new Label("____________________________________________________________________________________");
+        lblDividerUnderline.setLayoutX(0);
+        lblDividerUnderline.setLayoutY(193);
+        lblDividerUnderline.setPrefSize(1112, 34);
+        lblDividerUnderline.setAlignment(Pos.CENTER_LEFT);
+        lblDividerUnderline.setTextFill(Color.web("#9A9393"));
+        lblDividerUnderline.setFont(Font.font("Inter", FontWeight.LIGHT, 28));
+        lblDividerUnderline.setUnderline(true);
+
+        Label lblSectionLibrary = new Label("Thư viện");
+        lblSectionLibrary.setLayoutX(34);
+        lblSectionLibrary.setLayoutY(155);
+        lblSectionLibrary.setPrefSize(245, 65);
+        lblSectionLibrary.setAlignment(Pos.CENTER_LEFT);
+        lblSectionLibrary.setTextFill(Color.BLACK);
+        lblSectionLibrary.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 28));
 
         Label lblSectionPersonal = new Label("Thư viện cá nhân");
-        lblSectionPersonal.setLayoutX(20);
-        lblSectionPersonal.setLayoutY(78);
-        lblSectionPersonal.setPrefSize(260, 38);
+        lblSectionPersonal.setLayoutX(35);
+        lblSectionPersonal.setLayoutY(231);
+        lblSectionPersonal.setPrefSize(245, 65);
         lblSectionPersonal.setAlignment(Pos.CENTER_LEFT);
         lblSectionPersonal.setTextFill(Color.BLACK);
-        lblSectionPersonal.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 24));
+        lblSectionPersonal.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 28));
 
-        // Tiêu đề các cột bảng (tổng chiều rộng 968px: 20..988)
-        Label colBookCode = createColumnHeader("Mã sách", 20, 126, 130);
-        Label colBookName = createColumnHeader("Tên sách", 150, 126, 278);
-        Label colBorrowDate = createColumnHeader("Ngày mượn", 428, 126, 180);
-        Label colDueDate = createColumnHeader("Hạn trả", 608, 126, 180);
-        Label colStatus = createColumnHeader("Trạng thái", 788, 126, 200);
+        // Tiêu đề các cột bảng
+        Label colBookCode = createColumnHeader("Mã sách", 24, 315, 125);
+        Label colBookName = createColumnHeader("Tên sách", 179, 315, 234);
+        Label colBorrowDate = createColumnHeader("Ngày mượn", 433, 315, 205);
+        Label colDueDate = createColumnHeader("Hạn trả", 656, 315, 246);
+        Label colStatus = createColumnHeader("Trạng thái", 924, 315, 188);
 
-        // Các đường kẻ dọc phân cột
-        Line line34 = createLine(150, 126, 150, 594, "#D1D5DB", 1.2);
-        Line line35 = createLine(428, 126, 428, 594, "#D1D5DB", 1.2);
-        Line line36 = createLine(608, 126, 608, 594, "#D1D5DB", 1.2);
-        Line line37 = createLine(788, 126, 788, 594, "#D1D5DB", 1.2);
-
-        // Các đường kẻ ngang
-        Line line38 = createLine(20, 174, 988, 174, "#9A9393", 1.2);
-        Line line39 = createLine(20, 234, 988, 234, "#D1D5DB", 1.2);
-        Line line40 = createLine(20, 294, 988, 294, "#D1D5DB", 1.2);
-        Line line41 = createLine(20, 354, 988, 354, "#D1D5DB", 1.2);
-        Line line42 = createLine(20, 414, 988, 414, "#D1D5DB", 1.2);
-        Line line43 = createLine(20, 474, 988, 474, "#D1D5DB", 1.2);
-        Line line44 = createLine(20, 534, 988, 534, "#D1D5DB", 1.2);
-        Line line45 = createLine(20, 594, 988, 594, "#9A9393", 1.2);
+        // Các đường kẻ ngang (Line 38 -> Line 45)
+        Line line38 = createLine(15, 368, 1119, 368, "#000000", 1.0);
+        Line line39 = createLine(15, 423, 1119, 423, "#000000", 1.0);
+        Line line40 = createLine(15, 482, 1119, 482, "#000000", 1.0);
+        Line line41 = createLine(15, 541, 1119, 541, "#000000", 1.0);
+        Line line42 = createLine(15, 600, 1119, 600, "#000000", 1.0);
+        Line line43 = createLine(15, 664, 1119, 664, "#000000", 1.0);
+        Line line44 = createLine(15, 722, 1119, 722, "#000000", 1.0);
+        Line line45 = createLine(18, 776, 1122, 776, "#000000", 1.0);
 
         frame5.getChildren().addAll(
-            lblSectionLibrary, rect9, txtSearch,
-            topDivider, lblSectionPersonal,
+            lblLibrary, btnHome,
+            rect9, lblSearchHint, txtSearch,
+            lblDividerUnderline, lblSectionLibrary, lblSectionPersonal,
             colBookCode, colBookName, colBorrowDate, colDueDate, colStatus,
-            line34, line35, line36, line37,
             line38, line39, line40, line41, line42, line43, line44, line45
         );
 
         renderTableRows(frame5);
 
         root.getChildren().addAll(
-            lblLibrary, btnHome, rect8, frame5
+            rect1, rect8,
+            line34, line35, line36, line37,
+            lblFooterCode1, lblFooterCode2, lblFooterCode3, lblFooterCode4, lblFooterCode5,
+            frame5
         );
 
         return root;
@@ -224,53 +245,23 @@ public class TrangChuKhachHangView extends Application {
         frame5.getChildren().removeAll(dynamicRowNodes);
         dynamicRowNodes.clear();
 
-        double[] rowTops = {180, 240, 300, 360, 420, 480, 540};
+        double[] rowTops = {376, 431, 494, 557, 612, 678};
         int limit = Math.min(filteredRecords.size(), rowTops.length);
 
         for (int i = 0; i < limit; i++) {
             PersonalBorrowRecord item = filteredRecords.get(i);
             double baseY = rowTops[i];
 
-            Label lblCode = createCellLabel(item.getBookCode(), 28, baseY, 114);
-
-            Label lblName = createCellLabel(item.getBookName(), 158, baseY, 262);
-            lblName.setTextFill(Color.web("#0E65C8"));
-            lblName.setUnderline(true);
-            lblName.setStyle("-fx-cursor: hand;");
-            lblName.setOnMouseEntered(e -> lblName.setTextFill(Color.web("#1B4ECE")));
-            lblName.setOnMouseExited(e -> lblName.setTextFill(Color.web("#0E65C8")));
-            lblName.setOnMouseClicked(e -> handleBookClick(item, frame5));
-
-            Label lblBorrow = createCellLabel(item.getBorrowDate(), 436, baseY, 164);
-            Label lblDue = createCellLabel(item.getDueDate(), 616, baseY, 164);
-
-            Label lblStatus = createCellLabel(item.getStatus(), 796, baseY, 184);
-            if ("Trễ hạn".equalsIgnoreCase(item.getStatus())) {
-                lblStatus.setTextFill(Color.web("#DC2626"));
-            } else if ("Đã trả".equalsIgnoreCase(item.getStatus())) {
-                lblStatus.setTextFill(Color.web("#15803D"));
-            }
+            Label lblCode = createCellLabel(item.getBookCode(), 27, baseY, 119);
+            Label lblName = createCellLabel(item.getBookName(), 185, baseY + 2, 119);
+            Label lblBorrow = createCellLabel(item.getBorrowDate(), 437, baseY, 119);
+            Label lblDue = createCellLabel(item.getDueDate(), 656, baseY - 3, 119);
+            Label lblStatus = createCellLabel(item.getStatus(), 919, baseY - 3, 119);
 
             dynamicRowNodes.addAll(List.of(lblCode, lblName, lblBorrow, lblDue, lblStatus));
         }
 
         frame5.getChildren().addAll(dynamicRowNodes);
-    }
-
-    private void handleBookClick(PersonalBorrowRecord item, Pane frame5) {
-        if (onSelectBookDetail != null) {
-            onSelectBookDetail.accept(item);
-        } else {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Chi tiết sách");
-            alert.setHeaderText(item.getBookName() + " (" + item.getBookCode() + ")");
-            alert.setContentText(
-                "Ngày mượn: " + item.getBorrowDate() +
-                "\nHạn trả: " + item.getDueDate() +
-                "\nTrạng thái: " + item.getStatus()
-            );
-            alert.showAndWait();
-        }
     }
 
     private Rectangle createRect(double x, double y, double w, double h, double radius, String hexColor, double opacity) {
@@ -293,12 +284,12 @@ public class TrangChuKhachHangView extends Application {
 
     private Label createColumnHeader(String text, double x, double y, double width) {
         Label lbl = new Label(text);
-        lbl.setLayoutX(x + 8);
+        lbl.setLayoutX(x);
         lbl.setLayoutY(y);
-        lbl.setPrefSize(width - 16, 40);
+        lbl.setPrefSize(width, 45);
         lbl.setAlignment(Pos.CENTER_LEFT);
         lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        lbl.setFont(Font.font("Inter", FontWeight.NORMAL, 24));
         return lbl;
     }
 
@@ -306,10 +297,21 @@ public class TrangChuKhachHangView extends Application {
         Label lbl = new Label(text);
         lbl.setLayoutX(x);
         lbl.setLayoutY(y);
-        lbl.setPrefSize(width, 48);
+        lbl.setPrefSize(width, 55);
         lbl.setAlignment(Pos.CENTER_LEFT);
         lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.NORMAL, 18));
+        lbl.setFont(Font.font("Inter", FontWeight.NORMAL, 32));
+        return lbl;
+    }
+
+    private Label createFooterLabel(String text, double x, double y) {
+        Label lbl = new Label(text);
+        lbl.setLayoutX(x);
+        lbl.setLayoutY(y);
+        lbl.setPrefSize(119, 55);
+        lbl.setAlignment(Pos.CENTER_LEFT);
+        lbl.setTextFill(Color.BLACK);
+        lbl.setFont(Font.font("Inter", FontWeight.NORMAL, 32));
         return lbl;
     }
 

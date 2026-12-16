@@ -54,12 +54,10 @@ public class RegisterView extends Pane {
         sloganBox.setLayoutX(48);
         sloganBox.setLayoutY(680);
         sloganBox.setPrefSize(690, 76);
-        sloganBox.setPadding(new Insets(0, 16, 0, 16));
         sloganBox.setBackground(createBackground("#FFFFFF", 16));
 
         Label lblSlogan = new Label("Quản lý thông minh – Kết nối tri thức");
-        lblSlogan.setAlignment(Pos.CENTER);
-        lblSlogan.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 28));
+        lblSlogan.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 32));
         lblSlogan.setTextFill(Color.web("#0A3887"));
         sloganBox.getChildren().add(lblSlogan);
 
@@ -103,7 +101,7 @@ public class RegisterView extends Pane {
         txtUsername.setPromptText("Hãy tạo tên tài khoản");
         txtUsername.setLayoutX(780);
         txtUsername.setLayoutY(295);
-        txtUsername.setPrefSize(556, 61.5);
+        txtUsername.setPrefSize(547, 61.5);
         txtUsername.setPadding(new Insets(0, 20, 0, 24));
         txtUsername.setBackground(createBackground("#D9D9D9", 16));
         txtUsername.setFont(Font.font("Inter", FontWeight.NORMAL, 20));
@@ -125,46 +123,45 @@ public class RegisterView extends Pane {
         txtPassword.setPromptText("Hãy tạo mật khẩu");
         txtPassword.setLayoutX(780);
         txtPassword.setLayoutY(416);
-        txtPassword.setPrefSize(556, 61);
+        txtPassword.setPrefSize(547, 61);
         txtPassword.setPadding(new Insets(0, 20, 0, 24));
         txtPassword.setBackground(createBackground("#D9D9D9", 16));
         txtPassword.setFont(Font.font("Inter", FontWeight.NORMAL, 20));
 
         // --- Trường 3: Nhập lại mật khẩu ---
         Label lblConfirm = new Label("Nhập lại mật khẩu");
-        lblConfirm.setLayoutX(780);
+        lblConfirm.setLayoutX(785);
         lblConfirm.setLayoutY(496);
         lblConfirm.setFont(Font.font("Inter", FontWeight.NORMAL, 20));
         lblConfirm.setTextFill(Color.web("#2159B9"));
 
         Label lblStarConfirm = new Label("*");
-        lblStarConfirm.setLayoutX(952);
+        lblStarConfirm.setLayoutX(956);
         lblStarConfirm.setLayoutY(492);
         lblStarConfirm.setFont(Font.font("Inter", FontWeight.NORMAL, 24));
         lblStarConfirm.setTextFill(Color.web("#E81313"));
 
         PasswordField txtConfirm = new PasswordField();
         txtConfirm.setPromptText("Hãy nhập lại mật khẩu");
-        txtConfirm.setLayoutX(780);
-        txtConfirm.setLayoutY(534);
-        txtConfirm.setPrefSize(556, 56);
+        txtConfirm.setLayoutX(785);
+        txtConfirm.setLayoutY(537);
+        txtConfirm.setPrefSize(547, 61);
         txtConfirm.setPadding(new Insets(0, 20, 0, 24));
         txtConfirm.setBackground(createBackground("#D9D9D9", 16));
         txtConfirm.setFont(Font.font("Inter", FontWeight.NORMAL, 20));
 
         // --- Thông báo kiểm tra ---
         Label lblMessage = new Label();
-        lblMessage.setLayoutX(780);
+        lblMessage.setLayoutX(785);
         lblMessage.setLayoutY(595);
-        lblMessage.setPrefWidth(556);
         lblMessage.setFont(Font.font("Inter", FontWeight.NORMAL, 14));
         lblMessage.setTextFill(Color.web("#E81313"));
 
         // --- Nút Đăng Ký ---
         Button btnRegister = new Button("Đăng Ký");
         btnRegister.setLayoutX(780);
-        btnRegister.setLayoutY(620);
-        btnRegister.setPrefSize(556, 64);
+        btnRegister.setLayoutY(616);
+        btnRegister.setPrefSize(567, 64);
         btnRegister.setBackground(createBackground("#3765EF", 16));
         btnRegister.setFont(Font.font("Inter", FontWeight.BOLD, 32));
         btnRegister.setTextFill(Color.web("#FFFFFF"));

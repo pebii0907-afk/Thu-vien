@@ -64,7 +64,7 @@ public class LichSuMuonView extends Application {
     public void start(Stage primaryStage) {
         Pane root = createContent();
 
-        Scene scene = new Scene(root, 1040, 730);
+        Scene scene = new Scene(root, 1465, 920);
         primaryStage.setTitle("Thư viện - Lịch sử mượn");
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -72,55 +72,62 @@ public class LichSuMuonView extends Application {
 
     public Pane createContent() {
         Pane root = new Pane();
-        root.setPrefSize(1040, 730);
-        root.setMinSize(1040, 730);
+        root.setPrefSize(1465, 920);
         root.setStyle("-fx-background-color: #FFFFFF;");
 
-        // Tiêu đề "Thư viện"
-        Text titleText = createStyledText("Thư viện", 30, FontWeight.BOLD, FontPosture.ITALIC, "#1B4ECE", true);
-        titleText.relocate(24, 10);
+        // Rectangle 1: Khung nền chính (#D9D9D9, bo góc 16px)
+        Rectangle bgCard = new Rectangle(1451, 915);
+        bgCard.setArcWidth(32);
+        bgCard.setArcHeight(32);
+        bgCard.setFill(Color.web("#D9D9D9"));
+        bgCard.relocate(7, -3);
 
-        // Breadcrumb
-        Text homeCrumb = createStyledText("Trang chủ /", 18, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#9A9393", true);
-        homeCrumb.relocate(24, 54);
+        // Tiêu đề "Thư viện" (in đậm, nghiêng, gạch chân, #1B4ECE)
+        Text titleText = createStyledText("Thư viện", 32, FontWeight.BOLD, FontPosture.ITALIC, "#1B4ECE", true);
+        titleText.relocate(361, 112);
 
-        Text historyCrumb = createStyledText("Quản lý mượn / Lịch sử mượn sách", 18, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
-        historyCrumb.relocate(128, 54);
+        // Breadcrumb: "Trang chủ /" (#9A9393, gạch chân)
+        Text homeCrumb = createStyledText("Trang chủ /", 20, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#9A9393", true);
+        homeCrumb.relocate(386, 174);
 
-        // Khung nội dung chính (#F5F5F5, bo góc 8px)
-        Rectangle contentPanel = new Rectangle(1008, 620);
+        // Breadcrumb: "Quản lý mượn / Lịch sử mượn sách" (#1B4ECE)
+        Text historyCrumb = createStyledText("Quản lý mượn / Lịch sử mượn sách", 20, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#1B4ECE", false);
+        historyCrumb.relocate(498, 167);
+
+        // Rectangle 8: Khung nội dung chính (#F5F5F5, bo góc 8px)
+        Rectangle contentPanel = new Rectangle(1112, 688);
         contentPanel.setArcWidth(16);
         contentPanel.setArcHeight(16);
         contentPanel.setFill(Color.web("#F5F5F5"));
-        contentPanel.relocate(16, 94);
+        contentPanel.relocate(324, 212);
 
         // Tiêu đề "Lịch sử mượn"
-        Text historyTitle = createStyledText("Lịch sử mượn", 26, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#000000", false);
-        historyTitle.relocate(36, 112);
+        Text historyTitle = createStyledText("Lịch sử mượn", 28, FontWeight.SEMI_BOLD, FontPosture.REGULAR, "#000000", false);
+        historyTitle.relocate(345, 246);
 
-        // Ô nhập "Tìm kiếm"
+        // Rectangle 9 + Ô nhập "Tìm kiếm"
         TextField searchField = new TextField();
         searchField.setPromptText("Tìm kiếm");
-        searchField.setPrefSize(420, 42);
-        searchField.setFont(Font.font(FONT_FAMILY, FontWeight.SEMI_BOLD, 18));
+        searchField.setPrefSize(458, 45);
+        searchField.setFont(Font.font(FONT_FAMILY, FontWeight.SEMI_BOLD, 20));
         searchField.setStyle(
                 "-fx-background-color: #D9D9D9;" +
                 "-fx-background-radius: 8;" +
                 "-fx-text-fill: #000000;" +
-                "-fx-prompt-text-fill: #757575;" +
+                "-fx-prompt-text-fill: #9A9393;" +
                 "-fx-padding: 0 14 0 14;"
         );
-        searchField.relocate(584, 108);
+        searchField.relocate(897, 245);
 
         // Đường phân cách ngang dưới thanh tìm kiếm / header
-        Line topDivider = new Line(32, 164, 1008, 164);
+        Line topDivider = new Line(324, 298, 1436, 298);
         topDivider.setStroke(Color.web("#D9D9D9"));
         topDivider.setStrokeWidth(1.5);
 
         // Bảng "Lịch sử mượn" (5 cột: Mã phiếu, Tên sách, Ngày mượn, Hạn mượn, Trạng thái)
         TableView<BorrowHistoryItem> historyTable = createHistoryTable();
-        historyTable.setPrefSize(968, 504);
-        historyTable.relocate(36, 186);
+        historyTable.setPrefSize(1080, 490);
+        historyTable.relocate(345, 345);
 
         // Lọc tìm kiếm theo mã phiếu, tên sách hoặc trạng thái
         ObservableList<BorrowHistoryItem> masterData = historyTable.getItems();
@@ -142,6 +149,7 @@ public class LichSuMuonView extends Application {
         });
 
         root.getChildren().addAll(
+                bgCard,
                 titleText,
                 homeCrumb,
                 historyCrumb,
