@@ -17,8 +17,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
@@ -100,11 +98,6 @@ public class LichSuMuaView extends Application {
     private final List<Node> dynamicItemNodes = new ArrayList<>();
 
     private TextField txtSearch;
-    private Runnable onBackToMuaSach;
-
-    public void setOnBackToMuaSach(Runnable onBackToMuaSach) {
-        this.onBackToMuaSach = onBackToMuaSach;
-    }
 
     @Override
     public void start(Stage primaryStage) {
@@ -122,7 +115,7 @@ public class LichSuMuaView extends Application {
         root.setMinSize(1040, 730);
         root.setStyle("-fx-background-color: #FFFFFF;");
 
-        // ================= TIÊU ĐỀ TRANG, TÌM KIẾM & NÚT QUAY LẠI =================
+        // ================= TIÊU ĐỀ TRANG, TÌM KIẾM & NÚT MUA SÁCH =================
         Label lblPageTitle = new Label("Thư viện");
         lblPageTitle.setLayoutX(24);
         lblPageTitle.setLayoutY(10);
@@ -132,19 +125,22 @@ public class LichSuMuaView extends Application {
         lblPageTitle.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
         lblPageTitle.setUnderline(true);
 
-        Text txtBreadcrumbPrefix = new Text("Trang chủ / Mua sách / ");
-        txtBreadcrumbPrefix.setFill(Color.web("#9A9393"));
-        txtBreadcrumbPrefix.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        Label lblBreadcrumbParent = new Label("Mua sách /");
+        lblBreadcrumbParent.setLayoutX(24);
+        lblBreadcrumbParent.setLayoutY(54);
+        lblBreadcrumbParent.setPrefSize(115, 26);
+        lblBreadcrumbParent.setAlignment(Pos.CENTER_LEFT);
+        lblBreadcrumbParent.setTextFill(Color.web("#9A9393"));
+        lblBreadcrumbParent.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        lblBreadcrumbParent.setUnderline(true);
 
-        Text txtBreadcrumbCurrent = new Text("Lịch sử mua");
-        txtBreadcrumbCurrent.setFill(Color.web("#2952BA"));
-        txtBreadcrumbCurrent.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-        txtBreadcrumbCurrent.setUnderline(true);
-
-        TextFlow breadcrumbFlow = new TextFlow(txtBreadcrumbPrefix, txtBreadcrumbCurrent);
-        breadcrumbFlow.setLayoutX(24);
-        breadcrumbFlow.setLayoutY(54);
-        breadcrumbFlow.setPrefSize(340, 26);
+        Label lblBreadcrumbCurrent = new Label("Lịch sử mua sách");
+        lblBreadcrumbCurrent.setLayoutX(138);
+        lblBreadcrumbCurrent.setLayoutY(54);
+        lblBreadcrumbCurrent.setPrefSize(220, 26);
+        lblBreadcrumbCurrent.setAlignment(Pos.CENTER_LEFT);
+        lblBreadcrumbCurrent.setTextFill(Color.web("#2952BA"));
+        lblBreadcrumbCurrent.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
 
         Rectangle rectSearchBg = createRect(360, 24, 420, 44, 10, "#E5E7EB", 1.0);
 
@@ -173,40 +169,27 @@ public class LichSuMuaView extends Application {
             renderHistoryItems(root);
         });
 
-        Rectangle rectTopBack = createRect(816, 18, 200, 54, 8, "#EAEAEA", 1.0);
-        rectTopBack.setStroke(Color.web("#0E65C8"));
-        rectTopBack.setStrokeWidth(1.0);
+        Rectangle rectTopBuy = createRect(816, 18, 200, 54, 8, "#EAEAEA", 1.0);
+        rectTopBuy.setStroke(Color.web("#0E65C8"));
+        rectTopBuy.setStrokeWidth(1.0);
 
-        Button btnTopBack = new Button("Quay lại");
-        btnTopBack.setLayoutX(816);
-        btnTopBack.setLayoutY(18);
-        btnTopBack.setPrefSize(200, 54);
-        btnTopBack.setAlignment(Pos.CENTER);
-        btnTopBack.setTextFill(Color.BLACK);
-        btnTopBack.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-        btnTopBack.setUnderline(true);
-        btnTopBack.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
-        btnTopBack.setOnAction(e -> {
-            if (onBackToMuaSach != null) {
-                onBackToMuaSach.run();
-            } else if (root.getScene() != null && root.getScene().getRoot() instanceof Pane rootPane) {
-                MuaSachView muaSachView = new MuaSachView();
-                if (rootPane.getChildren().size() == 1 && rootPane.getChildren().get(0) == root) {
-                    rootPane.getChildren().setAll(muaSachView.createContent());
-                } else {
-                    root.getChildren().setAll(muaSachView.createContent());
-                }
-            } else {
-                showInfo("Quay lại", "Mở màn hình Mua sách.");
-            }
-        });
+        Button btnTopBuy = new Button("Mua sách");
+        btnTopBuy.setLayoutX(816);
+        btnTopBuy.setLayoutY(18);
+        btnTopBuy.setPrefSize(200, 54);
+        btnTopBuy.setAlignment(Pos.CENTER);
+        btnTopBuy.setTextFill(Color.BLACK);
+        btnTopBuy.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        btnTopBuy.setUnderline(true);
+        btnTopBuy.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
+        btnTopBuy.setOnAction(e -> showInfo("Mua sách", "Chuyển sang trang Mua sách."));
 
         // ================= KHUNG NỘI DUNG CHÍNH =================
         Rectangle rectMainCard = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
 
         root.getChildren().addAll(
-            lblPageTitle, breadcrumbFlow,
-            rectSearchBg, txtSearch, rectTopBack, btnTopBack,
+            lblPageTitle, lblBreadcrumbParent, lblBreadcrumbCurrent,
+            rectSearchBg, txtSearch, rectTopBuy, btnTopBuy,
             rectMainCard
         );
 

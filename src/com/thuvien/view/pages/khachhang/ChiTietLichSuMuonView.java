@@ -3,8 +3,10 @@ package com.thuvien.view.pages.khachhang;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
@@ -16,34 +18,14 @@ import javafx.stage.Stage;
 
 public class ChiTietLichSuMuonView extends Application {
 
-    private String ticketCode = "PM001";
-    private String bookTitle = "Kinh tế chính trị Mác - Lênin";
-    private String borrowDate = "02/12/2026";
-    private String dueDate = "16/12/2026";
-    private String status = "Đang mượn";
-    private Runnable onBack;
-
-    public ChiTietLichSuMuonView() {
-    }
-
-    public ChiTietLichSuMuonView(String ticketCode, String bookTitle, String borrowDate, String dueDate, String status) {
-        if (ticketCode != null && !ticketCode.isBlank()) this.ticketCode = ticketCode;
-        if (bookTitle != null && !bookTitle.isBlank()) this.bookTitle = bookTitle;
-        if (borrowDate != null && !borrowDate.isBlank()) this.borrowDate = borrowDate;
-        if (dueDate != null && !dueDate.isBlank()) this.dueDate = dueDate;
-        if (status != null && !status.isBlank()) this.status = status;
-    }
-
-    public void setOnBack(Runnable onBack) {
-        this.onBack = onBack;
-    }
+    private int quantity = 1;
 
     @Override
     public void start(Stage primaryStage) {
         Pane root = createContent();
 
         Scene scene = new Scene(root, 1040, 730);
-        primaryStage.setTitle("Chi tiết lịch sử mượn - JavaFX");
+        primaryStage.setTitle("Quản lý mượn / Gia hạn sách - JavaFX");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -64,121 +46,174 @@ public class ChiTietLichSuMuonView extends Application {
         lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
         lblLibrary.setUnderline(true);
 
-        // Breadcrumb: Trang chủ / Lịch sử mượn / Chi tiết
-        Label lblHome = new Label("Trang chủ / Lịch sử mượn /");
+        // "Trang chủ /"
+        Label lblHome = new Label("Trang chủ /");
         lblHome.setLayoutX(24);
         lblHome.setLayoutY(54);
-        lblHome.setPrefSize(235, 24);
+        lblHome.setPrefSize(112, 24);
         lblHome.setAlignment(Pos.CENTER_LEFT);
         lblHome.setTextFill(Color.web("#9A9393"));
         lblHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
         lblHome.setUnderline(true);
 
-        Label lblDetailCrumb = new Label("Chi tiết mượn");
-        lblDetailCrumb.setLayoutX(260);
-        lblDetailCrumb.setLayoutY(54);
-        lblDetailCrumb.setPrefSize(180, 24);
-        lblDetailCrumb.setAlignment(Pos.CENTER_LEFT);
-        lblDetailCrumb.setTextFill(Color.web("#1B4ECE"));
-        lblDetailCrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        // "Quản lý mượn / Lịch sử mượn sách"
+        Label lblBorrowMgmt = new Label("Quản lý mượn / Lịch sử mượn sách");
+        lblBorrowMgmt.setLayoutX(136);
+        lblBorrowMgmt.setLayoutY(54);
+        lblBorrowMgmt.setPrefSize(380, 24);
+        lblBorrowMgmt.setAlignment(Pos.CENTER_LEFT);
+        lblBorrowMgmt.setTextFill(Color.web("#1B4ECE"));
+        lblBorrowMgmt.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
 
-        // Khung nội dung chính (#F5F5F5)
+        // Khung nội dung chính
         Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
 
-        // Tiêu đề bên trong khung
-        Label lblSectionTitle = new Label("Chi tiết phiếu mượn");
-        lblSectionTitle.setLayoutX(36);
-        lblSectionTitle.setLayoutY(106);
-        lblSectionTitle.setPrefSize(320, 46);
-        lblSectionTitle.setAlignment(Pos.CENTER_LEFT);
-        lblSectionTitle.setTextFill(Color.BLACK);
-        lblSectionTitle.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 26));
+        // "Chọn gia hạn"
+        Label lblSelectRenew = new Label("Chọn gia hạn");
+        lblSelectRenew.setLayoutX(36);
+        lblSelectRenew.setLayoutY(106);
+        lblSelectRenew.setPrefSize(260, 46);
+        lblSelectRenew.setAlignment(Pos.CENTER_LEFT);
+        lblSelectRenew.setTextFill(Color.BLACK);
+        lblSelectRenew.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 26));
 
-        // Đường kẻ phân cách ngang
+        // Ô tìm kiếm
+        Rectangle rect9 = createRect(584, 108, 420, 42, 8, "#D9D9D9", 1.0);
+        TextField txtSearch = new TextField();
+        txtSearch.setPromptText("Tìm kiếm");
+        txtSearch.setLayoutX(584);
+        txtSearch.setLayoutY(108);
+        txtSearch.setPrefSize(420, 42);
+        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+        txtSearch.setStyle(
+            "-fx-background-color: transparent;" +
+            "-fx-text-fill: #000000;" +
+            "-fx-prompt-text-fill: #757575;" +
+            "-fx-padding: 0 12 0 12;"
+        );
+
+        // Đường kẻ phân cách ngang dưới thanh tìm kiếm / tiêu đề
         Line divider = new Line(32, 164, 1008, 164);
         divider.setStroke(Color.web("#9A9393"));
         divider.setStrokeWidth(1.5);
 
-        // Khung tóm tắt sách bên trái
-        Rectangle rectBookCard = createRect(56, 192, 300, 380, 8, "#D9D9D9", 0.7);
+        // Khung ảnh & mô tả sách bên trái
+        Rectangle rect40 = createRect(56, 192, 280, 380, 0, "#D9D9D9", 0.7);
 
-        Label lblBookHeading = new Label("Thông tin sách");
-        lblBookHeading.setLayoutX(76);
-        lblBookHeading.setLayoutY(212);
-        lblBookHeading.setPrefSize(260, 34);
-        lblBookHeading.setAlignment(Pos.CENTER_LEFT);
-        lblBookHeading.setTextFill(Color.web("#1B4ECE"));
-        lblBookHeading.setFont(Font.font("Inter", FontWeight.BOLD, 20));
-
-        Label lblBookNameVal = new Label("Tên sách: " + bookTitle);
-        lblBookNameVal.setLayoutX(76);
-        lblBookNameVal.setLayoutY(258);
-        lblBookNameVal.setPrefSize(260, 72);
-        lblBookNameVal.setWrapText(true);
-        lblBookNameVal.setAlignment(Pos.TOP_LEFT);
-        lblBookNameVal.setTextFill(Color.BLACK);
-        lblBookNameVal.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 19));
-
-        Label lblBookDesc = new Label("Mô tả: Giáo trình tham khảo tại thư viện khách hàng.");
+        Label lblBookDesc = new Label("Mô tả sách");
         lblBookDesc.setLayoutX(76);
-        lblBookDesc.setLayoutY(345);
-        lblBookDesc.setPrefSize(260, 72);
-        lblBookDesc.setWrapText(true);
-        lblBookDesc.setAlignment(Pos.TOP_LEFT);
-        lblBookDesc.setTextFill(Color.web("#1F2937"));
-        lblBookDesc.setFont(Font.font("Inter", FontWeight.MEDIUM, 17));
+        lblBookDesc.setLayoutY(390);
+        lblBookDesc.setPrefSize(240, 36);
+        lblBookDesc.setAlignment(Pos.CENTER_LEFT);
+        lblBookDesc.setTextFill(Color.BLACK);
+        lblBookDesc.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
 
-        Label lblStatusVal = new Label("Trạng thái: " + status);
-        lblStatusVal.setLayoutX(76);
-        lblStatusVal.setLayoutY(445);
-        lblStatusVal.setPrefSize(260, 40);
-        lblStatusVal.setAlignment(Pos.CENTER_LEFT);
-        lblStatusVal.setFont(Font.font("Inter", FontWeight.BOLD, 18));
-        if ("Quá hạn".equalsIgnoreCase(status) || "Trễ hạn".equalsIgnoreCase(status)) {
-            lblStatusVal.setTextFill(Color.web("#C62828"));
-        } else if ("Đang mượn".equalsIgnoreCase(status)) {
-            lblStatusVal.setTextFill(Color.web("#1B4ECE"));
-        } else {
-            lblStatusVal.setTextFill(Color.web("#15803D"));
-        }
+        Label lblPrice = new Label("Giá thành");
+        lblPrice.setLayoutX(76);
+        lblPrice.setLayoutY(500);
+        lblPrice.setPrefSize(240, 36);
+        lblPrice.setAlignment(Pos.CENTER_LEFT);
+        lblPrice.setTextFill(Color.BLACK);
+        lblPrice.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
 
-        // Khung thông tin phiếu mượn bên phải
-        Rectangle rectInfoBox = createRect(392, 192, 592, 380, 8, "#D9D9D9", 0.55);
+        // Thanh số lượng
+        Rectangle rect41 = createRect(380, 192, 604, 58, 0, "#D9D9D9", 0.4);
 
-        Label lblInfoHeading = new Label("Thông tin phiếu mượn");
-        lblInfoHeading.setLayoutX(416);
-        lblInfoHeading.setLayoutY(214);
-        lblInfoHeading.setPrefSize(400, 36);
-        lblInfoHeading.setAlignment(Pos.CENTER_LEFT);
-        lblInfoHeading.setTextFill(Color.BLACK);
-        lblInfoHeading.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 22));
+        Label lblQuantityTitle = new Label("Số lượng");
+        lblQuantityTitle.setLayoutX(404);
+        lblQuantityTitle.setLayoutY(206);
+        lblQuantityTitle.setPrefSize(150, 30);
+        lblQuantityTitle.setAlignment(Pos.CENTER_LEFT);
+        lblQuantityTitle.setTextFill(Color.BLACK);
+        lblQuantityTitle.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
 
-        Label lblTicketCodeVal = createInfoLabel("Mã phiếu mượn: " + ticketCode, 416, 268);
-        Label lblBorrowDateVal = createInfoLabel("Ngày mượn: " + borrowDate, 416, 314);
-        Label lblDueDateVal    = createInfoLabel("Hạn trả: " + dueDate, 416, 360);
-        Label lblNoteVal       = createInfoLabel("Hình thức: Mượn trực tiếp tại thư viện", 416, 406);
+        // Nút giảm (-), ô hiển thị số lượng, nút tăng (+)
+        Button btnMinus = new Button("-");
+        btnMinus.setLayoutX(576);
+        btnMinus.setLayoutY(202);
+        btnMinus.setPrefSize(41, 37);
+        btnMinus.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        btnMinus.setStyle("-fx-background-color: #D9D9D9; -fx-text-fill: #000000; -fx-background-radius: 0; -fx-cursor: hand;");
 
-        // Nút "Quay lại"
-        Button btnBack = new Button("← Quay lại lịch sử mượn");
-        btnBack.setLayoutX(392);
-        btnBack.setLayoutY(610);
-        btnBack.setPrefSize(268, 52);
-        btnBack.setAlignment(Pos.CENTER);
-        btnBack.setTextFill(Color.WHITE);
-        btnBack.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-        btnBack.setStyle("-fx-background-color: #0E65C8; -fx-background-radius: 8; -fx-cursor: hand;");
-        btnBack.setOnAction(e -> {
-            if (onBack != null) {
-                onBack.run();
+        Label lblQuantityValue = new Label(String.valueOf(quantity));
+        lblQuantityValue.setLayoutX(632);
+        lblQuantityValue.setLayoutY(202);
+        lblQuantityValue.setPrefSize(46, 37);
+        lblQuantityValue.setAlignment(Pos.CENTER);
+        lblQuantityValue.setTextFill(Color.BLACK);
+        lblQuantityValue.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        lblQuantityValue.setStyle("-fx-background-color: rgba(217, 217, 217, 0.67);");
+
+        Button btnPlus = new Button("+");
+        btnPlus.setLayoutX(692);
+        btnPlus.setLayoutY(202);
+        btnPlus.setPrefSize(40, 37);
+        btnPlus.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        btnPlus.setStyle("-fx-background-color: #D9D9D9; -fx-text-fill: #000000; -fx-background-radius: 0; -fx-cursor: hand;");
+
+        btnMinus.setOnAction(e -> {
+            if (quantity > 1) {
+                quantity--;
+                lblQuantityValue.setText(String.valueOf(quantity));
             }
         });
 
+        btnPlus.setOnAction(e -> {
+            quantity++;
+            lblQuantityValue.setText(String.valueOf(quantity));
+        });
+
+        // Khung thông tin mượn / gia hạn
+        Rectangle rect42 = createRect(380, 276, 320, 296, 0, "#D9D9D9", 0.7);
+
+        Label lblInfo = new Label("Thông tin");
+        lblInfo.setLayoutX(404);
+        lblInfo.setLayoutY(302);
+        lblInfo.setPrefSize(270, 30);
+        lblInfo.setAlignment(Pos.CENTER_LEFT);
+        lblInfo.setTextFill(Color.BLACK);
+        lblInfo.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+
+        Label lblBorrowDate = createInfoLabel("Ngày mượn", 404, 344);
+        Label lblOldDueDate = createInfoLabel("Ngày hẹn trả cũ", 404, 384);
+        Label lblNewDueDate = createInfoLabel("Ngày hẹn trả mới", 404, 424);
+
+        // Nút "Thêm vào danh sách"
+        Rectangle rect43 = createRect(380, 616, 268, 56, 6, "#D9D9D9", 0.7);
+
+        Button btnAddToList = new Button("Thêm vào danh sách");
+        btnAddToList.setLayoutX(380);
+        btnAddToList.setLayoutY(616);
+        btnAddToList.setPrefSize(268, 56);
+        btnAddToList.setAlignment(Pos.CENTER);
+        btnAddToList.setTextFill(Color.BLACK);
+        btnAddToList.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
+        btnAddToList.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
+
+        btnAddToList.setOnAction(e -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Thông báo");
+            alert.setHeaderText(null);
+            alert.setContentText("Đã thêm vào danh sách gia hạn với số lượng: " + quantity);
+            alert.showAndWait();
+        });
+
+        // Nhãn "09********"
+        Label lblPhone = new Label("09********");
+        lblPhone.setLayoutX(720);
+        lblPhone.setLayoutY(620);
+        lblPhone.setPrefSize(260, 48);
+        lblPhone.setAlignment(Pos.CENTER);
+        lblPhone.setTextFill(Color.BLACK);
+        lblPhone.setFont(Font.font("Inter", FontWeight.MEDIUM, 22));
+
         root.getChildren().addAll(
-            lblLibrary, lblHome, lblDetailCrumb, rect8,
-            lblSectionTitle, divider,
-            rectBookCard, lblBookHeading, lblBookNameVal, lblBookDesc, lblStatusVal,
-            rectInfoBox, lblInfoHeading, lblTicketCodeVal, lblBorrowDateVal, lblDueDateVal, lblNoteVal,
-            btnBack
+            lblLibrary, lblHome, lblBorrowMgmt, rect8,
+            lblSelectRenew, rect9, txtSearch, divider,
+            rect40, lblBookDesc, lblPrice,
+            rect41, lblQuantityTitle, btnMinus, lblQuantityValue, btnPlus,
+            rect42, lblInfo, lblBorrowDate, lblOldDueDate, lblNewDueDate,
+            rect43, btnAddToList, lblPhone
         );
 
         return root;
@@ -199,10 +234,10 @@ public class ChiTietLichSuMuonView extends Application {
         Label lbl = new Label(text);
         lbl.setLayoutX(x);
         lbl.setLayoutY(y);
-        lbl.setPrefSize(540, 34);
+        lbl.setPrefSize(270, 30);
         lbl.setAlignment(Pos.CENTER_LEFT);
         lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.MEDIUM, 19));
+        lbl.setFont(Font.font("Inter", FontWeight.LIGHT, 18));
         return lbl;
     }
 

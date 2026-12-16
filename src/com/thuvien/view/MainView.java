@@ -160,10 +160,6 @@ public class MainView extends BorderPane {
         if (muaSachView == null) {
             muaSachView = new MuaSachView();
             muaSachView.setOnSelectBookToBuy(this::showXacNhanMuaSach);
-            muaSachView.setOnOpenLichSuMua(() -> {
-                sidebarView.setActiveButton(sidebarView.getBtnLichSuMua());
-                showLichSuMua();
-            });
         }
         setView(muaSachView.createContent());
     }
@@ -171,10 +167,6 @@ public class MainView extends BorderPane {
     public void showLichSuMua() {
         if (lichSuMuaView == null) {
             lichSuMuaView = new LichSuMuaView();
-            lichSuMuaView.setOnBackToMuaSach(() -> {
-                sidebarView.setActiveButton(sidebarView.getBtnMuaSach());
-                showMuaSach();
-            });
         }
         setView(lichSuMuaView.createContent());
     }
@@ -206,8 +198,6 @@ public class MainView extends BorderPane {
     public void showLichSuMuon() {
         if (lichSuMuonView == null) {
             lichSuMuonView = new LichSuMuonView();
-            lichSuMuonView.setOnOpenChiTietLichSuMuon(this::showChiTietLichSuMuon);
-            lichSuMuonView.setOnOpenXacNhanGiaHan(this::showXacNhanGiaHan);
         }
         setView(lichSuMuonView.createContent());
     }
@@ -215,31 +205,13 @@ public class MainView extends BorderPane {
     public void showChiTietLichSuMuon() {
         if (chiTietLichSuMuonView == null) {
             chiTietLichSuMuonView = new ChiTietLichSuMuonView();
-            chiTietLichSuMuonView.setOnBack(this::showLichSuMuon);
         }
-        setView(chiTietLichSuMuonView.createContent());
-    }
-
-    public void showChiTietLichSuMuon(LichSuMuonView.BorrowHistoryItem item) {
-        if (item == null) {
-            showLichSuMuon();
-            return;
-        }
-        chiTietLichSuMuonView = new ChiTietLichSuMuonView(
-                item.getTicketCode(),
-                item.getBookTitle(),
-                item.getBorrowDate(),
-                item.getDueDate(),
-                item.getStatus()
-        );
-        chiTietLichSuMuonView.setOnBack(this::showLichSuMuon);
         setView(chiTietLichSuMuonView.createContent());
     }
 
     public void showTreHan() {
         if (treHanView == null) {
             treHanView = new TreHanView();
-            treHanView.setOnSelectOverdueBook(this::showChiTietTreHan);
         }
         setView(treHanView.createContent());
     }
@@ -247,25 +219,7 @@ public class MainView extends BorderPane {
     public void showChiTietTreHan() {
         if (chiTietTreHanView == null) {
             chiTietTreHanView = new ChiTietTreHanView();
-            chiTietTreHanView.setOnBack(this::showTreHan);
         }
-        setView(chiTietTreHanView.createContent());
-    }
-
-    public void showChiTietTreHan(TreHanView.OverdueItem item) {
-        if (item == null) {
-            showTreHan();
-            return;
-        }
-        chiTietTreHanView = new ChiTietTreHanView(
-                item.getTicketCode(),
-                "01/12/2026",
-                "10/12/2026",
-                item.getStatus(),
-                "Sách \"" + item.getBookName() + "\" đang trễ hạn — tài khoản không còn quyền gia hạn trực tuyến hoặc mượn thêm sách mới cho đến khi hoàn tất.",
-                item.getPenaltyNote()
-        );
-        chiTietTreHanView.setOnBack(this::showTreHan);
         setView(chiTietTreHanView.createContent());
     }
 
