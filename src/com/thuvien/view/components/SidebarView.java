@@ -25,23 +25,22 @@ public class SidebarView extends VBox {
 
     private Button btnTrangChu;
     private Button btnQuanLySach;
-    private Button btnMuaSach;
     private Button btnQuanLyMuon;
     private Button btnTraSach;
     private Button btnQuanLyKH;
     private Button btnGiaHan;
+    private Button btnTreHan;
     private Button btnDangXuat;
 
     private Button currentActiveBtn;
 
-    // Bảng màu giao diện (thay cho biến màu trong CSS)
-    private final Color BG_SIDEBAR = Color.WHITE;
-    private final Color BORDER_COLOR = Color.web("#E5E7EB");
+    // Bảng màu giao diện chủ đạo #0E65C8 và màu khi ấn chọn #2952BA
+    private final Color BG_SIDEBAR = Color.web("#0E65C8");
+    private final Color BORDER_COLOR = Color.web("#0A4FA0");
     private final Color PRIMARY_COLOR = Color.web("#0E65C8");
-    private final Color ACTIVE_BG = Color.web("#EFF6FF");
-    private final Color HOVER_BG = Color.web("#F3F4F6");
-    private final Color TEXT_MAIN = Color.web("#1F2937");
-    private final Color TEXT_MUTED = Color.web("#4B5563");
+    private final Color ACTIVE_BG = Color.web("#2952BA");
+    private final Color HOVER_BG = Color.web("#1D74D8");
+    private final Color TEXT_WHITE = Color.WHITE;
 
     public SidebarView() {
         this.setPrefWidth(312);
@@ -50,7 +49,7 @@ public class SidebarView extends VBox {
         this.setPadding(new Insets(24, 16, 16, 16));
         this.setSpacing(12);
 
-        // Nền trắng + viền phải mỏng ngăn cách với phần nội dung
+        // Nền xanh #0E65C8 + viền phải ngăn cách với phần nội dung
         this.setBackground(new Background(new BackgroundFill(BG_SIDEBAR, CornerRadii.EMPTY, Insets.EMPTY)));
         this.setBorder(new Border(new BorderStroke(
                 Color.TRANSPARENT, BORDER_COLOR, Color.TRANSPARENT, Color.TRANSPARENT,
@@ -60,30 +59,30 @@ public class SidebarView extends VBox {
         // Tiêu đề Sidebar
         Label lblTitle = new Label("Quản lý thư viện");
         lblTitle.setFont(Font.font("System", FontWeight.EXTRA_BOLD, 20));
-        lblTitle.setTextFill(PRIMARY_COLOR);
+        lblTitle.setTextFill(TEXT_WHITE);
         lblTitle.setMaxWidth(Double.MAX_VALUE);
         lblTitle.setAlignment(Pos.CENTER);
         lblTitle.setPadding(new Insets(0, 0, 8, 0));
 
         Separator topLine = new Separator();
 
-        // Danh sách nút chức năng
+        // Danh sách nút chức năng (đã xóa mục Mua sách)
         VBox menuBox = new VBox(8);
         menuBox.setPadding(new Insets(12, 0, 0, 0));
 
         btnTrangChu = createMenuButton("▦  Trang chủ", true);
         btnQuanLySach = createMenuButton("▯  Quản lý sách", false);
-        btnMuaSach = createMenuButton("🛒  Mua sách", false);
         btnQuanLyMuon = createMenuButton("▢  Quản lý mượn", false);
         btnTraSach = createMenuButton("☑  Trả sách", false);
         btnQuanLyKH = createMenuButton("♧  Quản lý khách hàng", false);
         btnGiaHan = createMenuButton("◷  Gia hạn", false);
+        btnTreHan = createMenuButton("$  Trễ hạn", false);
 
         currentActiveBtn = btnTrangChu;
 
         menuBox.getChildren().addAll(
-                btnTrangChu, btnQuanLySach, btnMuaSach,
-                btnQuanLyMuon, btnTraSach, btnQuanLyKH, btnGiaHan);
+                btnTrangChu, btnQuanLySach,
+                btnQuanLyMuon, btnTraSach, btnQuanLyKH, btnGiaHan, btnTreHan);
 
         // Khoảng trống đẩy phần dưới xuống đáy
         Region spacer = new Region();
@@ -92,7 +91,7 @@ public class SidebarView extends VBox {
         Separator bottomLine = new Separator();
 
         btnDangXuat = createMenuButton("⇥  Đăng xuất", false);
-        btnDangXuat.setTextFill(Color.web("#DC2626")); // Chữ đỏ cho nút đăng xuất
+        btnDangXuat.setTextFill(Color.web("#FECACA"));
 
         // Khung User 1234 ở đáy
         HBox userBox = new HBox(14);
@@ -100,19 +99,19 @@ public class SidebarView extends VBox {
         userBox.setPrefHeight(64);
         userBox.setPadding(new Insets(8, 12, 8, 12));
         userBox.setBackground(
-                new Background(new BackgroundFill(Color.web("#F9FAFB"), new CornerRadii(10), Insets.EMPTY)));
+                new Background(new BackgroundFill(Color.web("#0A4FA0"), new CornerRadii(10), Insets.EMPTY)));
 
         Label lblAvatar = new Label("U");
         lblAvatar.setPrefSize(40, 40);
         lblAvatar.setMinSize(40, 40);
         lblAvatar.setAlignment(Pos.CENTER);
         lblAvatar.setFont(Font.font("System", FontWeight.BOLD, 16));
-        lblAvatar.setTextFill(Color.WHITE);
-        lblAvatar.setBackground(new Background(new BackgroundFill(PRIMARY_COLOR, new CornerRadii(20), Insets.EMPTY)));
+        lblAvatar.setTextFill(PRIMARY_COLOR);
+        lblAvatar.setBackground(new Background(new BackgroundFill(Color.WHITE, new CornerRadii(20), Insets.EMPTY)));
 
         Label lblUserName = new Label("User 1234");
         lblUserName.setFont(Font.font("System", FontWeight.BOLD, 15));
-        lblUserName.setTextFill(TEXT_MAIN);
+        lblUserName.setTextFill(TEXT_WHITE);
 
         userBox.getChildren().addAll(lblAvatar, lblUserName);
 
@@ -129,7 +128,10 @@ public class SidebarView extends VBox {
 
         applyButtonStyle(btn, isActive);
 
-        // Hiệu ứng khi rê chuột vào/ra (thay thế :hover trong CSS)
+        // Khi bấm chuột vào nút thì tự động đổi nút đó sang màu #2952BA
+        btn.setOnMousePressed(e -> setActiveButton(btn));
+
+        // Hiệu ứng khi rê chuột vào/ra
         btn.setOnMouseEntered(e -> {
             if (btn != currentActiveBtn) {
                 btn.setBackground(new Background(new BackgroundFill(HOVER_BG, new CornerRadii(8), Insets.EMPTY)));
@@ -148,19 +150,15 @@ public class SidebarView extends VBox {
     private void applyButtonStyle(Button btn, boolean isActive) {
         if (isActive) {
             btn.setBackground(new Background(new BackgroundFill(ACTIVE_BG, new CornerRadii(8), Insets.EMPTY)));
-            btn.setTextFill(PRIMARY_COLOR);
+            btn.setTextFill(TEXT_WHITE);
             btn.setFont(Font.font("System", FontWeight.BOLD, 14));
         } else {
             btn.setBackground(new Background(new BackgroundFill(Color.TRANSPARENT, new CornerRadii(8), Insets.EMPTY)));
-            btn.setTextFill(btn == btnDangXuat ? Color.web("#DC2626") : TEXT_MUTED);
+            btn.setTextFill(btn == btnDangXuat ? Color.web("#FECACA") : TEXT_WHITE);
             btn.setFont(Font.font("System", FontWeight.MEDIUM, 14));
         }
     }
 
-    /**
-     * Gọi hàm này trong Controller khi người dùng bấm chuyển trang để đổi màu nút
-     * đang chọn
-     */
     public void setActiveButton(Button selectedBtn) {
         if (currentActiveBtn != null) {
             applyButtonStyle(currentActiveBtn, false);
@@ -171,17 +169,12 @@ public class SidebarView extends VBox {
         }
     }
 
-    // Các hàm lấy nút để bắt sự kiện chuyển trang
     public Button getBtnTrangChu() {
         return btnTrangChu;
     }
 
     public Button getBtnQuanLySach() {
         return btnQuanLySach;
-    }
-
-    public Button getBtnMuaSach() {
-        return btnMuaSach;
     }
 
     public Button getBtnQuanLyMuon() {
@@ -198,6 +191,10 @@ public class SidebarView extends VBox {
 
     public Button getBtnGiaHan() {
         return btnGiaHan;
+    }
+
+    public Button getBtnTreHan() {
+        return btnTreHan;
     }
 
     public Button getBtnDangXuat() {
