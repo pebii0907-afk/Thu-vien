@@ -41,12 +41,10 @@ public class TrangChuView extends VBox {
         lblWelcome = new Label("Chào mừng trở lại, User 1234! 👋");
         lblWelcome.setFont(Font.font("System", FontWeight.EXTRA_BOLD, 24));
         lblWelcome.setTextFill(Color.web("#1F2937"));
-        lblWelcome.setWrapText(true);
 
         lblSubTitle = new Label("Hệ thống quản lý thư viện - Tổng quan hoạt động hôm nay");
         lblSubTitle.setFont(Font.font("System", FontWeight.NORMAL, 14));
         lblSubTitle.setTextFill(Color.web("#6B7280"));
-        lblSubTitle.setWrapText(true);
 
         welcomeBox.getChildren().addAll(lblWelcome, lblSubTitle);
 
@@ -80,7 +78,6 @@ public class TrangChuView extends VBox {
         lblGuideDesc.setFont(Font.font("System", FontWeight.NORMAL, 14));
         lblGuideDesc.setTextFill(Color.web("#4B5563"));
         lblGuideDesc.setLineSpacing(6);
-        lblGuideDesc.setWrapText(true);
 
         guideBox.getChildren().addAll(lblGuideTitle, lblGuideDesc);
 
@@ -119,7 +116,6 @@ public class TrangChuView extends VBox {
         Label lblCardTitle = new Label(title);
         lblCardTitle.setFont(Font.font("System", FontWeight.SEMI_BOLD, 13));
         lblCardTitle.setTextFill(Color.web("#6B7280"));
-        lblCardTitle.setWrapText(true);
 
         Label lblCardValue = new Label(value);
         lblCardValue.setFont(Font.font("System", FontWeight.EXTRA_BOLD, 26));
@@ -128,7 +124,6 @@ public class TrangChuView extends VBox {
         Label lblCardSub = new Label(subText);
         lblCardSub.setFont(Font.font("System", FontWeight.NORMAL, 12));
         lblCardSub.setTextFill(Color.web("#9CA3AF"));
-        lblCardSub.setWrapText(true);
 
         card.getChildren().addAll(lblCardTitle, lblCardValue, lblCardSub);
         return card;

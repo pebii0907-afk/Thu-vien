@@ -28,7 +28,6 @@ public class HeaderView extends HBox {
         this.setMinHeight(84);
         this.setMaxHeight(84);
         this.setAlignment(Pos.CENTER_LEFT);
-        this.setSpacing(16);
         this.setPadding(new Insets(0, 32, 0, 32));
 
         // Nền trắng + viền dưới mỏng ngăn cách với vùng nội dung
@@ -38,14 +37,11 @@ public class HeaderView extends HBox {
                 BorderStrokeStyle.NONE, BorderStrokeStyle.NONE, BorderStrokeStyle.SOLID, BorderStrokeStyle.NONE,
                 CornerRadii.EMPTY, new BorderWidths(0, 0, 1, 0), Insets.EMPTY)));
 
-        // Ô tìm kiếm dành cho luồng khách hàng
+        // Ô tìm kiếm
         txtSearch = new TextField();
-        txtSearch.setPromptText("Tìm kiếm sách, phiếu mượn, gia hạn...");
+        txtSearch.setPromptText("Tìm kiếm trong quản lý khách hàng");
         txtSearch.setPrefWidth(650);
-        txtSearch.setMinWidth(180);
-        txtSearch.setMaxWidth(650);
         txtSearch.setPrefHeight(47);
-        HBox.setHgrow(txtSearch, Priority.SOMETIMES);
         txtSearch.setFont(Font.font("System", FontWeight.NORMAL, 14));
         txtSearch.setPadding(new Insets(0, 16, 0, 16));
         txtSearch.setBackground(
@@ -68,15 +64,13 @@ public class HeaderView extends HBox {
         // Logo và chữ góc phải
         VBox brandBox = new VBox(2);
         brandBox.setAlignment(Pos.CENTER);
-        brandBox.setMinWidth(Region.USE_PREF_SIZE);
 
         Label lblIcon = new Label("📖✨");
         lblIcon.setFont(Font.font("System", 26));
 
-        Label lblBrand = new Label("Thư viện khách hàng");
+        Label lblBrand = new Label("Quản lý thư viện");
         lblBrand.setFont(Font.font("System", FontWeight.BOLD, 13));
         lblBrand.setTextFill(Color.web("#0E65C8"));
-        lblBrand.setMinWidth(Region.USE_PREF_SIZE);
 
         brandBox.getChildren().addAll(lblIcon, lblBrand);
 
