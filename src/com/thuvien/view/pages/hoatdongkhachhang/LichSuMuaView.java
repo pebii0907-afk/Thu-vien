@@ -1,4 +1,4 @@
-package com.thuvien.view.pages.khachhang;
+package com.thuvien.view.pages.hoatdongkhachhang;
 
 import javafx.application.Application;
 import javafx.collections.FXCollections;
