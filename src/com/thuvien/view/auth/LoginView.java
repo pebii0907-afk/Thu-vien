@@ -1,6 +1,6 @@
 package com.thuvien.view.auth;
 
-import com.thuvien.view.MainView;
+import com.thuvien.view.MainKhachView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -200,7 +200,24 @@ public class LoginView extends Pane {
             String user = txtUsername.getText().trim();
             String pass = txtPassword.getText().trim();
 
+<<<<<<< HEAD
+            if (user.isEmpty() || pass.isEmpty()) {
+                lblError.setText("Vui lòng nhập đầy đủ tài khoản và mật khẩu!");
+                return;
+            }
+
+            // 1. Tài khoản khách hàng -> mở giao diện khách hàng
+            if (user.equals("khach") && pass.equals("123")) {
+                lblError.setText("");
+                MainKhachView mainView = new MainKhachView();
+                targetStage.setScene(new Scene(mainView, 1440, 900));
+                return;
+            }
+
+            // 2. Tài khoản admin -> giữ chỗ để nối màn hình của bạn làm phần admin
+=======
             // Kiểm tra tài khoản (sau này nối với AuthController / MySQL)
+>>>>>>> origin/main
             if (user.equals("admin") && pass.equals("123")) {
                 MainView mainView = new MainView(); // Truyền stage nếu MainView có nhận Stage
                 stage.setScene(new Scene(mainView, 1440, 900));
