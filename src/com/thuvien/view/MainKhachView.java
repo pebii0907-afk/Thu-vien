@@ -2,7 +2,7 @@ package com.thuvien.view;
 
 import com.thuvien.view.auth.LoginView;
 import com.thuvien.view.components.HeaderView;
-import com.thuvien.view.components.SidebarView;
+import com.thuvien.view.components.SidebarKhachHangView;
 import com.thuvien.view.pages.khachhang.ChiTietLichSuMuonView;
 import com.thuvien.view.pages.khachhang.ChiTietSachView;
 import com.thuvien.view.pages.khachhang.ChiTietTreHanView;
@@ -27,9 +27,9 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-public class MainView extends BorderPane {
+public class MainKhachView extends BorderPane {
 
-    private SidebarView sidebarView;
+    private SidebarKhachHangView sidebarView;
     private HeaderView headerView;
 
     private StackPane contentArea;
@@ -48,7 +48,7 @@ public class MainView extends BorderPane {
     private ChiTietTreHanView chiTietTreHanView;
     private XacNhanGiaHanView xacNhanGiaHanView;
 
-    public MainView() {
+    public MainKhachView() {
         initUI();
     }
 
@@ -57,7 +57,7 @@ public class MainView extends BorderPane {
         this.setBackground(new Background(
                 new BackgroundFill(Color.web("#F4F6F9"), CornerRadii.EMPTY, Insets.EMPTY)));
 
-        sidebarView = new SidebarView();
+        sidebarView = new SidebarKhachHangView();
         this.setLeft(sidebarView);
 
         BorderPane rightContainer = new BorderPane();
@@ -296,7 +296,7 @@ public class MainView extends BorderPane {
         }
     }
 
-    public SidebarView getSidebarView() {
+    public SidebarKhachHangView getSidebarView() {
         return sidebarView;
     }
 

@@ -1,6 +1,6 @@
 package com.thuvien.view.auth;
 
-import com.thuvien.view.MainView;
+import com.thuvien.view.MainKhachView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -222,7 +222,7 @@ public class LoginView extends Pane {
             // 1. Tài khoản khách hàng -> mở giao diện khách hàng
             if (user.equals("khach") && pass.equals("123")) {
                 lblError.setText("");
-                MainView mainView = new MainView();
+                MainKhachView mainView = new MainKhachView();
                 targetStage.setScene(new Scene(mainView, 1440, 900));
                 return;
             }

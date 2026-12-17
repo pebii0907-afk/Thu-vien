@@ -21,7 +21,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-public class SidebarView extends VBox {
+public class SidebarKhachHangView extends VBox {
 
     private Button btnTrangChu;
     private Button btnMuaSach;
@@ -42,7 +42,7 @@ public class SidebarView extends VBox {
     private final Color TEXT_MUTED = Color.web("#E6F0FA");
     private final Color DIVIDER_COLOR = Color.web("#68A3E8");
 
-    public SidebarView() {
+    public SidebarKhachHangView() {
         this.setPrefWidth(312);
         this.setMinWidth(312);
         this.setMaxWidth(312);
