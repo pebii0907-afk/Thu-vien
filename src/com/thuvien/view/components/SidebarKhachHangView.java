@@ -33,14 +33,14 @@ public class SidebarKhachHangView extends VBox {
 
     private Button currentActiveBtn;
 
-    // Bảng màu khớp Figma: nền xanh #0E65C8, hộp user #2952BA, chữ trắng #F5F5F5
+    // Bảng màu khớp giao diện: nền xanh #0E65C8, hộp user #2952BA, chữ trắng #F5F5F5
     private final Color BG_SIDEBAR = Color.web("#0E65C8");
     private final Color USER_BOX_BG = Color.web("#2952BA");
     private final Color ACTIVE_BG = Color.web("#2952BA");
     private final Color HOVER_BG = Color.web("#1D74D8");
     private final Color TEXT_MAIN = Color.web("#F5F5F5");
     private final Color TEXT_MUTED = Color.web("#E6F0FA");
-    private final Color DIVIDER_COLOR = Color.web("#68A3E8");
+    private final Color TEXT_WHITE = Color.WHITE;
 
     public SidebarKhachHangView() {
         this.setPrefWidth(312);
@@ -49,6 +49,7 @@ public class SidebarKhachHangView extends VBox {
         this.setPadding(new Insets(24, 16, 16, 16));
         this.setSpacing(12);
 
+        // Nền xanh #0E65C8 + viền phải ngăn cách với phần nội dung
         this.setBackground(new Background(new BackgroundFill(BG_SIDEBAR, CornerRadii.EMPTY, Insets.EMPTY)));
         this.setBorder(new Border(new BorderStroke(
                 Color.TRANSPARENT, Color.web("#2952BA"), Color.TRANSPARENT, Color.TRANSPARENT,
@@ -111,7 +112,7 @@ public class SidebarKhachHangView extends VBox {
 
         Label lblUserName = new Label("Khách hàng");
         lblUserName.setFont(Font.font("System", FontWeight.BOLD, 15));
-        lblUserName.setTextFill(TEXT_MAIN);
+        lblUserName.setTextFill(TEXT_WHITE);
 
         userBox.getChildren().addAll(lblAvatar, lblUserName);
 
@@ -127,6 +128,8 @@ public class SidebarKhachHangView extends VBox {
         btn.setBorder(Border.EMPTY);
 
         applyButtonStyle(btn, isActive);
+
+        btn.setOnMousePressed(e -> setActiveButton(btn));
 
         btn.setOnMouseEntered(e -> {
             if (btn != currentActiveBtn) {
