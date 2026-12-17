@@ -1,6 +1,7 @@
 package com.thuvien.view.auth;
 
 import com.thuvien.view.MainKhachView;
+import com.thuvien.view.MainView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -173,6 +174,14 @@ public class LoginView extends Pane {
                         "-fx-text-fill: #1E1E1E;" +
                         "-fx-prompt-text-fill: #4E4A4A;");
 
+        Label lblError = new Label("");
+        lblError.setLayoutX(780);
+        lblError.setLayoutY(546);
+        lblError.setStyle(
+                "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
+                        "-fx-font-size: 15px;" +
+                        "-fx-text-fill: #E81313;");
+
         Hyperlink linkForgot = new Hyperlink("Quên mật khẩu ?");
         linkForgot.setLayoutX(1160);
         linkForgot.setLayoutY(562);
@@ -195,12 +204,11 @@ public class LoginView extends Pane {
                         "-fx-text-fill: #FFFFFF;" +
                         "-fx-cursor: hand;");
 
-        // SỰ KIỆN ĐĂNG NHẬP -> CHUYỂN SANG MainView
+        // SỰ KIỆN ĐĂNG NHẬP -> CHUYỂN SANG GIAO DIỆN TƯƠNG ỨNG
         btnLogin.setOnAction(e -> {
             String user = txtUsername.getText().trim();
             String pass = txtPassword.getText().trim();
 
-<<<<<<< HEAD
             if (user.isEmpty() || pass.isEmpty()) {
                 lblError.setText("Vui lòng nhập đầy đủ tài khoản và mật khẩu!");
                 return;
@@ -210,18 +218,17 @@ public class LoginView extends Pane {
             if (user.equals("khach") && pass.equals("123")) {
                 lblError.setText("");
                 MainKhachView mainView = new MainKhachView();
-                targetStage.setScene(new Scene(mainView, 1440, 900));
+                stage.setScene(new Scene(mainView, 1440, 900));
                 return;
             }
 
-            // 2. Tài khoản admin -> giữ chỗ để nối màn hình của bạn làm phần admin
-=======
-            // Kiểm tra tài khoản (sau này nối với AuthController / MySQL)
->>>>>>> origin/main
+            // 2. Tài khoản admin -> mở giao diện quản lý chính
             if (user.equals("admin") && pass.equals("123")) {
-                MainView mainView = new MainView(); // Truyền stage nếu MainView có nhận Stage
+                lblError.setText("");
+                MainView mainView = new MainView();
                 stage.setScene(new Scene(mainView, 1440, 900));
             } else {
+                lblError.setText("Sai tài khoản hoặc mật khẩu!");
                 System.out.println("Sai tài khoản hoặc mật khẩu!");
             }
         });
@@ -246,6 +253,6 @@ public class LoginView extends Pane {
         this.getChildren().addAll(
                 imageContainer, sloganBox, loginCard, lblTitle, lblSubtitle,
                 lblUsername, lblStarUser, txtUsername, lblPassword, lblStarPass,
-                txtPassword, linkForgot, btnLogin, lblNoAccount, linkRegister);
+                txtPassword, lblError, linkForgot, btnLogin, lblNoAccount, linkRegister);
     }
 }
