@@ -112,11 +112,35 @@ public class IndexTraSachView extends Pane {
         nutXacNhanTraSach.setLayoutY(685);
         nutXacNhanTraSach.setPrefSize(230, 46);
         nutXacNhanTraSach.setStyle("-fx-background-color: #0E65C8; -fx-background-radius: 10; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-cursor: hand;");
-        nutXacNhanTraSach.setOnAction(e -> xuLyXacNhanTraSach());
+        nutXacNhanTraSach.setOnAction(e -> {
+            if (suKienXacNhanTra != null) {
+                suKienXacNhanTra.accept(phieuDangChon);
+            } else {
+                xuLyXacNhanTraSach();
+            }
+        });
         getChildren().add(nutXacNhanTraSach);
 
-        khoiTaoDuLieuMau();
         veDanhSachPhieu("");
+    }
+
+    private java.util.function.Consumer<String[]> suKienXacNhanTra;
+
+    public void setOnXacNhanTraSach(java.util.function.Consumer<String[]> suKien) {
+        this.suKienXacNhanTra = suKien;
+    }
+
+    public void setDanhSachPhieu(List<String[]> danhSach, int choTra, int daTra, int quaHan) {
+        this.danhSachPhieu.clear();
+        if (danhSach != null) {
+            this.danhSachPhieu.addAll(danhSach);
+        }
+        this.phieuDangChon = null;
+        lblSoChoTra.setText(String.valueOf(choTra));
+        lblSoDaTra.setText(String.valueOf(daTra));
+        lblSoQuaHan.setText(String.valueOf(quaHan));
+        String kw = oTimKiem != null && oTimKiem.getText() != null ? oTimKiem.getText().trim().toLowerCase() : "";
+        veDanhSachPhieu(kw);
     }
 
     private Label taoTheThongKe(String tieuDe, String soLuong, double x, double y, String mauSo) {

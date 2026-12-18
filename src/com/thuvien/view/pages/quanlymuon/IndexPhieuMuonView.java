@@ -98,15 +98,22 @@ public class IndexPhieuMuonView extends Pane {
         line1.setPrefWidth(930);
         getChildren().add(line1);
 
-        // BƯỚC 5: Danh sách các dòng dữ liệu
         khungDanhSachDong = new VBox();
         khungDanhSachDong.setLayoutX(35);
         khungDanhSachDong.setLayoutY(268);
         khungDanhSachDong.setPrefWidth(930);
         getChildren().add(khungDanhSachDong);
 
-        khoiTaoDuLieuMau();
         veCacDongDuLieu("");
+    }
+
+    public void setDanhSachDuLieu(List<String[]> danhSach) {
+        this.danhSachDuLieu.clear();
+        if (danhSach != null) {
+            this.danhSachDuLieu.addAll(danhSach);
+        }
+        String kw = oTimKiem != null && oTimKiem.getText() != null ? oTimKiem.getText().trim().toLowerCase() : "";
+        veCacDongDuLieu(kw);
     }
 
     private void taoTieuDeCot(String tenCot, double x, double rong) {

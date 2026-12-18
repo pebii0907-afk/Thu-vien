@@ -251,6 +251,7 @@ public class XacNhanGiaHanView extends Pane {
     }
 
     public void setOnNavigateGiaHan(Runnable suKien) { this.suKienVeGiaHan = suKien; }
+    public TextField getONgayTraMoi() { return oNgayTraMoi; }
     public Button getBtnHuy() { return nutHuy; }
     public Button getBtnXacNhan() { return nutXacNhan; }
 }

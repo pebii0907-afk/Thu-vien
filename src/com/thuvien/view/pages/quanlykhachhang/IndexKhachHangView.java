@@ -105,15 +105,22 @@ public class IndexKhachHangView extends Pane {
         line1.setPrefWidth(900);
         khungNenXam.getChildren().add(line1);
 
-        // BƯỚC 5: Khung danh sách 7 dòng khách hàng (KH01 -> KH07)
         khungDanhSachDong = new VBox();
         khungDanhSachDong.setLayoutX(30);
         khungDanhSachDong.setLayoutY(143);
         khungDanhSachDong.setPrefWidth(900);
         khungNenXam.getChildren().add(khungDanhSachDong);
 
-        khoiTaoDuLieuMau();
         veCacDongDuLieu("");
+    }
+
+    public void setDanhSachKhachHang(List<String[]> danhSach) {
+        this.danhSachKhachHang.clear();
+        if (danhSach != null) {
+            this.danhSachKhachHang.addAll(danhSach);
+        }
+        String kw = oTimKiem != null && oTimKiem.getText() != null ? oTimKiem.getText().trim().toLowerCase() : "";
+        veCacDongDuLieu(kw);
     }
 
     private void taoTieuDeCot(String tenCot, double x, double rong, Pane cha) {
