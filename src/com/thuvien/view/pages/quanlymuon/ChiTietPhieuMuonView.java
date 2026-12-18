@@ -216,6 +216,13 @@ public class ChiTietPhieuMuonView extends Pane {
         }
     }
 
+    public void setDanhSachNhanVien(List<String> dsNhanVien) {
+        if (dsNhanVien == null || dsNhanVien.isEmpty()) return;
+        hopChonNhanVien.getItems().setAll(dsNhanVien);
+        hopChonNhanVien.setValue(dsNhanVien.get(0));
+    }
+
+    public ComboBox<String> getHopChonNhanVien() { return hopChonNhanVien; }
     public Button getBtnQuayLai() { return nutQuayLai; }
     public Button getBtnDong() { return nutDong; }
     public Button getBtnSuaPhieu() { return nutSuaPhieu; }

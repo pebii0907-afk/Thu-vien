@@ -163,4 +163,11 @@ public class ThemSuaKhachHangView extends Pane {
     public void setOnNavigateQuanLyKH(Runnable suKien) { this.suKienVeQuanLyKH = suKien; }
     public Button getBtnQuayLai() { return nutQuayLai; }
     public Button getBtnLuu() { return nutLuu; }
+    public TextField getOHoTen() { return oHoTen; }
+    public TextField getONgaySinh() { return oNgaySinh; }
+    public TextField getOCccd() { return oCccd; }
+    public TextField getODiaChi() { return oDiaChi; }
+    public TextField getOSdt() { return oSdt; }
+    public TextField getOEmail() { return oEmail; }
+    public PasswordField getOMatKhau() { return oMatKhau; }
 }

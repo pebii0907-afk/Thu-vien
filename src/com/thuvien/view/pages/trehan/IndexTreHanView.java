@@ -78,15 +78,22 @@ public class IndexTreHanView extends Pane {
         line1.setPrefWidth(924);
         getChildren().add(line1);
 
-        // BƯỚC 5: Khung chứa các dòng dữ liệu sách trễ hạn
         khungDanhSachDong = new VBox();
         khungDanhSachDong.setLayoutX(38);
         khungDanhSachDong.setLayoutY(278);
         khungDanhSachDong.setPrefWidth(924);
         getChildren().add(khungDanhSachDong);
 
-        khoiTaoDuLieuMau();
         veCacDongDuLieu("");
+    }
+
+    public void setDanhSachTreHan(List<String[]> danhSach) {
+        this.danhSachTreHan.clear();
+        if (danhSach != null) {
+            this.danhSachTreHan.addAll(danhSach);
+        }
+        String kw = oTimKiem != null && oTimKiem.getText() != null ? oTimKiem.getText().trim().toLowerCase() : "";
+        veCacDongDuLieu(kw);
     }
 
     private void taoTieuDeCot(String tenCot, double x, double rong) {

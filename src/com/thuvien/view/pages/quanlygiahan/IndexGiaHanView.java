@@ -19,6 +19,9 @@ public class IndexGiaHanView extends Pane {
     private TextField oTimKiem;
     private VBox khungDanhSachDong;
     private Button nutGiaHanSach;
+    private Label lblTongYeuCau;
+    private Label lblDaGiaHan;
+    private Label lblChoXuLy;
 
     private List<String[]> danhSachPhieu = new ArrayList<>();
     private String[] dongDangChon = null;
@@ -63,10 +66,10 @@ public class IndexGiaHanView extends Pane {
         oTimKiem.textProperty().addListener((obs, cu, moi) -> veCacDongDuLieu(moi.trim().toLowerCase()));
         getChildren().add(oTimKiem);
 
-        // BƯỚC 4: 3 chỉ số thống kê (Tổng yêu cầu: 35 | Đã gia hạn: 8 | Chờ xử lý: 5)
-        taoKhoiThongKe("Tổng yêu cầu", "35", 70, 228);
-        taoKhoiThongKe("Đã gia hạn", "8", 415, 228);
-        taoKhoiThongKe("Chờ xử lý", "5", 740, 228);
+        // BƯỚC 4: 3 chỉ số thống kê
+        lblTongYeuCau = taoKhoiThongKe("Tổng yêu cầu", "0", 70, 228);
+        lblDaGiaHan = taoKhoiThongKe("Đã gia hạn", "0", 415, 228);
+        lblChoXuLy = taoKhoiThongKe("Chờ xử lý", "0", 740, 228);
 
         // BƯỚC 5: Bảng "Danh sách phiếu mượn"
         Label tieuDeBang = new Label("Danh sách phiếu mượn");
@@ -87,14 +90,12 @@ public class IndexGiaHanView extends Pane {
         line1.setPrefWidth(920);
         getChildren().add(line1);
 
-        // Khung chứa các dòng dữ liệu phiếu mượn
         khungDanhSachDong = new VBox();
         khungDanhSachDong.setLayoutX(40);
         khungDanhSachDong.setLayoutY(415);
         khungDanhSachDong.setPrefWidth(920);
         getChildren().add(khungDanhSachDong);
 
-        khoiTaoDuLieuMau();
         veCacDongDuLieu("");
 
         // BƯỚC 6: Nút "Gia hạn sách" màu xanh #2952BA ở góc dưới bên phải (Rectangle 23)
@@ -123,7 +124,7 @@ public class IndexGiaHanView extends Pane {
         getChildren().add(nutGiaHanSach);
     }
 
-    private void taoKhoiThongKe(String tieuDe, String conSo, double x, double y) {
+    private Label taoKhoiThongKe(String tieuDe, String conSo, double x, double y) {
         Label lblTieuDe = new Label(tieuDe);
         lblTieuDe.setLayoutX(x);
         lblTieuDe.setLayoutY(y);
@@ -139,6 +140,20 @@ public class IndexGiaHanView extends Pane {
         lblSo.setAlignment(Pos.CENTER);
         lblSo.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(lblSo);
+        return lblSo;
+    }
+
+    public void setDanhSachPhieu(List<String[]> danhSach, int tong, int daGiaHan, int choXuLy) {
+        this.danhSachPhieu.clear();
+        if (danhSach != null) {
+            this.danhSachPhieu.addAll(danhSach);
+        }
+        this.dongDangChon = null;
+        lblTongYeuCau.setText(String.valueOf(tong));
+        lblDaGiaHan.setText(String.valueOf(daGiaHan));
+        lblChoXuLy.setText(String.valueOf(choXuLy));
+        String kw = oTimKiem != null && oTimKiem.getText() != null ? oTimKiem.getText().trim().toLowerCase() : "";
+        veCacDongDuLieu(kw);
     }
 
     private void taoTieuDeCot(String tenCot, double x, double rong) {

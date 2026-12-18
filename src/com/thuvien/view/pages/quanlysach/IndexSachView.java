@@ -105,15 +105,22 @@ public class IndexSachView extends Pane {
         line1.setPrefWidth(900);
         khungNenXam.getChildren().add(line1);
 
-        // BƯỚC 5: Khung danh sách 7 dòng dữ liệu sách
         khungDanhSachDong = new VBox();
         khungDanhSachDong.setLayoutX(30);
         khungDanhSachDong.setLayoutY(143);
         khungDanhSachDong.setPrefWidth(900);
         khungNenXam.getChildren().add(khungDanhSachDong);
 
-        khoiTaoDuLieuMau();
         veCacDongDuLieu("");
+    }
+
+    public void setDanhSachSach(List<String[]> danhSach) {
+        this.danhSachSach.clear();
+        if (danhSach != null) {
+            this.danhSachSach.addAll(danhSach);
+        }
+        String kw = oTimKiem != null && oTimKiem.getText() != null ? oTimKiem.getText().trim().toLowerCase() : "";
+        veCacDongDuLieu(kw);
     }
 
     private void taoTieuDeCot(String tenCot, double x, double rong, Pane cha) {
@@ -163,26 +170,35 @@ public class IndexSachView extends Pane {
             Label lblTenSach = taoOVanBan(tenSach, 160, 320);
             Label lblSoLuong = taoOVanBan(soLuong, 480, 170);
 
-            // 2 nút thao tác: Sửa và Xóa
+            // 3 nút thao tác: Xem, Sửa và Xóa
+            Button nutXem = new Button("Xem");
+            nutXem.setLayoutX(645);
+            nutXem.setLayoutY(11);
+            nutXem.setPrefSize(65, 34);
+            nutXem.setStyle("-fx-background-color: #E8F5E9; -fx-text-fill: #2E7D32; -fx-font-weight: bold; -fx-cursor: hand;");
+            nutXem.setOnAction(e -> {
+                if (suKienXemChiTiet != null) suKienXemChiTiet.accept(dong);
+            });
+
             Button nutSua = new Button("Sửa");
-            nutSua.setLayoutX(685);
+            nutSua.setLayoutX(720);
             nutSua.setLayoutY(11);
-            nutSua.setPrefSize(75, 34);
+            nutSua.setPrefSize(65, 34);
             nutSua.setStyle("-fx-background-color: #E3F2FD; -fx-text-fill: #0E65C8; -fx-font-weight: bold; -fx-cursor: hand;");
             nutSua.setOnAction(e -> {
                 if (suKienSuaSach != null) suKienSuaSach.accept(dong);
             });
 
             Button nutXoa = new Button("Xóa");
-            nutXoa.setLayoutX(775);
+            nutXoa.setLayoutX(795);
             nutXoa.setLayoutY(11);
-            nutXoa.setPrefSize(75, 34);
+            nutXoa.setPrefSize(65, 34);
             nutXoa.setStyle("-fx-background-color: #FFEBEE; -fx-text-fill: #C62828; -fx-font-weight: bold; -fx-cursor: hand;");
             nutXoa.setOnAction(e -> {
                 if (suKienXoaSach != null) suKienXoaSach.accept(dong);
             });
 
-            hang.getChildren().addAll(lblMaSach, lblTenSach, lblSoLuong, nutSua, nutXoa);
+            hang.getChildren().addAll(lblMaSach, lblTenSach, lblSoLuong, nutXem, nutSua, nutXoa);
             khungDanhSachDong.getChildren().add(hang);
         }
     }

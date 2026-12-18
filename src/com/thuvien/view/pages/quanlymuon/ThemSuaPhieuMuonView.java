@@ -231,6 +231,33 @@ public class ThemSuaPhieuMuonView extends Pane {
         if (hanTra != null) oNgayHenTra.setText(hanTra.format(dtf));
     }
 
+    public void setDanhSachSach(List<com.thuvien.model.Sach> dsSach) {
+        if (dsSach == null || dsSach.isEmpty()) return;
+        danhSachMaSach = new String[dsSach.size()];
+        danhSachTenSach = new String[dsSach.size()];
+        danhSachSoLuongCon = new int[dsSach.size()];
+        hopChonSach.getItems().clear();
+        for (int i = 0; i < dsSach.size(); i++) {
+            com.thuvien.model.Sach s = dsSach.get(i);
+            danhSachMaSach[i] = s.getMaSach();
+            danhSachTenSach[i] = s.getTenSach();
+            danhSachSoLuongCon[i] = s.getSoLuongTon();
+            hopChonSach.getItems().add(s.getMaSach());
+        }
+        hopChonSach.setValue(danhSachMaSach[0]);
+        oTimKiemSach.setText(danhSachMaSach[0] + " - " + danhSachTenSach[0]);
+        oSoLuongCon.setText(String.valueOf(danhSachSoLuongCon[0]));
+    }
+
+    public TextField getOMaKH() { return oMaKH; }
+    public TextField getOHoTen() { return oHoTen; }
+    public TextField getOSdt() { return oSdt; }
+    public ComboBox<String> getHopChonSach() { return hopChonSach; }
+    public TextField getOSoLuongMuon() { return oSoLuongMuon; }
+    public TextField getOSoLuongCon() { return oSoLuongCon; }
+    public TextField getONgayMuon() { return oNgayMuon; }
+    public TextField getONgayHenTra() { return oNgayHenTra; }
+    public Button getBtnTaoPhieu() { return nutTaoPhieu; }
     public Button getBtnQuayLai() { return nutQuayLai; }
     public Button getBtnHuy() { return nutHuy; }
 }

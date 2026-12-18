@@ -27,6 +27,10 @@ public class TrangChuView extends VBox {
 
     private Label lblWelcome;
     private Label lblSubTitle;
+    private Label lblTongSachVal;
+    private Label lblDocGiaVal;
+    private Label lblDangMuonVal;
+    private Label lblQuaHanVal;
 
     public TrangChuView() {
         initUI();
@@ -41,10 +45,12 @@ public class TrangChuView extends VBox {
         lblWelcome = new Label("Chào mừng trở lại, User 1234! 👋");
         lblWelcome.setFont(Font.font("System", FontWeight.EXTRA_BOLD, 24));
         lblWelcome.setTextFill(Color.web("#1F2937"));
+        lblWelcome.setWrapText(true);
 
         lblSubTitle = new Label("Hệ thống quản lý thư viện - Tổng quan hoạt động hôm nay");
         lblSubTitle.setFont(Font.font("System", FontWeight.NORMAL, 14));
         lblSubTitle.setTextFill(Color.web("#6B7280"));
+        lblSubTitle.setWrapText(true);
 
         welcomeBox.getChildren().addAll(lblWelcome, lblSubTitle);
 
@@ -52,11 +58,16 @@ public class TrangChuView extends VBox {
         HBox statsContainer = new HBox(16);
         statsContainer.setAlignment(Pos.CENTER_LEFT);
 
-        statsContainer.getChildren().addAll(
-                createStatCard("📚 Tổng số sách", "12,450", "+120 trong tháng", "#0E65C8"),
-                createStatCard("👥 Độc giả hoạt động", "1,820", "+45 thành viên mới", "#10B981"),
-                createStatCard("🔄 Lượt mượn hiện tại", "342", "28 phiếu mới hôm nay", "#F59E0B"),
-                createStatCard("⚠️ Sách quá hạn", "18", "Cần gửi thông báo", "#EF4444"));
+        VBox cardTongSach = createStatCard("📚 Tổng số sách", "0", "Trong cơ sở dữ liệu", "#0E65C8");
+        VBox cardDocGia = createStatCard("👥 Độc giả hoạt động", "0", "Khách hàng đã đăng ký", "#10B981");
+        VBox cardDangMuon = createStatCard("🔄 Lượt mượn hiện tại", "0", "Phiếu đang mượn", "#F59E0B");
+        VBox cardQuaHan = createStatCard("⚠️ Sách quá hạn", "0", "Cần theo dõi / nhắc trả", "#EF4444");
+        lblTongSachVal = (Label) cardTongSach.getChildren().get(1);
+        lblDocGiaVal = (Label) cardDocGia.getChildren().get(1);
+        lblDangMuonVal = (Label) cardDangMuon.getChildren().get(1);
+        lblQuaHanVal = (Label) cardQuaHan.getChildren().get(1);
+
+        statsContainer.getChildren().addAll(cardTongSach, cardDocGia, cardDangMuon, cardQuaHan);
 
         // 3. Vùng hướng dẫn nghiệp vụ
         VBox guideBox = new VBox(12);
@@ -78,6 +89,7 @@ public class TrangChuView extends VBox {
         lblGuideDesc.setFont(Font.font("System", FontWeight.NORMAL, 14));
         lblGuideDesc.setTextFill(Color.web("#4B5563"));
         lblGuideDesc.setLineSpacing(6);
+        lblGuideDesc.setWrapText(true);
 
         guideBox.getChildren().addAll(lblGuideTitle, lblGuideDesc);
 
@@ -116,6 +128,7 @@ public class TrangChuView extends VBox {
         Label lblCardTitle = new Label(title);
         lblCardTitle.setFont(Font.font("System", FontWeight.SEMI_BOLD, 13));
         lblCardTitle.setTextFill(Color.web("#6B7280"));
+        lblCardTitle.setWrapText(true);
 
         Label lblCardValue = new Label(value);
         lblCardValue.setFont(Font.font("System", FontWeight.EXTRA_BOLD, 26));
@@ -124,8 +137,19 @@ public class TrangChuView extends VBox {
         Label lblCardSub = new Label(subText);
         lblCardSub.setFont(Font.font("System", FontWeight.NORMAL, 12));
         lblCardSub.setTextFill(Color.web("#9CA3AF"));
+        lblCardSub.setWrapText(true);
 
         card.getChildren().addAll(lblCardTitle, lblCardValue, lblCardSub);
         return card;
+    }
+
+    public void setThongKe(String tenNguoiDung, int tongSach, int tongDocGia, int dangMuon, int quaHan) {
+        if (tenNguoiDung != null && !tenNguoiDung.isBlank()) {
+            lblWelcome.setText("Chào mừng trở lại, " + tenNguoiDung + "! 👋");
+        }
+        lblTongSachVal.setText(String.valueOf(tongSach));
+        lblDocGiaVal.setText(String.valueOf(tongDocGia));
+        lblDangMuonVal.setText(String.valueOf(dangMuon));
+        lblQuaHanVal.setText(String.valueOf(quaHan));
     }
 }

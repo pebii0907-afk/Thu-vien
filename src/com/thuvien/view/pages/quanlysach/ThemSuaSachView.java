@@ -153,4 +153,10 @@ public class ThemSuaSachView extends Pane {
     public void setOnNavigateQuanLySach(Runnable suKien) { this.suKienVeQuanLySach = suKien; }
     public Button getBtnQuayLai() { return nutQuayLai; }
     public Button getBtnLuu() { return nutLuu; }
+    public TextField getOTenSach() { return oTenSach; }
+    public TextField getONgayXuatBan() { return oNgayXuatBan; }
+    public TextField getOTheLoai() { return oTheLoai; }
+    public TextField getONhaXuatBan() { return oNhaXuatBan; }
+    public TextField getOSoLuong() { return oSoLuong; }
+    public TextField getOViTriLuuTru() { return oViTriLuuTru; }
 }
