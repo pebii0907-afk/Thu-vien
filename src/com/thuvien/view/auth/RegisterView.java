@@ -160,6 +160,7 @@ public class RegisterView extends Pane {
         lblMessage.setLayoutX(780);
         lblMessage.setLayoutY(595);
         lblMessage.setPrefWidth(556);
+        lblMessage.setWrapText(true);
         lblMessage.setFont(Font.font("Inter", FontWeight.NORMAL, 14));
         lblMessage.setTextFill(Color.web("#E81313"));
 
@@ -184,6 +185,15 @@ public class RegisterView extends Pane {
                 lblMessage.setText("Vui lòng nhập đầy đủ thông tin!");
                 return;
             }
+
+            // KIỂM TRA ĐỊNH DẠNG MẬT KHẨU (tối thiểu 8 ký tự, 1 chữ hoa, 1 ký tự đặc biệt)
+            String passRegex = "^(?=.*[A-Z])(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{8,}$";
+            if (!pass.matches(passRegex)) {
+                lblMessage.setTextFill(Color.web("#E81313"));
+                lblMessage.setText("Mật khẩu phải từ 8 ký tự, gồm ít nhất 1 chữ hoa và 1 ký tự đặc biệt!");
+                return;
+            }
+
             if (!pass.equals(confirm)) {
                 lblMessage.setTextFill(Color.web("#E81313"));
                 lblMessage.setText("Mật khẩu nhập lại không khớp!");
