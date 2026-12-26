@@ -27,11 +27,11 @@ public class IndexPhieuMuonView extends Pane {
     private Consumer<String[]> suKienXoaPhieu;
 
     public IndexPhieuMuonView() {
-        // BƯỚC 1: Cài đặt kích thước vừa khít vùng contentArea của MainView (1000 x 760)
+      
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề & Điều hướng (Mép trái x = 35, mép phải x = 965)
+   
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(35);
         chuThuVien.setLayoutY(22);
@@ -53,7 +53,7 @@ public class IndexPhieuMuonView extends Pane {
         chuQuanLyMuon.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B4ECE;");
         getChildren().add(chuQuanLyMuon);
 
-        // Nút "+ Thêm phiếu" căn thẳng mép phải tại x = 965 (755 + 210 = 965)
+     
         nutThemPhieu = new Button("+ Thêm phiếu");
         nutThemPhieu.setLayoutX(755);
         nutThemPhieu.setLayoutY(45);
@@ -61,14 +61,14 @@ public class IndexPhieuMuonView extends Pane {
         nutThemPhieu.setStyle("-fx-background-color: #EAEAEA; -fx-border-color: #0E65C8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-cursor: hand;");
         getChildren().add(nutThemPhieu);
 
-        // BƯỚC 3: Tiêu đề "Danh sách" và ô "Tìm kiếm" (căn thẳng mép phải x = 965)
+      
         Label chuDanhSach = new Label("Danh sách");
         chuDanhSach.setLayoutX(35);
         chuDanhSach.setLayoutY(135);
         chuDanhSach.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(chuDanhSach);
 
-        // Ô tìm kiếm nằm gọn từ x = 585 đến x = 965 (rộng 380px)
+    
         oTimKiem = new TextField();
         oTimKiem.setPromptText("Tìm kiếm");
         oTimKiem.setLayoutX(585);
@@ -78,14 +78,14 @@ public class IndexPhieuMuonView extends Pane {
         oTimKiem.textProperty().addListener((obs, cu, moi) -> veCacDongDuLieu(moi.trim().toLowerCase()));
         getChildren().add(oTimKiem);
 
-        // Đường kẻ phân cách lớn (từ x = 35 đến x = 965 -> rộng 930px)
+      
         Separator duongKeLon = new Separator();
         duongKeLon.setLayoutX(35);
         duongKeLon.setLayoutY(198);
         duongKeLon.setPrefWidth(930);
         getChildren().add(duongKeLon);
 
-        // BƯỚC 4: Tiêu đề 5 cột của bảng (tổng chiều rộng 930px từ x = 35 đến x = 965)
+   
         taoTieuDeCot("Mã khách", 35, 130);
         taoTieuDeCot("Mã sách", 165, 130);
         taoTieuDeCot("Tên sách", 295, 290);
@@ -146,7 +146,7 @@ public class IndexPhieuMuonView extends Pane {
                     || dong[2].toLowerCase().contains(tuKhoa);
             if (!khop) continue;
 
-            // Mỗi hàng cao 54px để hiện đủ 7 dòng S01 -> S07 không bị cắt ở đáy
+         
             Pane hang = new Pane();
             hang.setPrefSize(930, 54);
             hang.setStyle("-fx-border-color: transparent transparent #D9D9D9 transparent; -fx-border-width: 1;");
@@ -156,7 +156,7 @@ public class IndexPhieuMuonView extends Pane {
             Label lblTenSach = taoOVanBan(dong[2], 260, 290);
             Label lblSoLuong = taoOVanBan(dong[3], 550, 140);
 
-            // 3 nút thao tác nằm gọn trong vùng 690 -> 930
+     
             Button nutXem = new Button("Xem");
             nutXem.setLayoutX(705);
             nutXem.setLayoutY(10);
