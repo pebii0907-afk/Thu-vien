@@ -30,11 +30,11 @@ public class IndexGiaHanView extends Pane {
     private Consumer<String[]> suKienMoFormGiaHan;
 
     public IndexGiaHanView() {
-        // BƯỚC 1: Kích thước chuẩn 1000 x 760 vừa khít contentArea của MainView
+
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề "Thư viện" và Breadcrumb "Gia hạn"
+
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(40);
         chuThuVien.setLayoutY(16);
@@ -50,7 +50,7 @@ public class IndexGiaHanView extends Pane {
         });
         getChildren().add(nutGiaHanNav);
 
-        // BƯỚC 3: Tiêu đề "Quản lý gia hạn sách" và ô tìm kiếm bo tròn (Rectangle 6)
+ 
         Label tieuDeChinh = new Label("Quản lý gia hạn sách");
         tieuDeChinh.setLayoutX(40);
         tieuDeChinh.setLayoutY(122);
@@ -66,19 +66,19 @@ public class IndexGiaHanView extends Pane {
         oTimKiem.textProperty().addListener((obs, cu, moi) -> veCacDongDuLieu(moi.trim().toLowerCase()));
         getChildren().add(oTimKiem);
 
-        // BƯỚC 4: 3 chỉ số thống kê
+    
         lblTongYeuCau = taoKhoiThongKe("Tổng yêu cầu", "0", 70, 228);
         lblDaGiaHan = taoKhoiThongKe("Đã gia hạn", "0", 415, 228);
         lblChoXuLy = taoKhoiThongKe("Chờ xử lý", "0", 740, 228);
 
-        // BƯỚC 5: Bảng "Danh sách phiếu mượn"
+  
         Label tieuDeBang = new Label("Danh sách phiếu mượn");
         tieuDeBang.setLayoutX(40);
         tieuDeBang.setLayoutY(325);
         tieuDeBang.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(tieuDeBang);
 
-        // Header 4 cột (tổng chiều rộng 920px từ x = 40 đến x = 960)
+       
         taoTieuDeCot("Mã phiếu", 40, 170);
         taoTieuDeCot("Khách hàng", 210, 330);
         taoTieuDeCot("Hạn trả", 540, 210);
@@ -98,7 +98,7 @@ public class IndexGiaHanView extends Pane {
 
         veCacDongDuLieu("");
 
-        // BƯỚC 6: Nút "Gia hạn sách" màu xanh #2952BA ở góc dưới bên phải (Rectangle 23)
+      
         nutGiaHanSach = new Button("Gia hạn sách");
         nutGiaHanSach.setLayoutX(720);
         nutGiaHanSach.setLayoutY(670);
@@ -214,7 +214,7 @@ public class IndexGiaHanView extends Pane {
         return lbl;
     }
 
-    // Các hàm kết nối với MainView.java
+   
     public void setOnNavigateGiaHan(Runnable suKien) { this.suKienVeGiaHan = suKien; }
     public void setOnGiaHanSach(Consumer<String[]> suKien) { this.suKienMoFormGiaHan = suKien; }
     public Button getBtnGiaHanSach() { return nutGiaHanSach; }
