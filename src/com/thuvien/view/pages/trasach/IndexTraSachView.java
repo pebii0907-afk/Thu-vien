@@ -33,11 +33,11 @@ public class IndexTraSachView extends Pane {
     private Consumer<String[]> suKienXemChiTiet;
 
     public IndexTraSachView() {
-        // BƯỚC 1: Kích thước chuẩn 1000 x 760 vừa khít contentArea của MainView
+     
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề "Thư viện" và Breadcrumb "Trang chủ / Trả sách"
+
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(45);
         chuThuVien.setLayoutY(15);
@@ -59,7 +59,7 @@ public class IndexTraSachView extends Pane {
         chuTraSachNav.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0E65C8; -fx-underline: true;");
         getChildren().add(chuTraSachNav);
 
-        // BƯỚC 3: Tiêu đề "Quản lý trả sách" và ô Tìm kiếm bo tròn 16px (Rectangle 6)
+
         Label chuQuanLyTraSach = new Label("Quản lý trả sách");
         chuQuanLyTraSach.setLayoutX(45);
         chuQuanLyTraSach.setLayoutY(115);
@@ -75,20 +75,19 @@ public class IndexTraSachView extends Pane {
         oTimKiem.textProperty().addListener((obs, cu, moi) -> veDanhSachPhieu(moi.trim().toLowerCase()));
         getChildren().add(oTimKiem);
 
-        // BƯỚC 4: 3 khối thống kê (Chờ trả: 35 | Đã trả: 80 | Quá hạn: 5)
+
         lblSoChoTra = taoTheThongKe("Chờ trả", "35", 75, 215, "#0E65C8");
         lblSoDaTra  = taoTheThongKe("Đã trả",  "80", 405, 215, "#16A34A");
         lblSoQuaHan = taoTheThongKe("Quá hạn", "5",  735, 215, "#DC2626");
 
-        // BƯỚC 5: Tiêu đề "Danh sách phiếu mượn" và bảng 4 cột
+
         Label chuDanhSachPhieu = new Label("Danh sách phiếu mượn");
         chuDanhSachPhieu.setLayoutX(45);
         chuDanhSachPhieu.setLayoutY(325);
         chuDanhSachPhieu.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(chuDanhSachPhieu);
 
-        // Header 4 cột (tổng rộng 910px từ x = 45 đến x = 955)
-        // Mã phiếu (180) | Khách hàng (330) | Hạn trả (200) | Trạng thái (200)
+
         taoTieuDeCot("Mã phiếu", 45, 180);
         taoTieuDeCot("Khách hàng", 225, 330);
         taoTieuDeCot("Hạn trả", 555, 200);
@@ -106,7 +105,7 @@ public class IndexTraSachView extends Pane {
         khungDanhSachPhieu.setPrefWidth(910);
         getChildren().add(khungDanhSachPhieu);
 
-        // BƯỚC 6: Nút "Xác nhận trả sách" ở góc dưới bên phải
+
         nutXacNhanTraSach = new Button("Xác nhận trả sách");
         nutXacNhanTraSach.setLayoutX(725);
         nutXacNhanTraSach.setLayoutY(685);
@@ -164,7 +163,7 @@ public class IndexTraSachView extends Pane {
         lblSo.setAlignment(Pos.CENTER);
         lblSo.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: " + mauSo + ";");
 
-        // Bấm vào thẻ để lọc theo trạng thái (bấm lại lần nữa để bỏ lọc)
+
         the.setOnMouseClicked(e -> {
             trangThaiLoc = trangThaiLoc.equalsIgnoreCase(tieuDe) ? "" : tieuDe;
             veDanhSachPhieu(oTimKiem.getText().trim().toLowerCase());
@@ -270,7 +269,7 @@ public class IndexTraSachView extends Pane {
         String trangThaiCu = phieuDangChon[3];
         phieuDangChon[3] = "Đã trả";
 
-        // Cập nhật lại số đếm trên 3 thẻ thống kê
+
         if ("Chờ trả".equalsIgnoreCase(trangThaiCu)) {
             lblSoChoTra.setText(String.valueOf(Integer.parseInt(lblSoChoTra.getText()) - 1));
         } else if ("Quá hạn".equalsIgnoreCase(trangThaiCu)) {
@@ -286,7 +285,7 @@ public class IndexTraSachView extends Pane {
         thanhCong.showAndWait();
     }
 
-    // Các hàm kết nối với MainView.java
+
     public void setOnNavigateTrangChu(Runnable suKien) { this.suKienVeTrangChu = suKien; }
     public void setOnViewChiTiet(Consumer<String[]> suKien) { this.suKienXemChiTiet = suKien; }
     public Button getBtnXacNhanTraSach() { return nutXacNhanTraSach; }
