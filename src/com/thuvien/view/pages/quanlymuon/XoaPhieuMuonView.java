@@ -13,11 +13,11 @@ public class XoaPhieuMuonView extends Pane {
     private Button nutKhong;
 
     public XoaPhieuMuonView() {
-        // BƯỚC 1: Lớp phủ mờ toàn màn hình (Frame 17: 1123 x 832) để đè lên trên trang danh sách
+       
         setPrefSize(1123, 832);
         setStyle("-fx-background-color: rgba(0, 0, 0, 0.35);");
 
-        // BƯỚC 2: Hộp thoại xác nhận màu trắng (Rectangle 48: 575 x 260) căn chính giữa
+       
         Pane hopThoai = new Pane();
         hopThoai.setLayoutX(274);
         hopThoai.setLayoutY(280);
@@ -25,7 +25,7 @@ public class XoaPhieuMuonView extends Pane {
         hopThoai.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #9A9393; -fx-border-width: 2; -fx-background-radius: 8; -fx-border-radius: 8;");
         getChildren().add(hopThoai);
 
-        // Câu hỏi xác nhận
+     
         cauHoiXacNhan = new Label("Bạn có chắc chắn muốn xóa không?");
         cauHoiXacNhan.setLayoutX(20);
         cauHoiXacNhan.setLayoutY(40);
@@ -34,7 +34,7 @@ public class XoaPhieuMuonView extends Pane {
         cauHoiXacNhan.setStyle("-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         hopThoai.getChildren().add(cauHoiXacNhan);
 
-        // Dòng hiển thị mã phiếu / sách sắp xóa
+   
         nhanThongTinXoa = new Label("");
         nhanThongTinXoa.setLayoutX(20);
         nhanThongTinXoa.setLayoutY(92);
@@ -43,7 +43,7 @@ public class XoaPhieuMuonView extends Pane {
         nhanThongTinXoa.setStyle("-fx-font-size: 18px; -fx-text-fill: #555555;");
         hopThoai.getChildren().add(nhanThongTinXoa);
 
-        // Nút "Có" (Rectangle 49)
+   
         nutCo = new Button("Có");
         nutCo.setLayoutX(115);
         nutCo.setLayoutY(155);
@@ -51,7 +51,7 @@ public class XoaPhieuMuonView extends Pane {
         nutCo.setStyle("-fx-background-color: #3765EF; -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-cursor: hand;");
         hopThoai.getChildren().add(nutCo);
 
-        // Nút "Không" (Rectangle 50)
+   
         nutKhong = new Button("Không");
         nutKhong.setLayoutX(330);
         nutKhong.setLayoutY(155);
@@ -60,7 +60,7 @@ public class XoaPhieuMuonView extends Pane {
         hopThoai.getChildren().add(nutKhong);
     }
 
-    // Các hàm kết nối với MainView.java
+ 
     public void setThongTinPhieuMuon(String maPhieu, String thongTinChiTiet) {
         nhanThongTinXoa.setText("Phiếu: " + maPhieu + " - " + thongTinChiTiet);
     }
