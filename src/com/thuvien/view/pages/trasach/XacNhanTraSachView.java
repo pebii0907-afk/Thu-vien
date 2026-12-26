@@ -26,11 +26,11 @@ public class XacNhanTraSachView extends Pane {
     private Runnable suKienVeTraSach;
 
     public XacNhanTraSachView() {
-        // BƯỚC 1: Kích thước chuẩn 1000 x 760 vừa khít contentArea của MainView
+
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề "Thư viện" và Breadcrumb "Trả sách / Xác nhận trả sách"
+
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(45);
         chuThuVien.setLayoutY(12);
@@ -52,7 +52,7 @@ public class XacNhanTraSachView extends Pane {
         chuXacNhanNav.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0E65C8;");
         getChildren().add(chuXacNhanNav);
 
-        // Tiêu đề chính & mô tả
+
         Label tieuDeChinh = new Label("Xác nhận trả sách");
         tieuDeChinh.setLayoutX(45);
         tieuDeChinh.setLayoutY(108);
@@ -65,7 +65,7 @@ public class XacNhanTraSachView extends Pane {
         moTa.setStyle("-fx-font-size: 19px; -fx-text-fill: #9A9393;");
         getChildren().add(moTa);
 
-        // BƯỚC 3: Khối "Thông tin phiếu mượn" (3 cột: Mã phiếu mượn | Mã khách hàng | Tên khách hàng)
+
         Label tieuDePhieu = new Label("Thông tin phiếu mượn");
         tieuDePhieu.setLayoutX(45);
         tieuDePhieu.setLayoutY(198);
@@ -81,15 +81,14 @@ public class XacNhanTraSachView extends Pane {
         taoNhanThongTin("Tên khách hàng", 610, 242);
         lblTenKH = taoGiaTriThongTin("Nguyễn Phương Thuý", 610, 275);
 
-        // BƯỚC 4: Bảng "Danh sách sách mượn" 3 cột (Tên sách | SL mượn | SL trả)
+
         Label tieuDeDsSach = new Label("Danh sách sách mượn");
         tieuDeDsSach.setLayoutX(45);
         tieuDeDsSach.setLayoutY(332);
         tieuDeDsSach.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(tieuDeDsSach);
 
-        // Header 3 cột (tổng rộng 860px từ x = 45 đến x = 905)
-        // Tên sách (420) | SL mượn (220) | SL trả (220)
+        
         taoTieuDeCot("Tên sách", 45, 420, Pos.CENTER_LEFT);
         taoTieuDeCot("SL mượn", 465, 220, Pos.CENTER);
         taoTieuDeCot("SL trả", 685, 220, Pos.CENTER);
@@ -106,11 +105,11 @@ public class XacNhanTraSachView extends Pane {
         khungDanhSachSach.setPrefWidth(860);
         getChildren().add(khungDanhSachSach);
 
-        // Dữ liệu mẫu 2 dòng như bản thiết kế Figma
+
         themDongSach("Lập trình Java", "2", "2");
         themDongSach("Cơ sở dữ liệu", "1", "1");
 
-        // BƯỚC 5: Mục "Thông tin trả sách" (Ngày trả thực tế & Tiền phạt)
+
         Label tieuDeTraSach = new Label("Thông tin trả sách");
         tieuDeTraSach.setLayoutX(45);
         tieuDeTraSach.setLayoutY(555);
@@ -129,7 +128,7 @@ public class XacNhanTraSachView extends Pane {
         lblTienPhat.setStyle("-fx-font-size: 20px; -fx-text-fill: #000000;");
         getChildren().add(lblTienPhat);
 
-        // BƯỚC 6: Nút "Huỷ" (Rectangle 21) và nút "Xác nhận trả sách" màu xanh lá #5FB844 (Rectangle 24)
+
         nutHuy = new Button("Huỷ");
         nutHuy.setLayoutX(585);
         nutHuy.setLayoutY(675);
@@ -202,7 +201,7 @@ public class XacNhanTraSachView extends Pane {
         khungDanhSachSach.getChildren().add(dong);
     }
 
-    // Các hàm truyền dữ liệu và điều hướng để MainView.java gọi vào
+
     public void setThongTinPhieu(String maPhieu, String maKH, String tenKH, String ngayTra, String tienPhat) {
         lblMaPhieu.setText(maPhieu);
         lblMaKH.setText(maKH);
