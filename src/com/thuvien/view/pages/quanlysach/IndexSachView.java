@@ -21,18 +21,18 @@ public class IndexSachView extends Pane {
 
     private List<String[]> danhSachSach = new ArrayList<>();
 
-    // Các sự kiện điều hướng để MainView gắn vào
+  
     private Runnable suKienVeTrangChu;
     private Consumer<String[]> suKienXemChiTiet;
     private Consumer<String[]> suKienSuaSach;
     private Consumer<String[]> suKienXoaSach;
 
     public IndexSachView() {
-        // BƯỚC 1: Cài đặt kích thước 1000 x 760 vừa khít contentArea của MainView
+   
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề "Thư viện" và Breadcrumb "Trang chủ / Thư viện sách"
+    
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(35);
         chuThuVien.setLayoutY(22);
@@ -54,7 +54,7 @@ public class IndexSachView extends Pane {
         chuThuVienSach.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B4ECE; -fx-underline: true;");
         getChildren().add(chuThuVienSach);
 
-        // Nút "+ Thêm sách" (Rectangle 7) căn thẳng mép phải x = 965
+    
         nutThemSach = new Button("+ Thêm sách");
         nutThemSach.setLayoutX(755);
         nutThemSach.setLayoutY(45);
@@ -62,7 +62,7 @@ public class IndexSachView extends Pane {
         nutThemSach.setStyle("-fx-background-color: #EAEAEA; -fx-border-color: #0E65C8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-cursor: hand;");
         getChildren().add(nutThemSach);
 
-        // BƯỚC 3: Khung nền xám nhạt (Rectangle 8)
+   
         Pane khungNenXam = new Pane();
         khungNenXam.setLayoutX(20);
         khungNenXam.setLayoutY(120);
@@ -70,7 +70,7 @@ public class IndexSachView extends Pane {
         khungNenXam.setStyle("-fx-background-color: #F5F5F5; -fx-background-radius: 8;");
         getChildren().add(khungNenXam);
 
-        // Tiêu đề "Danh sách" và ô "Tìm kiếm" (Rectangle 9)
+   
         Label chuDanhSach = new Label("Danh sách");
         chuDanhSach.setLayoutX(25);
         chuDanhSach.setLayoutY(15);
@@ -86,14 +86,14 @@ public class IndexSachView extends Pane {
         oTimKiem.textProperty().addListener((obs, cu, moi) -> veCacDongDuLieu(moi.trim().toLowerCase()));
         khungNenXam.getChildren().add(oTimKiem);
 
-        // Đường kẻ ngang phân cách lớn
+    
         Separator duongKeLon = new Separator();
         duongKeLon.setLayoutX(20);
         duongKeLon.setLayoutY(74);
         duongKeLon.setPrefWidth(920);
         khungNenXam.getChildren().add(duongKeLon);
 
-        // BƯỚC 4: Tiêu đề 4 cột thẳng hàng ngang (Mã sách | Tên sách | Số lượng | Thao tác)
+   
         taoTieuDeCot("Mã sách", 30, 160, khungNenXam);
         taoTieuDeCot("Tên sách", 190, 320, khungNenXam);
         taoTieuDeCot("Số lượng", 510, 170, khungNenXam);
@@ -159,7 +159,7 @@ public class IndexSachView extends Pane {
             Pane hang = new Pane();
             hang.setPrefSize(900, 56);
 
-            // Dòng S02 có màu nền xám nhạt (Rectangle 10) mặc định như thiết kế Figma
+           
             String mauNenMacDinh = maSach.equals("S02") ? "rgba(217, 217, 217, 0.45)" : "transparent";
             hang.setStyle("-fx-background-color: " + mauNenMacDinh + "; -fx-border-color: transparent transparent #D9D9D9 transparent; -fx-border-width: 1;");
 
@@ -170,7 +170,7 @@ public class IndexSachView extends Pane {
             Label lblTenSach = taoOVanBan(tenSach, 160, 320);
             Label lblSoLuong = taoOVanBan(soLuong, 480, 170);
 
-            // 3 nút thao tác: Xem, Sửa và Xóa
+        
             Button nutXem = new Button("Xem");
             nutXem.setLayoutX(645);
             nutXem.setLayoutY(11);
@@ -213,7 +213,7 @@ public class IndexSachView extends Pane {
         return lbl;
     }
 
-    // Các hàm kết nối với MainView.java
+  
     public void setOnNavigateTrangChu(Runnable suKien) { this.suKienVeTrangChu = suKien; }
     public Button getBtnThemSach() { return nutThemSach; }
     public void setOnViewChiTiet(Consumer<String[]> suKien) { this.suKienXemChiTiet = suKien; }
