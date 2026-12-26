@@ -30,18 +30,18 @@ public class ChiTietPhieuMuonView extends Pane {
     private Button nutSuaPhieu;
 
     public ChiTietPhieuMuonView() {
-        // BƯỚC 1: Cài đặt kích thước khung chính (Frame 14: 1141 x 816)
+     
         setPrefSize(1141, 816);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // Tiêu đề "Chi tiết phiếu mượn"
+    
         Label tieuDeChinh = new Label("Chi tiết phiếu mượn");
         tieuDeChinh.setLayoutX(26);
         tieuDeChinh.setLayoutY(18);
         tieuDeChinh.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: #2952BA;");
         getChildren().add(tieuDeChinh);
 
-        // Các nút điều hướng trên góc phải
+     
         nutQuayLai = new Button("← Quay lại");
         nutQuayLai.setLayoutX(720);
         nutQuayLai.setLayoutY(22);
@@ -63,7 +63,7 @@ public class ChiTietPhieuMuonView extends Pane {
         nutDong.setStyle("-fx-background-color: #D9D9D9; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;");
         getChildren().add(nutDong);
 
-        // BƯỚC 2: Khung nền xám nhạt (#F5F5F5 - Rectangle 16)
+    
         Pane khungForm = new Pane();
         khungForm.setLayoutX(16);
         khungForm.setLayoutY(82);
@@ -76,7 +76,7 @@ public class ChiTietPhieuMuonView extends Pane {
         tieuDeNho.setLayoutY(20);
         tieuDeNho.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: #000000;");
         khungForm.getChildren().add(tieuDeNho);
-        // BƯỚC 3: CỘT TRÁI
+ 
         taoNhan("Mã phiếu mượn", 100, 72, khungForm);
         oMaPhieuMuon = taoONhap("PM01", 100, 105, 350, 38, khungForm);
 
@@ -96,7 +96,7 @@ public class ChiTietPhieuMuonView extends Pane {
         taoNhan("Hạn trả", 100, 332, khungForm);
         oHanTra = taoONhap("15/12/2026", 100, 365, 350, 38, khungForm);
 
-        // BƯỚC 4: CỘT PHẢI
+     
         taoNhan("Tên khách hàng", 640, 72, khungForm);
         oTenKhachHang = taoONhap("Nguyễn Minh Hoàng", 640, 105, 350, 38, khungForm);
 
@@ -109,7 +109,7 @@ public class ChiTietPhieuMuonView extends Pane {
         taoNhan("CCCD KH", 640, 332, khungForm);
         oCccd = taoONhap("001203004567", 640, 365, 350, 38, khungForm);
 
-        // BƯỚC 5: Danh sách sách mượn
+     
         Label nhanDsSach = new Label("Danh sách sách mượn");
         nhanDsSach.setLayoutX(100);
         nhanDsSach.setLayoutY(435);
@@ -123,7 +123,7 @@ public class ChiTietPhieuMuonView extends Pane {
         nutThemSach.setOnAction(e -> themSachMoi());
         khungForm.getChildren().add(nutThemSach);
 
-        // Header bảng sách (Mã sách | Tên sách | Số lượng)
+    
         Pane headerBang = new Pane();
         headerBang.setLayoutX(100);
         headerBang.setLayoutY(485);
@@ -143,7 +143,7 @@ public class ChiTietPhieuMuonView extends Pane {
         khungDanhSachSach.setPrefWidth(890);
         khungForm.getChildren().add(khungDanhSachSach);
 
-        // Dữ liệu mặc định
+     
         themDongSachVaoBang("S01", "Tin học đại cương", "3");
         themDongSachVaoBang("S02", "Lập trình C++", "4");
     }
@@ -196,7 +196,7 @@ public class ChiTietPhieuMuonView extends Pane {
         maSach.ifPresent(ma -> themDongSachVaoBang(ma, "Sách mới thêm", "1"));
     }
 
-    // Các hàm kết nối với MainView.java
+  
     public void setThongTinPhieuMuon(String maPhieu, String maKH, String ngayMuon, String hanTra,
                                      String tenKH, String nhanVien, String trangThai, String sdt) {
         oMaPhieuMuon.setText(maPhieu);
