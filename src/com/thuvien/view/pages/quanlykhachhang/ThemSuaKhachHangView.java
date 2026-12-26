@@ -25,11 +25,11 @@ public class ThemSuaKhachHangView extends Pane {
     private Runnable suKienVeQuanLyKH;
 
     public ThemSuaKhachHangView() {
-        // BƯỚC 1: Kích thước chuẩn 1000 x 760 vừa khít contentArea của MainView
+   
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Thanh điều hướng "Trang chủ / Quản lý KH / Thêm/sửa KH"
+      
         nutQuanLyKH = new Button("Trang chủ / Quản lý KH /");
         nutQuanLyKH.setLayoutX(30);
         nutQuanLyKH.setLayoutY(24);
@@ -45,7 +45,7 @@ public class ThemSuaKhachHangView extends Pane {
         nhanCheDo.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0E65C8;");
         getChildren().add(nhanCheDo);
 
-        // Nút Quay lại góc phải (căn thẳng mép phải x = 960)
+    
         nutQuayLai = new Button("← Quay lại");
         nutQuayLai.setLayoutX(830);
         nutQuayLai.setLayoutY(22);
@@ -53,14 +53,14 @@ public class ThemSuaKhachHangView extends Pane {
         nutQuayLai.setStyle("-fx-background-color: #EAEAEA; -fx-background-radius: 10; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;");
         getChildren().add(nutQuayLai);
 
-        // BƯỚC 3: Tiêu đề lớn "Thông tin KH"
+  
         Label tieuDeChinh = new Label("Thông tin KH");
         tieuDeChinh.setLayoutX(40);
         tieuDeChinh.setLayoutY(80);
         tieuDeChinh.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(tieuDeChinh);
 
-        // BƯỚC 4: CỘT TRÁI (4 ô nhập liệu bo tròn 16px: Họ tên, Ngày tháng năm sinh, CCCD, Địa chỉ thường trú)
+     
         taoNhan("Họ tên", 45, 145);
         oHoTen = taoONhap("", 45, 182, 410, 46);
 
@@ -73,7 +73,7 @@ public class ThemSuaKhachHangView extends Pane {
         taoNhan("Địa chỉ thường trú", 45, 466);
         oDiaChi = taoONhap("", 45, 503, 410, 48);
 
-        // BƯỚC 5: CỘT PHẢI (3 ô nhập liệu bo tròn 16px: SĐT, Email, Mật khẩu)
+   
         taoNhan("SĐT", 545, 145);
         oSdt = taoONhap("", 545, 182, 410, 46);
 
@@ -88,14 +88,14 @@ public class ThemSuaKhachHangView extends Pane {
         oMatKhau.setStyle("-fx-background-color: #D9D9D9; -fx-background-radius: 16; -fx-font-size: 19px; -fx-padding: 0 15 0 15;");
         getChildren().add(oMatKhau);
 
-        // Dòng gợi ý mật khẩu ngay bên dưới ô Mật khẩu
+     
         Label goiYMatKhau = new Label("Mật khẩu gồm 8 ký tự, 1 chữ cái viết hoa");
         goiYMatKhau.setLayoutX(545);
         goiYMatKhau.setLayoutY(452);
         goiYMatKhau.setStyle("-fx-font-size: 17px; -fx-text-fill: #7E7474;");
         getChildren().add(goiYMatKhau);
 
-        // BƯỚC 6: Nút "Lưu" màu xanh #0E77EF bo tròn 16px (Rectangle 42)
+    
         nutLuu = new Button("Lưu");
         nutLuu.setLayoutX(760);
         nutLuu.setLayoutY(640);
@@ -103,7 +103,7 @@ public class ThemSuaKhachHangView extends Pane {
         nutLuu.setStyle("-fx-background-color: #0E77EF; -fx-background-radius: 16; -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #F5F5F5; -fx-cursor: hand;");
         getChildren().add(nutLuu);
 
-        // Sự kiện kiểm tra dữ liệu khi bấm Lưu
+   
         nutLuu.setOnAction(e -> {
             if (oHoTen.getText().trim().isEmpty()) {
                 Alert canhBao = new Alert(Alert.AlertType.WARNING);
@@ -137,7 +137,7 @@ public class ThemSuaKhachHangView extends Pane {
         return tf;
     }
 
-    // Các hàm kết nối với MainView.java
+  
     public void setCheDoThemMoi() {
         nhanCheDo.setText("Thêm KH");
         oHoTen.clear();
