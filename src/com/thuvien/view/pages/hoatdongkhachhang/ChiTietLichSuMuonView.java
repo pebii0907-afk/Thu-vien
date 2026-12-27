@@ -82,10 +82,8 @@ public class ChiTietLichSuMuonView extends Application {
         lblDetailCrumb.setTextFill(Color.web("#1B4ECE"));
         lblDetailCrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
 
-        // Khung nội dung chính (#F5F5F5)
         Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
 
-        // Tiêu đề bên trong khung
         Label lblSectionTitle = new Label("Chi tiết phiếu mượn");
         lblSectionTitle.setLayoutX(36);
         lblSectionTitle.setLayoutY(106);
@@ -94,12 +92,10 @@ public class ChiTietLichSuMuonView extends Application {
         lblSectionTitle.setTextFill(Color.BLACK);
         lblSectionTitle.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 26));
 
-        // Đường kẻ phân cách ngang
         Line divider = new Line(32, 164, 1008, 164);
         divider.setStroke(Color.web("#9A9393"));
         divider.setStrokeWidth(1.5);
 
-        // Khung tóm tắt sách bên trái
         Rectangle rectBookCard = createRect(56, 192, 300, 380, 8, "#D9D9D9", 0.7);
 
         Label lblBookHeading = new Label("Thông tin sách");
@@ -158,7 +154,6 @@ public class ChiTietLichSuMuonView extends Application {
         Label lblDueDateVal    = createInfoLabel("Hạn trả: " + dueDate, 416, 360);
         Label lblNoteVal       = createInfoLabel("Hình thức: Mượn trực tiếp tại thư viện", 416, 406);
 
-        // Nút "Quay lại"
         Button btnBack = new Button("← Quay lại lịch sử mượn");
         btnBack.setLayoutX(392);
         btnBack.setLayoutY(610);
