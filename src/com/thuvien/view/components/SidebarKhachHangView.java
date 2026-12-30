@@ -27,10 +27,6 @@ public class SidebarKhachHangView extends VBox {
     private Button btnMuaSach;
     private Button btnLichSuMua;
     private Button btnLichSuMuon;
-    private Button btnQuanLySach;
-    private Button btnQuanLyMuon;
-    private Button btnTraSach;
-    private Button btnQuanLyKH;
     private Button btnGiaHan;
     private Button btnTreHan;
     private Button btnDangXuat;
@@ -71,7 +67,7 @@ public class SidebarKhachHangView extends VBox {
 
         Separator topLine = new Separator();
 
-        // Danh sách nút chức năng (kết hợp mục khách hàng và quản lý/admin)
+        // Danh sách nút chức năng dành riêng cho khách hàng
         VBox menuBox = new VBox(8);
         menuBox.setPadding(new Insets(12, 0, 0, 0));
 
@@ -79,10 +75,6 @@ public class SidebarKhachHangView extends VBox {
         btnMuaSach = createMenuButton("🛒  Mua sách", false);
         btnLichSuMua = createMenuButton("🧾  Lịch sử mua", false);
         btnLichSuMuon = createMenuButton("📚  Lịch sử mượn", false);
-        btnQuanLySach = createMenuButton("▯  Quản lý sách", false);
-        btnQuanLyMuon = createMenuButton("▢  Quản lý mượn", false);
-        btnTraSach = createMenuButton("☑  Trả sách", false);
-        btnQuanLyKH = createMenuButton("♧  Quản lý khách hàng", false);
         btnGiaHan = createMenuButton("◷  Gia hạn", false);
         btnTreHan = createMenuButton("⚠  Trễ hạn", false);
 
@@ -93,10 +85,6 @@ public class SidebarKhachHangView extends VBox {
                 btnMuaSach,
                 btnLichSuMua,
                 btnLichSuMuon,
-                btnQuanLySach,
-                btnQuanLyMuon,
-                btnTraSach,
-                btnQuanLyKH,
                 btnGiaHan,
                 btnTreHan);
 
@@ -199,22 +187,6 @@ public class SidebarKhachHangView extends VBox {
 
     public Button getBtnLichSuMuon() {
         return btnLichSuMuon;
-    }
-
-    public Button getBtnQuanLySach() {
-        return btnQuanLySach;
-    }
-
-    public Button getBtnQuanLyMuon() {
-        return btnQuanLyMuon;
-    }
-
-    public Button getBtnTraSach() {
-        return btnTraSach;
-    }
-
-    public Button getBtnQuanLyKH() {
-        return btnQuanLyKH;
     }
 
     public Button getBtnGiaHan() {

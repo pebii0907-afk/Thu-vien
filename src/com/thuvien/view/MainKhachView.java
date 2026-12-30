@@ -14,8 +14,12 @@ import com.thuvien.view.pages.hoatdongkhachhang.TrangChuKhachHangView;
 import com.thuvien.view.pages.hoatdongkhachhang.TreHanView;
 import com.thuvien.view.pages.hoatdongkhachhang.XacNhanGiaHanView;
 import com.thuvien.view.pages.hoatdongkhachhang.XacNhanMuaSachView;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
@@ -25,9 +29,13 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.transform.Scale;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 public class MainKhachView extends BorderPane {
+
+    private static final double DESIGN_WIDTH = 1000.0;
 
     private SidebarKhachHangView sidebarView;
     private HeaderView headerView;
@@ -53,7 +61,8 @@ public class MainKhachView extends BorderPane {
     }
 
     private void initUI() {
-        this.setPrefSize(1440, 900);
+        this.setPrefSize(1200, 720);
+        this.setMinSize(0, 0);
         this.setBackground(new Background(
                 new BackgroundFill(Color.web("#F4F6F9"), CornerRadii.EMPTY, Insets.EMPTY)));
 
@@ -68,23 +77,25 @@ public class MainKhachView extends BorderPane {
 
         contentArea = new StackPane();
         contentArea.setMinSize(0, 0);
-        contentArea.setPadding(new Insets(16));
+        contentArea.setPadding(new Insets(8));
         contentArea.setBackground(new Background(
                 new BackgroundFill(Color.WHITE, new CornerRadii(8), Insets.EMPTY)));
 
         contentHolder = new StackPane();
+        contentHolder.setMinSize(0, 0);
         contentHolder.setAlignment(Pos.TOP_CENTER);
         contentHolder.setBackground(Background.EMPTY);
 
         contentScrollPane = new ScrollPane(contentHolder);
+        contentScrollPane.setMinSize(0, 0);
         contentScrollPane.setFitToWidth(true);
-        contentScrollPane.setFitToHeight(true);
-        contentScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        contentScrollPane.setFitToHeight(false);
+        contentScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         contentScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         contentScrollPane.setStyle("-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;");
         contentArea.getChildren().add(contentScrollPane);
 
-        BorderPane.setMargin(contentArea, new Insets(15));
+        BorderPane.setMargin(contentArea, new Insets(10));
         rightContainer.setCenter(contentArea);
 
         this.setCenter(rightContainer);
@@ -126,8 +137,11 @@ public class MainKhachView extends BorderPane {
 
         sidebarView.getBtnDangXuat().setOnAction(e -> {
             if (getScene() != null && getScene().getWindow() instanceof Stage stage) {
+                Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+                double w = Math.min(getScene().getWidth() > 0 ? getScene().getWidth() : 1200, bounds.getWidth());
+                double h = Math.min(getScene().getHeight() > 0 ? getScene().getHeight() : 720, bounds.getHeight());
                 LoginView loginView = new LoginView(stage);
-                stage.setScene(new Scene(loginView, 1440, 900));
+                stage.setScene(new Scene(loginView, w, h));
             }
         });
     }
@@ -287,8 +301,21 @@ public class MainKhachView extends BorderPane {
 
     public void setView(Node page) {
         if (contentHolder != null && page != null) {
-            contentHolder.getChildren().clear();
-            contentHolder.getChildren().add(page);
+            Scale scale = new Scale(1.0, 1.0, 0.0, 0.0);
+            DoubleBinding scaleBinding = Bindings.createDoubleBinding(() -> {
+                double viewportWidth = contentScrollPane.getViewportBounds().getWidth();
+                if (viewportWidth <= 0) {
+                    return 1.0;
+                }
+                return Math.min(1.0, viewportWidth / DESIGN_WIDTH);
+            }, contentScrollPane.viewportBoundsProperty());
+            scale.xProperty().bind(scaleBinding);
+            scale.yProperty().bind(scaleBinding);
+
+            page.getTransforms().setAll(scale);
+            Group scaledWrapper = new Group(page);
+
+            contentHolder.getChildren().setAll(scaledWrapper);
             if (contentScrollPane != null) {
                 contentScrollPane.setHvalue(0);
                 contentScrollPane.setVvalue(0);

@@ -1,16 +1,12 @@
 package com.thuvien.view.pages.hoatdongkhachhang;
 
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 
-public class ChiTietSachView {
+public class ChiTietSachView extends Pane {
 
     private final String bookCode;
     private final String bookName;
@@ -25,6 +21,80 @@ public class ChiTietSachView {
         this.borrowDate = borrowDate;
         this.dueDate = dueDate;
         this.status = status;
+
+        setPrefSize(1000, 760);
+        setStyle("-fx-background-color: #FFFFFF;");
+
+        Label chuThuVien = new Label("Thư viện");
+        chuThuVien.setLayoutX(35);
+        chuThuVien.setLayoutY(22);
+        chuThuVien.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: #1B4ECE; -fx-underline: true;");
+        getChildren().add(chuThuVien);
+
+        Button nutTrangChu = new Button("Trang chủ /");
+        nutTrangChu.setLayoutX(27);
+        nutTrangChu.setLayoutY(70);
+        nutTrangChu.setStyle("-fx-background-color: transparent; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #9A9393; -fx-underline: true; -fx-cursor: hand;");
+        nutTrangChu.setOnAction(e -> {
+            if (onBack != null) onBack.run();
+        });
+        getChildren().add(nutTrangChu);
+
+        Label chuChiTiet = new Label("Chi tiết sách");
+        chuChiTiet.setLayoutX(155);
+        chuChiTiet.setLayoutY(76);
+        chuChiTiet.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B4ECE;");
+        getChildren().add(chuChiTiet);
+
+        Button btnBack = new Button("← Quay lại");
+        btnBack.setLayoutX(755);
+        btnBack.setLayoutY(45);
+        btnBack.setPrefSize(210, 56);
+        btnBack.setStyle("-fx-background-color: #EAEAEA; -fx-border-color: #0E65C8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-cursor: hand;");
+        btnBack.setOnAction(e -> {
+            if (onBack != null) onBack.run();
+        });
+        getChildren().add(btnBack);
+
+        Pane khungNenXam = new Pane();
+        khungNenXam.setLayoutX(20);
+        khungNenXam.setLayoutY(120);
+        khungNenXam.setPrefSize(960, 620);
+        khungNenXam.setStyle("-fx-background-color: #F5F5F5; -fx-background-radius: 8;");
+        getChildren().add(khungNenXam);
+
+        Label chuThongTin = new Label("Thông tin sách");
+        chuThongTin.setLayoutX(25);
+        chuThongTin.setLayoutY(15);
+        chuThongTin.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #000000;");
+        khungNenXam.getChildren().add(chuThongTin);
+
+        Separator duongKeLon = new Separator();
+        duongKeLon.setLayoutX(20);
+        duongKeLon.setLayoutY(74);
+        duongKeLon.setPrefWidth(920);
+        khungNenXam.getChildren().add(duongKeLon);
+
+        taoNhan("Mã sách:", 60, 115, khungNenXam);
+        taoOHienThi(this.bookCode, 260, 115, 620, "#000000", khungNenXam);
+
+        taoNhan("Tên sách:", 60, 190, khungNenXam);
+        taoOHienThi(this.bookName, 260, 190, 620, "#000000", khungNenXam);
+
+        taoNhan("Ngày mượn:", 60, 265, khungNenXam);
+        taoOHienThi(this.borrowDate, 260, 265, 620, "#000000", khungNenXam);
+
+        taoNhan("Hạn trả:", 60, 340, khungNenXam);
+        taoOHienThi(this.dueDate, 260, 340, 620, "#000000", khungNenXam);
+
+        taoNhan("Trạng thái:", 60, 415, khungNenXam);
+        String mauTrangThai = "#0E65C8";
+        if ("Trễ hạn".equalsIgnoreCase(this.status)) {
+            mauTrangThai = "#C62828";
+        } else if ("Đã trả".equalsIgnoreCase(this.status)) {
+            mauTrangThai = "#2E7D32";
+        }
+        taoOHienThi(this.status, 260, 415, 620, mauTrangThai, khungNenXam);
     }
 
     public void setOnBack(Runnable onBack) {
@@ -32,79 +102,25 @@ public class ChiTietSachView {
     }
 
     public Pane createContent() {
-        Pane root = new Pane();
-        root.setPrefSize(1040, 730);
-        root.setMinSize(900, 650);
-
-        VBox card = new VBox(14);
-        card.setLayoutX(24);
-        card.setLayoutY(20);
-        card.setPrefSize(980, 660);
-        card.setPadding(new Insets(28));
-        card.setAlignment(Pos.TOP_LEFT);
-        card.setStyle(
-                "-fx-background-color: #F5F5F5;" +
-                "-fx-background-radius: 8;" +
-                "-fx-border-color: #D9D9D9;" +
-                "-fx-border-radius: 8;"
-        );
-
-        Label lblHeading = new Label("Chi tiết sách");
-        lblHeading.setFont(Font.font("Inter", FontWeight.BOLD, 28));
-        lblHeading.setTextFill(Color.web("#1B4ECE"));
-
-        Label lblName = createInfoLabel("Tên sách: " + bookName);
-        lblName.setFont(Font.font("Inter", FontWeight.BOLD, 22));
-        lblName.setTextFill(Color.web("#111827"));
-
-        Label lblCode = createInfoLabel("Mã sách: " + bookCode);
-        Label lblBorrow = createInfoLabel("Ngày mượn: " + borrowDate);
-        Label lblDue = createInfoLabel("Hạn trả: " + dueDate);
-
-        Label lblStatus = createInfoLabel("Trạng thái: " + status);
-        if ("Trễ hạn".equalsIgnoreCase(status)) {
-            lblStatus.setTextFill(Color.web("#DC2626"));
-        } else if ("Đã trả".equalsIgnoreCase(status)) {
-            lblStatus.setTextFill(Color.web("#15803D"));
-        } else {
-            lblStatus.setTextFill(Color.web("#0E65C8"));
-        }
-
-        Button btnBack = new Button("← Quay lại trang chủ");
-        btnBack.setPrefHeight(44);
-        btnBack.setPadding(new Insets(0, 20, 0, 20));
-        btnBack.setFont(Font.font("Inter", FontWeight.BOLD, 16));
-        btnBack.setTextFill(Color.WHITE);
-        btnBack.setStyle(
-                "-fx-background-color: #0E65C8;" +
-                "-fx-background-radius: 8;" +
-                "-fx-cursor: hand;"
-        );
-        btnBack.setOnAction(e -> {
-            if (onBack != null) {
-                onBack.run();
-            }
-        });
-
-        card.getChildren().addAll(
-                lblHeading,
-                lblName,
-                lblCode,
-                lblBorrow,
-                lblDue,
-                lblStatus,
-                btnBack
-        );
-
-        root.getChildren().add(card);
-        return root;
+        return this;
     }
 
-    private Label createInfoLabel(String text) {
-        Label label = new Label(text);
-        label.setFont(Font.font("Inter", FontWeight.MEDIUM, 18));
-        label.setTextFill(Color.web("#1F2937"));
-        label.setWrapText(true);
-        return label;
+    private void taoNhan(String chu, double x, double y, Pane cha) {
+        Label lbl = new Label(chu);
+        lbl.setLayoutX(x);
+        lbl.setLayoutY(y);
+        lbl.setPrefHeight(45);
+        lbl.setStyle("-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #000000;");
+        cha.getChildren().add(lbl);
+    }
+
+    private void taoOHienThi(String giaTri, double x, double y, double rong, String mauChu, Pane cha) {
+        TextField tf = new TextField(giaTri);
+        tf.setLayoutX(x);
+        tf.setLayoutY(y);
+        tf.setPrefSize(rong, 45);
+        tf.setEditable(false);
+        tf.setStyle("-fx-background-color: #D9D9D9; -fx-background-radius: 8; -fx-font-size: 19px; -fx-text-fill: " + mauChu + "; -fx-padding: 0 15 0 15;");
+        cha.getChildren().add(tf);
     }
 }

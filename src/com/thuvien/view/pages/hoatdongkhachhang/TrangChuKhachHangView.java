@@ -1,31 +1,20 @@
 package com.thuvien.view.pages.hoatdongkhachhang;
 
-import javafx.application.Application;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableCell;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontPosture;
-import javafx.scene.text.FontWeight;
-import javafx.stage.Stage;
+import javafx.scene.layout.VBox;
 
 import java.util.function.Consumer;
 
-public class TrangChuKhachHangView extends Application {
+public class TrangChuKhachHangView extends Pane {
 
     public static class PersonalBorrowRecord {
         private final String bookCode;
@@ -35,11 +24,11 @@ public class TrangChuKhachHangView extends Application {
         private final String status;
 
         public PersonalBorrowRecord(
-            String bookCode,
-            String bookName,
-            String borrowDate,
-            String dueDate,
-            String status
+                String bookCode,
+                String bookName,
+                String borrowDate,
+                String dueDate,
+                String status
         ) {
             this.bookCode = bookCode;
             this.bookName = bookName;
@@ -48,248 +37,169 @@ public class TrangChuKhachHangView extends Application {
             this.status = status;
         }
 
-        public String getBookCode() {
-            return bookCode;
-        }
-
-        public String getBookName() {
-            return bookName;
-        }
-
-        public String getBorrowDate() {
-            return borrowDate;
-        }
-
-        public String getDueDate() {
-            return dueDate;
-        }
-
-        public String getStatus() {
-            return status;
-        }
+        public String getBookCode() { return bookCode; }
+        public String getBookName() { return bookName; }
+        public String getBorrowDate() { return borrowDate; }
+        public String getDueDate() { return dueDate; }
+        public String getStatus() { return status; }
     }
 
     private final ObservableList<PersonalBorrowRecord> masterRecords = FXCollections.observableArrayList(
-        new PersonalBorrowRecord("S01", "Tin học đại cương", "01/12/2026", "15/12/2026", "Đang mượn"),
-        new PersonalBorrowRecord("S02", "Lập trình C++", "03/12/2026", "17/12/2026", "Đang mượn"),
-        new PersonalBorrowRecord("S03", "Giải tích 1", "10/11/2026", "24/11/2026", "Đã trả"),
-        new PersonalBorrowRecord("S04", "Cơ sở dữ liệu & SQL", "18/11/2026", "02/12/2026", "Trễ hạn"),
-        new PersonalBorrowRecord("S05", "Kiến trúc máy tính", "25/11/2026", "09/12/2026", "Đã gia hạn"),
-        new PersonalBorrowRecord("S06", "Triết học Mác - Lênin", "05/12/2026", "19/12/2026", "Đang mượn")
+            new PersonalBorrowRecord("S01", "Tin học đại cương", "01/12/2026", "15/12/2026", "Đang mượn"),
+            new PersonalBorrowRecord("S02", "Lập trình C++", "03/12/2026", "17/12/2026", "Đang mượn"),
+            new PersonalBorrowRecord("S03", "Giải tích 1", "10/11/2026", "24/11/2026", "Đã trả"),
+            new PersonalBorrowRecord("S04", "Cơ sở dữ liệu & SQL", "18/11/2026", "02/12/2026", "Trễ hạn"),
+            new PersonalBorrowRecord("S05", "Kiến trúc máy tính", "25/11/2026", "09/12/2026", "Đã gia hạn"),
+            new PersonalBorrowRecord("S06", "Triết học Mác - Lênin", "05/12/2026", "19/12/2026", "Đang mượn")
     );
 
     private final FilteredList<PersonalBorrowRecord> filteredRecords = new FilteredList<>(masterRecords, r -> true);
 
+    private Button btnTrangChu;
     private TextField txtSearch;
+    private VBox khungDanhSachDong;
     private Consumer<PersonalBorrowRecord> onSelectBookDetail;
+
+    public TrangChuKhachHangView() {
+        setPrefSize(1000, 760);
+        setStyle("-fx-background-color: #FFFFFF;");
+
+        Label chuThuVien = new Label("Thư viện");
+        chuThuVien.setLayoutX(35);
+        chuThuVien.setLayoutY(22);
+        chuThuVien.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: #1B4ECE; -fx-underline: true;");
+        getChildren().add(chuThuVien);
+
+        btnTrangChu = new Button("Trang chủ");
+        btnTrangChu.setLayoutX(27);
+        btnTrangChu.setLayoutY(70);
+        btnTrangChu.setStyle("-fx-background-color: transparent; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B4ECE;");
+        getChildren().add(btnTrangChu);
+
+        Pane khungNenXam = new Pane();
+        khungNenXam.setLayoutX(20);
+        khungNenXam.setLayoutY(120);
+        khungNenXam.setPrefSize(960, 620);
+        khungNenXam.setStyle("-fx-background-color: #F5F5F5; -fx-background-radius: 8;");
+        getChildren().add(khungNenXam);
+
+        Label chuDanhSach = new Label("Thư viện cá nhân");
+        chuDanhSach.setLayoutX(25);
+        chuDanhSach.setLayoutY(15);
+        chuDanhSach.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #000000;");
+        khungNenXam.getChildren().add(chuDanhSach);
+
+        txtSearch = new TextField();
+        txtSearch.setPromptText("Tìm kiếm");
+        txtSearch.setLayoutX(555);
+        txtSearch.setLayoutY(15);
+        txtSearch.setPrefSize(380, 44);
+        txtSearch.setStyle("-fx-background-color: #D9D9D9; -fx-background-radius: 8; -fx-font-size: 19px; -fx-padding: 0 15 0 15;");
+        txtSearch.textProperty().addListener((obs, oldVal, newVal) -> {
+            String keyword = newVal == null ? "" : newVal.trim().toLowerCase();
+            filteredRecords.setPredicate(item -> keyword.isEmpty()
+                    || item.getBookCode().toLowerCase().contains(keyword)
+                    || item.getBookName().toLowerCase().contains(keyword)
+                    || item.getBorrowDate().toLowerCase().contains(keyword)
+                    || item.getDueDate().toLowerCase().contains(keyword)
+                    || item.getStatus().toLowerCase().contains(keyword));
+            veCacDongDuLieu();
+        });
+        khungNenXam.getChildren().add(txtSearch);
+
+        Separator duongKeLon = new Separator();
+        duongKeLon.setLayoutX(20);
+        duongKeLon.setLayoutY(74);
+        duongKeLon.setPrefWidth(920);
+        khungNenXam.getChildren().add(duongKeLon);
+
+        taoTieuDeCot("Mã sách", 30, 100, khungNenXam);
+        taoTieuDeCot("Tên sách", 130, 270, khungNenXam);
+        taoTieuDeCot("Ngày mượn", 400, 145, khungNenXam);
+        taoTieuDeCot("Hạn trả", 545, 145, khungNenXam);
+        taoTieuDeCot("Trạng thái", 690, 145, khungNenXam);
+        taoTieuDeCot("Thao tác", 835, 95, khungNenXam);
+
+        Separator line1 = new Separator();
+        line1.setLayoutX(30);
+        line1.setLayoutY(140);
+        line1.setPrefWidth(900);
+        khungNenXam.getChildren().add(line1);
+
+        khungDanhSachDong = new VBox();
+        khungDanhSachDong.setLayoutX(30);
+        khungDanhSachDong.setLayoutY(143);
+        khungDanhSachDong.setPrefWidth(900);
+        khungNenXam.getChildren().add(khungDanhSachDong);
+
+        veCacDongDuLieu();
+    }
 
     public void setOnSelectBookDetail(Consumer<PersonalBorrowRecord> onSelectBookDetail) {
         this.onSelectBookDetail = onSelectBookDetail;
     }
 
-    @Override
-    public void start(Stage primaryStage) {
-        Pane root = createContent();
-
-        Scene scene = new Scene(root, 1040, 730);
-        primaryStage.setTitle("Thư viện cá nhân - JavaFX");
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
-
     public Pane createContent() {
-        Pane root = new Pane();
-        root.setPrefSize(1040, 730);
-        root.setMinSize(1040, 730);
-        root.setStyle("-fx-background-color: #FFFFFF;");
-
-        // Tiêu đề & breadcrumb
-        Label lblLibrary = new Label("Thư viện");
-        lblLibrary.setLayoutX(24);
-        lblLibrary.setLayoutY(10);
-        lblLibrary.setPrefSize(210, 44);
-        lblLibrary.setAlignment(Pos.CENTER_LEFT);
-        lblLibrary.setTextFill(Color.web("#1B4ECE"));
-        lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
-        lblLibrary.setUnderline(true);
-
-        Button btnHome = new Button("Trang chủ");
-        btnHome.setLayoutX(24);
-        btnHome.setLayoutY(54);
-        btnHome.setPrefSize(140, 24);
-        btnHome.setAlignment(Pos.CENTER_LEFT);
-        btnHome.setTextFill(Color.web("#9A9393"));
-        btnHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-        btnHome.setUnderline(true);
-        btnHome.setStyle("-fx-background-color: transparent; -fx-cursor: hand; -fx-padding: 0;");
-
-        // Khung nền nội dung
-        Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
-
-        Pane frame5 = new Pane();
-        frame5.setLayoutX(16);
-        frame5.setLayoutY(94);
-        frame5.setPrefSize(1008, 620);
-
-        Label lblSectionLibrary = new Label("Thư viện");
-        lblSectionLibrary.setLayoutX(20);
-        lblSectionLibrary.setLayoutY(14);
-        lblSectionLibrary.setPrefSize(240, 38);
-        lblSectionLibrary.setAlignment(Pos.CENTER_LEFT);
-        lblSectionLibrary.setTextFill(Color.BLACK);
-        lblSectionLibrary.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 24));
-
-        // Ô tìm kiếm
-        Rectangle rect9 = createRect(568, 14, 420, 42, 8, "#D9D9D9", 1.0);
-
-        txtSearch = new TextField();
-        txtSearch.setLayoutX(568);
-        txtSearch.setLayoutY(14);
-        txtSearch.setPrefSize(420, 42);
-        txtSearch.setPromptText("Tìm kiếm theo mã, tên sách hoặc trạng thái...");
-        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 15));
-        txtSearch.setStyle(
-            "-fx-background-color: transparent;" +
-            "-fx-text-fill: #000000;" +
-            "-fx-prompt-text-fill: #757575;" +
-            "-fx-padding: 0 12 0 12;"
-        );
-        txtSearch.textProperty().addListener((obs, oldVal, newVal) -> {
-            String keyword = newVal == null ? "" : newVal.trim().toLowerCase();
-            filteredRecords.setPredicate(item -> {
-                if (keyword.isEmpty()) {
-                    return true;
-                }
-                return item.getBookCode().toLowerCase().contains(keyword)
-                    || item.getBookName().toLowerCase().contains(keyword)
-                    || item.getBorrowDate().toLowerCase().contains(keyword)
-                    || item.getDueDate().toLowerCase().contains(keyword)
-                    || item.getStatus().toLowerCase().contains(keyword);
-            });
-        });
-
-        Line topDivider = createLine(20, 68, 988, 68, "#9A9393", 1.5);
-
-        Label lblSectionPersonal = new Label("Thư viện cá nhân");
-        lblSectionPersonal.setLayoutX(20);
-        lblSectionPersonal.setLayoutY(78);
-        lblSectionPersonal.setPrefSize(260, 38);
-        lblSectionPersonal.setAlignment(Pos.CENTER_LEFT);
-        lblSectionPersonal.setTextFill(Color.BLACK);
-        lblSectionPersonal.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 24));
-
-        TableView<PersonalBorrowRecord> table = createBorrowTable(frame5);
-        table.setLayoutX(20);
-        table.setLayoutY(126);
-        table.setPrefSize(968, 472);
-
-        frame5.getChildren().addAll(
-            lblSectionLibrary, rect9, txtSearch,
-            topDivider, lblSectionPersonal, table
-        );
-
-        root.getChildren().addAll(
-            lblLibrary, btnHome, rect8, frame5
-        );
-
-        return root;
+        return this;
     }
 
-    private TableView<PersonalBorrowRecord> createBorrowTable(Pane frame5) {
-        TableView<PersonalBorrowRecord> table = new TableView<>();
-        table.setItems(filteredRecords);
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        table.setFixedCellSize(46);
-        table.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #D9D9D9; -fx-background-radius: 8; -fx-border-radius: 8;");
-
-        TableColumn<PersonalBorrowRecord, String> codeCol = new TableColumn<>("Mã sách");
-        codeCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBookCode()));
-        codeCol.setPrefWidth(120);
-        codeCol.setCellFactory(col -> createCenteredCell("#111827", FontWeight.MEDIUM));
-
-        TableColumn<PersonalBorrowRecord, String> nameCol = new TableColumn<>("Tên sách");
-        nameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBookName()));
-        nameCol.setPrefWidth(318);
-        nameCol.setCellFactory(col -> new TableCell<>() {
-            @Override
-            protected void updateItem(String name, boolean empty) {
-                super.updateItem(name, empty);
-                if (empty || name == null) {
-                    setText(null);
-                    setGraphic(null);
-                } else {
-                    setText(name);
-                    setAlignment(Pos.CENTER_LEFT);
-                    setTextFill(Color.web("#0E65C8"));
-                    setUnderline(true);
-                    setFont(Font.font("Inter", FontWeight.MEDIUM, 15));
-                    setStyle("-fx-cursor: hand;");
-                    setOnMouseClicked(e -> {
-                        PersonalBorrowRecord item = getTableView().getItems().get(getIndex());
-                        handleBookClick(item, frame5);
-                    });
-                }
-            }
-        });
-
-        TableColumn<PersonalBorrowRecord, String> borrowCol = new TableColumn<>("Ngày mượn");
-        borrowCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBorrowDate()));
-        borrowCol.setPrefWidth(170);
-        borrowCol.setCellFactory(col -> createCenteredCell("#374151", FontWeight.NORMAL));
-
-        TableColumn<PersonalBorrowRecord, String> dueCol = new TableColumn<>("Hạn trả");
-        dueCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDueDate()));
-        dueCol.setPrefWidth(170);
-        dueCol.setCellFactory(col -> createCenteredCell("#374151", FontWeight.NORMAL));
-
-        TableColumn<PersonalBorrowRecord, String> statusCol = new TableColumn<>("Trạng thái");
-        statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
-        statusCol.setPrefWidth(190);
-        statusCol.setCellFactory(col -> new TableCell<>() {
-            @Override
-            protected void updateItem(String status, boolean empty) {
-                super.updateItem(status, empty);
-                if (empty || status == null) {
-                    setText(null);
-                    setGraphic(null);
-                } else {
-                    setText(status);
-                    setAlignment(Pos.CENTER);
-                    setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 15));
-                    if ("Trễ hạn".equalsIgnoreCase(status)) {
-                        setTextFill(Color.web("#DC2626"));
-                    } else if ("Đã trả".equalsIgnoreCase(status)) {
-                        setTextFill(Color.web("#15803D"));
-                    } else {
-                        setTextFill(Color.web("#1B4ECE"));
-                    }
-                }
-            }
-        });
-
-        table.getColumns().addAll(codeCol, nameCol, borrowCol, dueCol, statusCol);
-        return table;
+    private void taoTieuDeCot(String tenCot, double x, double rong, Pane cha) {
+        Label nhan = new Label(tenCot);
+        nhan.setLayoutX(x);
+        nhan.setLayoutY(96);
+        nhan.setPrefSize(rong, 35);
+        nhan.setAlignment(Pos.CENTER);
+        nhan.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #000000;");
+        cha.getChildren().add(nhan);
     }
 
-    private TableCell<PersonalBorrowRecord, String> createCenteredCell(String colorHex, FontWeight weight) {
-        return new TableCell<>() {
-            @Override
-            protected void updateItem(String text, boolean empty) {
-                super.updateItem(text, empty);
-                if (empty || text == null) {
-                    setText(null);
-                    setGraphic(null);
-                } else {
-                    setText(text);
-                    setAlignment(Pos.CENTER);
-                    setTextFill(Color.web(colorHex));
-                    setFont(Font.font("Inter", weight, 15));
-                }
+    private void veCacDongDuLieu() {
+        khungDanhSachDong.getChildren().clear();
+
+        for (PersonalBorrowRecord item : filteredRecords) {
+            Pane hang = new Pane();
+            hang.setPrefSize(900, 54);
+            hang.setStyle("-fx-border-color: transparent transparent #D9D9D9 transparent; -fx-border-width: 1;");
+
+            Label lblCode = taoOVanBan(item.getBookCode(), 0, 100, "#000000");
+            Label lblName = taoOVanBan(item.getBookName(), 100, 270, "#0E65C8");
+            lblName.setStyle("-fx-font-size: 19px; -fx-text-fill: #0E65C8; -fx-underline: true; -fx-cursor: hand;");
+            lblName.setOnMouseClicked(e -> handleBookClick(item));
+
+            Label lblBorrow = taoOVanBan(item.getBorrowDate(), 370, 145, "#000000");
+            Label lblDue = taoOVanBan(item.getDueDate(), 515, 145, "#000000");
+
+            String statusColor = "#0E65C8";
+            if ("Trễ hạn".equalsIgnoreCase(item.getStatus())) {
+                statusColor = "#C62828";
+            } else if ("Đã trả".equalsIgnoreCase(item.getStatus())) {
+                statusColor = "#2E7D32";
             }
-        };
+            Label lblStatus = taoOVanBan(item.getStatus(), 660, 145, statusColor);
+
+            Button nutXem = new Button("Xem");
+            nutXem.setLayoutX(820);
+            nutXem.setLayoutY(10);
+            nutXem.setPrefSize(65, 34);
+            nutXem.setStyle("-fx-background-color: #E8F5E9; -fx-text-fill: #2E7D32; -fx-font-weight: bold; -fx-cursor: hand;");
+            nutXem.setOnAction(e -> handleBookClick(item));
+
+            hang.getChildren().addAll(lblCode, lblName, lblBorrow, lblDue, lblStatus, nutXem);
+            khungDanhSachDong.getChildren().add(hang);
+        }
     }
 
-    private void handleBookClick(PersonalBorrowRecord item, Pane frame5) {
+    private Label taoOVanBan(String noiDung, double x, double rong, String mauChu) {
+        Label lbl = new Label(noiDung);
+        lbl.setLayoutX(x);
+        lbl.setLayoutY(7);
+        lbl.setPrefSize(rong, 40);
+        lbl.setAlignment(Pos.CENTER);
+        lbl.setStyle("-fx-font-size: 19px; -fx-text-fill: " + mauChu + ";");
+        return lbl;
+    }
+
+    private void handleBookClick(PersonalBorrowRecord item) {
         if (onSelectBookDetail != null) {
             onSelectBookDetail.accept(item);
         } else {
@@ -297,33 +207,11 @@ public class TrangChuKhachHangView extends Application {
             alert.setTitle("Chi tiết sách");
             alert.setHeaderText(item.getBookName() + " (" + item.getBookCode() + ")");
             alert.setContentText(
-                "Ngày mượn: " + item.getBorrowDate() +
-                "\nHạn trả: " + item.getDueDate() +
-                "\nTrạng thái: " + item.getStatus()
+                    "Ngày mượn: " + item.getBorrowDate() +
+                    "\nHạn trả: " + item.getDueDate() +
+                    "\nTrạng thái: " + item.getStatus()
             );
             alert.showAndWait();
         }
-    }
-
-    private Rectangle createRect(double x, double y, double w, double h, double radius, String hexColor, double opacity) {
-        Rectangle r = new Rectangle(w, h);
-        r.setLayoutX(x);
-        r.setLayoutY(y);
-        r.setArcWidth(radius * 2);
-        r.setArcHeight(radius * 2);
-        r.setFill(Color.web(hexColor));
-        r.setOpacity(opacity);
-        return r;
-    }
-
-    private Line createLine(double startX, double startY, double endX, double endY, String hexColor, double strokeWidth) {
-        Line line = new Line(startX, startY, endX, endY);
-        line.setStroke(Color.web(hexColor));
-        line.setStrokeWidth(strokeWidth);
-        return line;
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }
