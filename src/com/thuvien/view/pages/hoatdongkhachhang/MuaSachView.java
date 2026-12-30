@@ -1,33 +1,20 @@
 package com.thuvien.view.pages.hoatdongkhachhang;
 
-import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontPosture;
-import javafx.scene.text.FontWeight;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextFlow;
-import javafx.stage.Stage;
+import javafx.scene.layout.VBox;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.function.Consumer;
 
-public class MuaSachView extends Application {
+public class MuaSachView extends Pane {
 
     public static class BookPurchaseItem {
         private final String bookCode;
@@ -40,35 +27,119 @@ public class MuaSachView extends Application {
             this.priceText = priceText;
         }
 
-        public String getBookCode() {
-            return bookCode;
-        }
-
-        public String getBookName() {
-            return bookName;
-        }
-
-        public String getPriceText() {
-            return priceText;
-        }
+        public String getBookCode() { return bookCode; }
+        public String getBookName() { return bookName; }
+        public String getPriceText() { return priceText; }
     }
 
     private final ObservableList<BookPurchaseItem> masterBooks = FXCollections.observableArrayList(
-        new BookPurchaseItem("S01", "Tin học đại cương", "100.000"),
-        new BookPurchaseItem("S02", "Lập trình C++", "60.000"),
-        new BookPurchaseItem("S03", "Giải tích 1", "80.000"),
-        new BookPurchaseItem("S04", "Giải tích 2", "75.000"),
-        new BookPurchaseItem("S05", "Triết học", "40.000"),
-        new BookPurchaseItem("S06", "Vật lý 1", "65.000"),
-        new BookPurchaseItem("S07", "Vật lý 2", "60.000")
+            new BookPurchaseItem("S01", "Tin học đại cương", "100.000"),
+            new BookPurchaseItem("S02", "Lập trình C++", "60.000"),
+            new BookPurchaseItem("S03", "Giải tích 1", "80.000"),
+            new BookPurchaseItem("S04", "Giải tích 2", "75.000"),
+            new BookPurchaseItem("S05", "Triết học", "40.000"),
+            new BookPurchaseItem("S06", "Vật lý 1", "65.000"),
+            new BookPurchaseItem("S07", "Vật lý 2", "60.000")
     );
 
     private final FilteredList<BookPurchaseItem> filteredBooks = new FilteredList<>(masterBooks, p -> true);
-    private final List<Node> dynamicRowNodes = new ArrayList<>();
 
+    private Button nutTrangChu;
+    private Button btnHistoryBuy;
     private TextField txtSearch;
+    private VBox khungDanhSachDong;
     private Consumer<XacNhanMuaSachView> onSelectBookToBuy;
     private Runnable onOpenLichSuMua;
+
+    public MuaSachView() {
+        setPrefSize(1000, 760);
+        setStyle("-fx-background-color: #FFFFFF;");
+
+        Label chuThuVien = new Label("Thư viện");
+        chuThuVien.setLayoutX(35);
+        chuThuVien.setLayoutY(22);
+        chuThuVien.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: #1B4ECE; -fx-underline: true;");
+        getChildren().add(chuThuVien);
+
+        nutTrangChu = new Button("Trang chủ /");
+        nutTrangChu.setLayoutX(27);
+        nutTrangChu.setLayoutY(70);
+        nutTrangChu.setStyle("-fx-background-color: transparent; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #9A9393; -fx-underline: true; -fx-cursor: hand;");
+        getChildren().add(nutTrangChu);
+
+        Label chuMuaSach = new Label("Mua sách");
+        chuMuaSach.setLayoutX(155);
+        chuMuaSach.setLayoutY(76);
+        chuMuaSach.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B4ECE;");
+        getChildren().add(chuMuaSach);
+
+        btnHistoryBuy = new Button("Lịch sử mua");
+        btnHistoryBuy.setLayoutX(755);
+        btnHistoryBuy.setLayoutY(45);
+        btnHistoryBuy.setPrefSize(210, 56);
+        btnHistoryBuy.setStyle("-fx-background-color: #EAEAEA; -fx-border-color: #0E65C8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-cursor: hand;");
+        btnHistoryBuy.setOnAction(e -> {
+            if (onOpenLichSuMua != null) {
+                onOpenLichSuMua.run();
+            } else {
+                showInfo("Lịch sử mua", "Mở màn hình lịch sử mua sách.");
+            }
+        });
+        getChildren().add(btnHistoryBuy);
+
+        Pane khungNenXam = new Pane();
+        khungNenXam.setLayoutX(20);
+        khungNenXam.setLayoutY(120);
+        khungNenXam.setPrefSize(960, 620);
+        khungNenXam.setStyle("-fx-background-color: #F5F5F5; -fx-background-radius: 8;");
+        getChildren().add(khungNenXam);
+
+        Label chuDanhSach = new Label("Danh sách sách bán");
+        chuDanhSach.setLayoutX(25);
+        chuDanhSach.setLayoutY(15);
+        chuDanhSach.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #000000;");
+        khungNenXam.getChildren().add(chuDanhSach);
+
+        txtSearch = new TextField();
+        txtSearch.setPromptText("Tìm kiếm");
+        txtSearch.setLayoutX(555);
+        txtSearch.setLayoutY(15);
+        txtSearch.setPrefSize(380, 44);
+        txtSearch.setStyle("-fx-background-color: #D9D9D9; -fx-background-radius: 8; -fx-font-size: 19px; -fx-padding: 0 15 0 15;");
+        txtSearch.textProperty().addListener((obs, oldVal, newVal) -> {
+            String keyword = newVal == null ? "" : newVal.trim().toLowerCase();
+            filteredBooks.setPredicate(item -> keyword.isEmpty()
+                    || item.getBookCode().toLowerCase().contains(keyword)
+                    || item.getBookName().toLowerCase().contains(keyword));
+            veCacDongDuLieu();
+        });
+        khungNenXam.getChildren().add(txtSearch);
+
+        Separator duongKeLon = new Separator();
+        duongKeLon.setLayoutX(20);
+        duongKeLon.setLayoutY(74);
+        duongKeLon.setPrefWidth(920);
+        khungNenXam.getChildren().add(duongKeLon);
+
+        taoTieuDeCot("Mã sách", 30, 140, khungNenXam);
+        taoTieuDeCot("Tên sách", 170, 410, khungNenXam);
+        taoTieuDeCot("Giá tiền (đ)", 580, 190, khungNenXam);
+        taoTieuDeCot("Thao tác", 770, 160, khungNenXam);
+
+        Separator line1 = new Separator();
+        line1.setLayoutX(30);
+        line1.setLayoutY(140);
+        line1.setPrefWidth(900);
+        khungNenXam.getChildren().add(line1);
+
+        khungDanhSachDong = new VBox();
+        khungDanhSachDong.setLayoutX(30);
+        khungDanhSachDong.setLayoutY(143);
+        khungDanhSachDong.setPrefWidth(900);
+        khungNenXam.getChildren().add(khungDanhSachDong);
+
+        veCacDongDuLieu();
+    }
 
     public void setOnSelectBookToBuy(Consumer<XacNhanMuaSachView> onSelectBookToBuy) {
         this.onSelectBookToBuy = onSelectBookToBuy;
@@ -78,218 +149,71 @@ public class MuaSachView extends Application {
         this.onOpenLichSuMua = onOpenLichSuMua;
     }
 
-    @Override
-    public void start(Stage primaryStage) {
-        Pane root = createContent();
-
-        Scene scene = new Scene(root, 1040, 730);
-        primaryStage.setTitle("Mua sách - JavaFX");
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
-
     public Pane createContent() {
-        Pane root = new Pane();
-        root.setPrefSize(1040, 730);
-        root.setMinSize(1040, 730);
-        root.setStyle("-fx-background-color: #FFFFFF;");
-
-        // ================= TIÊU ĐỀ TRANG, TÌM KIẾM & NÚT LỊCH SỬ MUA =================
-        Label lblPageTitle = new Label("Thư viện");
-        lblPageTitle.setLayoutX(24);
-        lblPageTitle.setLayoutY(10);
-        lblPageTitle.setPrefSize(210, 44);
-        lblPageTitle.setAlignment(Pos.CENTER_LEFT);
-        lblPageTitle.setTextFill(Color.web("#1B4ECE"));
-        lblPageTitle.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
-        lblPageTitle.setUnderline(true);
-
-        Text txtHomeCrumb = new Text("Trang chủ / ");
-        txtHomeCrumb.setFill(Color.web("#9A9393"));
-        txtHomeCrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-
-        Text txtBuyCrumb = new Text("Mua sách");
-        txtBuyCrumb.setFill(Color.web("#1B4ECE"));
-        txtBuyCrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-        txtBuyCrumb.setUnderline(true);
-
-        TextFlow breadcrumbFlow = new TextFlow(txtHomeCrumb, txtBuyCrumb);
-        breadcrumbFlow.setLayoutX(24);
-        breadcrumbFlow.setLayoutY(54);
-        breadcrumbFlow.setPrefSize(260, 26);
-
-        Rectangle rectSearchBg = createRect(360, 24, 420, 44, 10, "#E5E7EB", 1.0);
-
-        txtSearch = new TextField();
-        txtSearch.setLayoutX(360);
-        txtSearch.setLayoutY(24);
-        txtSearch.setPrefSize(420, 44);
-        txtSearch.setPromptText("Tìm kiếm theo mã hoặc tên sách...");
-        txtSearch.setFont(Font.font("Inter", FontWeight.MEDIUM, 16));
-        txtSearch.setStyle(
-            "-fx-background-color: transparent;" +
-            "-fx-text-fill: #000000;" +
-            "-fx-prompt-text-fill: #6B7280;" +
-            "-fx-padding: 0 14 0 14;"
-        );
-        txtSearch.textProperty().addListener((obs, oldVal, newVal) -> {
-            String keyword = newVal == null ? "" : newVal.trim().toLowerCase();
-            filteredBooks.setPredicate(item -> {
-                if (keyword.isEmpty()) {
-                    return true;
-                }
-                return item.getBookCode().toLowerCase().contains(keyword)
-                    || item.getBookName().toLowerCase().contains(keyword);
-            });
-            renderBookRows(root);
-        });
-
-        Rectangle rectAddBuy = createRect(816, 18, 200, 54, 8, "#EAEAEA", 1.0);
-        rectAddBuy.setStroke(Color.web("#0E65C8"));
-        rectAddBuy.setStrokeWidth(1.0);
-
-        Button btnHistoryBuy = new Button("Lịch sử mua");
-        btnHistoryBuy.setLayoutX(816);
-        btnHistoryBuy.setLayoutY(18);
-        btnHistoryBuy.setPrefSize(200, 54);
-        btnHistoryBuy.setAlignment(Pos.CENTER);
-        btnHistoryBuy.setTextFill(Color.BLACK);
-        btnHistoryBuy.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-        btnHistoryBuy.setUnderline(true);
-        btnHistoryBuy.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
-        btnHistoryBuy.setOnAction(e -> {
-            if (onOpenLichSuMua != null) {
-                onOpenLichSuMua.run();
-            } else {
-                showInfo("Lịch sử mua", "Mở màn hình lịch sử mua sách.");
-            }
-        });
-
-        // ================= KHUNG BẢNG NỘI DUNG =================
-        Rectangle rectContentPanel = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
-
-        // Các đường kẻ dọc
-        Line line21 = createLine(200, 110, 200, 646, "#9A9393", 1.0);
-        Line line22 = createLine(740, 110, 740, 646, "#9A9393", 1.0);
-
-        // Các đường kẻ ngang
-        Line line24 = createLine(28, 170, 1012, 170, "#9A9393", 1.0);
-        Line line25 = createLine(28, 238, 1012, 238, "#9A9393", 1.0);
-        Line line26 = createLine(28, 306, 1012, 306, "#9A9393", 1.0);
-        Line line28 = createLine(28, 374, 1012, 374, "#9A9393", 1.0);
-        Line line27 = createLine(28, 442, 1012, 442, "#9A9393", 1.0);
-        Line line29 = createLine(28, 510, 1012, 510, "#9A9393", 1.0);
-        Line line30 = createLine(28, 578, 1012, 578, "#9A9393", 1.0);
-        Line line31 = createLine(28, 646, 1012, 646, "#9A9393", 1.0);
-
-        // Tiêu đề cột
-        Label colCode = createHeaderLabel("Mã sách", 36, 122, 156, 32);
-        Label colName = createHeaderLabel("Tên sách", 216, 122, 508, 32);
-        Label colPrice = createHeaderLabel("Giá tiền(đ)", 756, 122, 248, 32);
-
-        root.getChildren().addAll(
-            lblPageTitle, breadcrumbFlow, rectSearchBg, txtSearch, rectAddBuy, btnHistoryBuy,
-            rectContentPanel,
-            line21, line22,
-            line24, line25, line26, line28, line27, line29, line30, line31,
-            colCode, colName, colPrice
-        );
-
-        renderBookRows(root);
-        return root;
+        return this;
     }
 
-    private void renderBookRows(Pane root) {
-        root.getChildren().removeAll(dynamicRowNodes);
-        dynamicRowNodes.clear();
+    private void taoTieuDeCot(String tenCot, double x, double rong, Pane cha) {
+        Label nhan = new Label(tenCot);
+        nhan.setLayoutX(x);
+        nhan.setLayoutY(96);
+        nhan.setPrefSize(rong, 35);
+        nhan.setAlignment(Pos.CENTER);
+        nhan.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #000000;");
+        cha.getChildren().add(nhan);
+    }
 
-        double[] rowTops = {184, 252, 320, 388, 456, 524, 592};
-        int limit = Math.min(filteredBooks.size(), rowTops.length);
+    private void veCacDongDuLieu() {
+        khungDanhSachDong.getChildren().clear();
 
-        for (int i = 0; i < limit; i++) {
-            BookPurchaseItem item = filteredBooks.get(i);
-            double y = rowTops[i];
+        for (BookPurchaseItem item : filteredBooks) {
+            Pane hang = new Pane();
+            hang.setPrefSize(900, 54);
+            hang.setStyle("-fx-border-color: transparent transparent #D9D9D9 transparent; -fx-border-width: 1;");
 
-            Label lblCode = new Label(item.getBookCode());
-            lblCode.setLayoutX(36);
-            lblCode.setLayoutY(y);
-            lblCode.setPrefSize(156, 38);
-            lblCode.setAlignment(Pos.CENTER);
-            lblCode.setTextFill(Color.BLACK);
-            lblCode.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
-            lblCode.setUnderline(true);
+            Label lblCode = taoOVanBan(item.getBookCode(), 0, 140, "#000000");
+            Label lblName = taoOVanBan(item.getBookName(), 140, 410, "#0E65C8");
+            lblName.setStyle("-fx-font-size: 20px; -fx-text-fill: #0E65C8; -fx-underline: true; -fx-cursor: hand;");
+            lblName.setOnMouseClicked(e -> openXacNhanMua(item));
 
-            Label lblName = new Label(item.getBookName());
-            lblName.setLayoutX(216);
-            lblName.setLayoutY(y);
-            lblName.setPrefSize(508, 38);
-            lblName.setAlignment(Pos.CENTER);
-            lblName.setTextFill(Color.web("#0E65C8"));
-            lblName.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
-            lblName.setUnderline(true);
-            lblName.setStyle("-fx-cursor: hand;");
+            Label lblPrice = taoOVanBan(item.getPriceText(), 550, 190, "#C62828");
 
-            lblName.setOnMouseEntered(e -> lblName.setTextFill(Color.web("#1B4ECE")));
-            lblName.setOnMouseExited(e -> lblName.setTextFill(Color.web("#0E65C8")));
-            lblName.setOnMouseClicked(e -> openXacNhanMua(item, root));
+            Button nutMua = new Button("Mua");
+            nutMua.setLayoutX(780);
+            nutMua.setLayoutY(10);
+            nutMua.setPrefSize(80, 34);
+            nutMua.setStyle("-fx-background-color: #E3F2FD; -fx-text-fill: #0E65C8; -fx-font-weight: bold; -fx-cursor: hand;");
+            nutMua.setOnAction(e -> openXacNhanMua(item));
 
-            Label lblPrice = new Label(item.getPriceText());
-            lblPrice.setLayoutX(756);
-            lblPrice.setLayoutY(y);
-            lblPrice.setPrefSize(248, 38);
-            lblPrice.setAlignment(Pos.CENTER);
-            lblPrice.setTextFill(Color.web("#E81313"));
-            lblPrice.setFont(Font.font("Inter", FontWeight.MEDIUM, 20));
-
-            Collections.addAll(dynamicRowNodes, lblCode, lblName, lblPrice);
+            hang.getChildren().addAll(lblCode, lblName, lblPrice, nutMua);
+            khungDanhSachDong.getChildren().add(hang);
         }
-
-        root.getChildren().addAll(dynamicRowNodes);
     }
 
-    private void openXacNhanMua(BookPurchaseItem item, Pane currentRoot) {
+    private Label taoOVanBan(String noiDung, double x, double rong, String mauChu) {
+        Label lbl = new Label(noiDung);
+        lbl.setLayoutX(x);
+        lbl.setLayoutY(7);
+        lbl.setPrefSize(rong, 40);
+        lbl.setAlignment(Pos.CENTER);
+        lbl.setStyle("-fx-font-size: 20px; -fx-text-fill: " + mauChu + ";");
+        return lbl;
+    }
+
+    private void openXacNhanMua(BookPurchaseItem item) {
         XacNhanMuaSachView confirmView = new XacNhanMuaSachView();
 
         if (onSelectBookToBuy != null) {
             onSelectBookToBuy.accept(confirmView);
-        } else if (currentRoot.getScene() != null && currentRoot.getScene().getRoot() instanceof Pane rootPane) {
-            if (rootPane.getChildren().size() == 1 && rootPane.getChildren().get(0) == currentRoot) {
+        } else if (getScene() != null && getScene().getRoot() instanceof Pane rootPane) {
+            if (rootPane.getChildren().size() == 1 && rootPane.getChildren().get(0) == this) {
                 rootPane.getChildren().setAll(confirmView.createContent());
                 return;
             }
-            currentRoot.getChildren().setAll(confirmView.createContent());
+            getChildren().setAll(confirmView.createContent());
         } else {
             showInfo("Xác nhận mua sách", "Mở màn hình xác nhận cho: " + item.getBookName());
         }
-    }
-
-    private Rectangle createRect(double x, double y, double w, double h, double radius, String hexColor, double opacity) {
-        Rectangle r = new Rectangle(w, h);
-        r.setLayoutX(x);
-        r.setLayoutY(y);
-        r.setArcWidth(radius * 2);
-        r.setArcHeight(radius * 2);
-        r.setFill(Color.web(hexColor));
-        r.setOpacity(opacity);
-        return r;
-    }
-
-    private Line createLine(double startX, double startY, double endX, double endY, String hexColor, double strokeWidth) {
-        Line line = new Line(startX, startY, endX, endY);
-        line.setStroke(Color.web(hexColor));
-        line.setStrokeWidth(strokeWidth);
-        return line;
-    }
-
-    private Label createHeaderLabel(String text, double x, double y, double w, double h) {
-        Label lbl = new Label(text);
-        lbl.setLayoutX(x);
-        lbl.setLayoutY(y);
-        lbl.setPrefSize(w, h);
-        lbl.setAlignment(Pos.CENTER);
-        lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 24));
-        return lbl;
     }
 
     private void showInfo(String title, String content) {
@@ -298,9 +222,5 @@ public class MuaSachView extends Application {
         alert.setHeaderText(null);
         alert.setContentText(content);
         alert.showAndWait();
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }

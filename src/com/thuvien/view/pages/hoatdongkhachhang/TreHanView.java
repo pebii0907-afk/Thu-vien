@@ -1,29 +1,20 @@
 package com.thuvien.view.pages.hoatdongkhachhang;
 
-import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontPosture;
-import javafx.scene.text.FontWeight;
-import javafx.stage.Stage;
+import javafx.scene.layout.VBox;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
-public class TreHanView extends Application {
+public class TreHanView extends Pane {
 
     public static class OverdueItem {
         private final String ticketCode;
@@ -34,12 +25,12 @@ public class TreHanView extends Application {
         private final String penaltyNote;
 
         public OverdueItem(
-            String ticketCode,
-            String bookCode,
-            String bookName,
-            int quantity,
-            String status,
-            String penaltyNote
+                String ticketCode,
+                String bookCode,
+                String bookName,
+                int quantity,
+                String status,
+                String penaltyNote
         ) {
             this.ticketCode = ticketCode;
             this.bookCode = bookCode;
@@ -58,179 +49,147 @@ public class TreHanView extends Application {
     }
 
     private final ObservableList<OverdueItem> masterData = FXCollections.observableArrayList(
-        new OverdueItem("PM001", "S01", "Tin học đại cương", 10, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
-        new OverdueItem("PM002", "S02", "Lập trình C++", 20, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
-        new OverdueItem("PM003", "S03", "Giải tích 1", 10, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
-        new OverdueItem("PM004", "S04", "Giải tích 2", 15, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày")
+            new OverdueItem("PM001", "S01", "Tin học đại cương", 10, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
+            new OverdueItem("PM002", "S02", "Lập trình C++", 20, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
+            new OverdueItem("PM003", "S03", "Giải tích 1", 10, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày"),
+            new OverdueItem("PM004", "S04", "Giải tích 2", 15, "Trễ hạn", "Tạm khóa gia hạn • Phí phạt dự kiến: 10.000đ/ngày")
     );
 
-    private final List<Node> dynamicRowNodes = new ArrayList<>();
+    private final FilteredList<OverdueItem> filteredData = new FilteredList<>(masterData, p -> true);
+
+    private Button nutTrangChu;
+    private TextField txtSearch;
+    private VBox khungDanhSachDong;
     private Consumer<OverdueItem> onSelectOverdueBook;
+
+    public TreHanView() {
+        setPrefSize(1000, 760);
+        setStyle("-fx-background-color: #FFFFFF;");
+
+        Label chuThuVien = new Label("Thư viện");
+        chuThuVien.setLayoutX(35);
+        chuThuVien.setLayoutY(22);
+        chuThuVien.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: #1B4ECE; -fx-underline: true;");
+        getChildren().add(chuThuVien);
+
+        nutTrangChu = new Button("Trang chủ /");
+        nutTrangChu.setLayoutX(27);
+        nutTrangChu.setLayoutY(70);
+        nutTrangChu.setStyle("-fx-background-color: transparent; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #9A9393; -fx-underline: true; -fx-cursor: hand;");
+        getChildren().add(nutTrangChu);
+
+        Label chuTreHan = new Label("Trễ hạn");
+        chuTreHan.setLayoutX(155);
+        chuTreHan.setLayoutY(76);
+        chuTreHan.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B4ECE;");
+        getChildren().add(chuTreHan);
+
+        Pane khungNenXam = new Pane();
+        khungNenXam.setLayoutX(20);
+        khungNenXam.setLayoutY(120);
+        khungNenXam.setPrefSize(960, 620);
+        khungNenXam.setStyle("-fx-background-color: #F5F5F5; -fx-background-radius: 8;");
+        getChildren().add(khungNenXam);
+
+        Label chuDanhSach = new Label("Danh sách trễ hạn");
+        chuDanhSach.setLayoutX(25);
+        chuDanhSach.setLayoutY(15);
+        chuDanhSach.setStyle("-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #000000;");
+        khungNenXam.getChildren().add(chuDanhSach);
+
+        txtSearch = new TextField();
+        txtSearch.setPromptText("Tìm kiếm");
+        txtSearch.setLayoutX(555);
+        txtSearch.setLayoutY(15);
+        txtSearch.setPrefSize(380, 44);
+        txtSearch.setStyle("-fx-background-color: #D9D9D9; -fx-background-radius: 8; -fx-font-size: 19px; -fx-padding: 0 15 0 15;");
+        txtSearch.textProperty().addListener((obs, oldVal, newVal) -> {
+            String keyword = newVal == null ? "" : newVal.trim().toLowerCase();
+            filteredData.setPredicate(row -> keyword.isEmpty()
+                    || row.getTicketCode().toLowerCase().contains(keyword)
+                    || row.getBookCode().toLowerCase().contains(keyword)
+                    || row.getBookName().toLowerCase().contains(keyword)
+                    || row.getStatus().toLowerCase().contains(keyword));
+            veCacDongDuLieu();
+        });
+        khungNenXam.getChildren().add(txtSearch);
+
+        Separator duongKeLon = new Separator();
+        duongKeLon.setLayoutX(20);
+        duongKeLon.setLayoutY(74);
+        duongKeLon.setPrefWidth(920);
+        khungNenXam.getChildren().add(duongKeLon);
+
+        taoTieuDeCot("Mã phiếu", 30, 125, khungNenXam);
+        taoTieuDeCot("Mã sách", 155, 125, khungNenXam);
+        taoTieuDeCot("Tên sách", 280, 330, khungNenXam);
+        taoTieuDeCot("Số lượng", 610, 140, khungNenXam);
+        taoTieuDeCot("Trạng thái", 750, 180, khungNenXam);
+
+        Separator line1 = new Separator();
+        line1.setLayoutX(30);
+        line1.setLayoutY(140);
+        line1.setPrefWidth(900);
+        khungNenXam.getChildren().add(line1);
+
+        khungDanhSachDong = new VBox();
+        khungDanhSachDong.setLayoutX(30);
+        khungDanhSachDong.setLayoutY(143);
+        khungDanhSachDong.setPrefWidth(900);
+        khungNenXam.getChildren().add(khungDanhSachDong);
+
+        veCacDongDuLieu();
+    }
 
     public void setOnSelectOverdueBook(Consumer<OverdueItem> onSelectOverdueBook) {
         this.onSelectOverdueBook = onSelectOverdueBook;
     }
 
-    @Override
-    public void start(Stage primaryStage) {
-        Pane root = createContent();
-
-        Scene scene = new Scene(root, 1040, 730);
-        primaryStage.setTitle("Trễ hạn - Khách hàng");
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
-
     public Pane createContent() {
-        Pane root = new Pane();
-        root.setPrefSize(1040, 730);
-        root.setMinSize(1040, 730);
-        root.setStyle("-fx-background-color: #FFFFFF;");
-
-        // "Thư viện"
-        Label lblLibrary = new Label("Thư viện");
-        lblLibrary.setLayoutX(24);
-        lblLibrary.setLayoutY(10);
-        lblLibrary.setPrefSize(210, 44);
-        lblLibrary.setAlignment(Pos.CENTER_LEFT);
-        lblLibrary.setTextFill(Color.web("#1B4ECE"));
-        lblLibrary.setFont(Font.font("Inter", FontWeight.BOLD, FontPosture.ITALIC, 30));
-        lblLibrary.setUnderline(true);
-
-        // "Trang chủ /"
-        Label lblHome = new Label("Trang chủ /");
-        lblHome.setLayoutX(24);
-        lblHome.setLayoutY(54);
-        lblHome.setPrefSize(112, 24);
-        lblHome.setAlignment(Pos.CENTER_LEFT);
-        lblHome.setTextFill(Color.web("#9A9393"));
-        lblHome.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-        lblHome.setUnderline(true);
-
-        // "Trễ hạn"
-        Label lblOverdueCrumb = new Label("Trễ hạn");
-        lblOverdueCrumb.setLayoutX(136);
-        lblOverdueCrumb.setLayoutY(54);
-        lblOverdueCrumb.setPrefSize(220, 24);
-        lblOverdueCrumb.setAlignment(Pos.CENTER_LEFT);
-        lblOverdueCrumb.setTextFill(Color.web("#1B4ECE"));
-        lblOverdueCrumb.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
-
-        // Khung danh sách chính
-        Rectangle rect8 = createRect(16, 94, 1008, 620, 8, "#F5F5F5", 1.0);
-
-        // "Danh sách trễ hạn"
-        Label lblListTitle = new Label("Danh sách trễ hạn");
-        lblListTitle.setLayoutX(36);
-        lblListTitle.setLayoutY(108);
-        lblListTitle.setPrefSize(280, 42);
-        lblListTitle.setAlignment(Pos.CENTER_LEFT);
-        lblListTitle.setTextFill(Color.BLACK);
-        lblListTitle.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 26));
-        lblListTitle.setUnderline(true);
-
-        // Ô tìm kiếm
-        Rectangle rect9 = createRect(584, 108, 420, 42, 8, "#D9D9D9", 1.0);
-        TextField txtSearch = new TextField();
-        txtSearch.setPromptText("Tìm kiếm mã phiếu, mã hoặc tên sách...");
-        txtSearch.setLayoutX(584);
-        txtSearch.setLayoutY(108);
-        txtSearch.setPrefSize(420, 42);
-        txtSearch.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 16));
-        txtSearch.setStyle(
-            "-fx-background-color: transparent;" +
-            "-fx-text-fill: #000000;" +
-            "-fx-prompt-text-fill: #757575;" +
-            "-fx-padding: 0 12 0 12;"
-        );
-
-        // Đường kẻ phân cách ngang dưới thanh tìm kiếm
-        Line topDivider = createHLine(32, 164, 976, "#9A9393", 1.5);
-
-        // Tiêu đề các cột bảng (góc nhìn khách hàng: Mã phiếu | Mã sách | Tên sách | Số lượng | Trạng thái)
-        Label colTicket   = createHeaderLabel("Mã phiếu",  36,  184, 130);
-        Label colBookCode = createHeaderLabel("Mã sách",   166, 184, 150);
-        Label colBookName = createHeaderLabel("Tên sách",  316, 184, 330);
-        Label colQuantity = createHeaderLabel("Số lượng",  646, 184, 160);
-        Label colStatus   = createHeaderLabel("Trạng thái", 806, 184, 198);
-
-        // Các đường kẻ ngang
-        Line line1 = createHLine(36, 224, 968, "#D9D9D9", 1.5);
-        Line line2 = createHLine(36, 284, 968, "#D9D9D9", 1.5);
-        Line line3 = createHLine(36, 344, 968, "#D9D9D9", 1.5);
-        Line line4 = createHLine(36, 404, 968, "#D9D9D9", 1.5);
-        Line line5 = createHLine(36, 464, 968, "#D9D9D9", 1.5);
-        Line line6 = createHLine(36, 524, 968, "#D9D9D9", 1.5);
-        Line line8 = createHLine(36, 644, 968, "#D9D9D9", 1.5);
-
-        // Các đường kẻ dọc phân cách cột
-        Line line9  = createVLine(166, 184, 460, "#D9D9D9", 1.5);
-        Line line10 = createVLine(316, 184, 460, "#D9D9D9", 1.5);
-        Line line11 = createVLine(646, 184, 460, "#D9D9D9", 1.5);
-        Line line12 = createVLine(806, 184, 460, "#D9D9D9", 1.5);
-
-        FilteredList<OverdueItem> filteredData = new FilteredList<>(masterData, p -> true);
-        txtSearch.textProperty().addListener((obs, oldVal, newVal) -> {
-            String keyword = newVal == null ? "" : newVal.trim().toLowerCase();
-            filteredData.setPredicate(row -> {
-                if (keyword.isEmpty()) {
-                    return true;
-                }
-                return row.getTicketCode().toLowerCase().contains(keyword)
-                        || row.getBookCode().toLowerCase().contains(keyword)
-                        || row.getBookName().toLowerCase().contains(keyword)
-                        || row.getStatus().toLowerCase().contains(keyword);
-            });
-            renderRows(root, filteredData);
-        });
-
-        root.getChildren().addAll(
-            lblLibrary, lblHome, lblOverdueCrumb,
-            rect8, lblListTitle, rect9, txtSearch, topDivider,
-            colTicket, colBookCode, colBookName, colQuantity, colStatus,
-            line1, line2, line3, line4, line5, line6, line8,
-            line9, line10, line11, line12
-        );
-
-        renderRows(root, filteredData);
-
-        return root;
+        return this;
     }
 
-    private void renderRows(Pane root, ObservableList<OverdueItem> rows) {
-        root.getChildren().removeAll(dynamicRowNodes);
-        dynamicRowNodes.clear();
+    private void taoTieuDeCot(String tenCot, double x, double rong, Pane cha) {
+        Label nhan = new Label(tenCot);
+        nhan.setLayoutX(x);
+        nhan.setLayoutY(96);
+        nhan.setPrefSize(rong, 35);
+        nhan.setAlignment(Pos.CENTER);
+        nhan.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #000000;");
+        cha.getChildren().add(nhan);
+    }
 
-        int limit = Math.min(rows.size(), 7);
-        for (int i = 0; i < limit; i++) {
-            OverdueItem row = rows.get(i);
-            double rowY = 224 + i * 60;
+    private void veCacDongDuLieu() {
+        khungDanhSachDong.getChildren().clear();
 
-            Label lblTicket   = createCellLabel(row.getTicketCode(), 36, rowY, 130, 56, Pos.CENTER);
-            Label lblBookCode = createCellLabel(row.getBookCode(), 166, rowY, 150, 56, Pos.CENTER);
+        for (OverdueItem row : filteredData) {
+            Pane hang = new Pane();
+            hang.setPrefSize(900, 54);
+            hang.setStyle("-fx-border-color: transparent transparent #D9D9D9 transparent; -fx-border-width: 1;");
 
-            Label lblBookName = createCellLabel(row.getBookName(), 316, rowY, 330, 56, Pos.CENTER_LEFT);
-            lblBookName.setTextFill(Color.web("#0E65C8"));
-            lblBookName.setUnderline(true);
-            lblBookName.setStyle("-fx-cursor: hand;");
-            lblBookName.setOnMouseEntered(e -> lblBookName.setTextFill(Color.web("#1B4ECE")));
-            lblBookName.setOnMouseExited(e -> lblBookName.setTextFill(Color.web("#0E65C8")));
-            lblBookName.setOnMouseClicked(e -> handleOverdueBookClick(row));
+            Label lblTicket = taoOVanBan(row.getTicketCode(), 0, 125, "#000000");
+            Label lblCode = taoOVanBan(row.getBookCode(), 125, 125, "#000000");
 
-            Label lblQty = createCellLabel(String.valueOf(row.getQuantity()), 646, rowY, 160, 56, Pos.CENTER);
+            Label lblName = taoOVanBan(row.getBookName(), 250, 330, "#0E65C8");
+            lblName.setStyle("-fx-font-size: 20px; -fx-text-fill: #0E65C8; -fx-underline: true; -fx-cursor: hand;");
+            lblName.setOnMouseClicked(e -> handleOverdueBookClick(row));
 
-            Label lblStatus = createCellLabel(row.getStatus(), 806, rowY, 198, 56, Pos.CENTER);
-            lblStatus.setTextFill(Color.web("#DC2626"));
-            lblStatus.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 18));
+            Label lblQty = taoOVanBan(String.valueOf(row.getQuantity()), 580, 140, "#000000");
+            Label lblStatus = taoOVanBan(row.getStatus(), 720, 180, "#C62828");
 
-            dynamicRowNodes.add(lblTicket);
-            dynamicRowNodes.add(lblBookCode);
-            dynamicRowNodes.add(lblBookName);
-            dynamicRowNodes.add(lblQty);
-            dynamicRowNodes.add(lblStatus);
+            hang.getChildren().addAll(lblTicket, lblCode, lblName, lblQty, lblStatus);
+            khungDanhSachDong.getChildren().add(hang);
         }
+    }
 
-        root.getChildren().addAll(dynamicRowNodes);
+    private Label taoOVanBan(String noiDung, double x, double rong, String mauChu) {
+        Label lbl = new Label(noiDung);
+        lbl.setLayoutX(x);
+        lbl.setLayoutY(7);
+        lbl.setPrefSize(rong, 40);
+        lbl.setAlignment(Pos.CENTER);
+        lbl.setStyle("-fx-font-size: 20px; -fx-text-fill: " + mauChu + ";");
+        return lbl;
     }
 
     private void handleOverdueBookClick(OverdueItem item) {
@@ -241,63 +200,12 @@ public class TreHanView extends Application {
             alert.setTitle("Cảnh báo sách trễ hạn");
             alert.setHeaderText("Sách \"" + item.getBookName() + "\" (" + item.getBookCode() + ") đang trễ hạn");
             alert.setContentText(
-                "Mã phiếu: " + item.getTicketCode() +
-                "\nTrạng thái: " + item.getStatus() +
-                "\nHạn chế áp dụng: Không còn quyền gia hạn trực tuyến hoặc mượn thêm sách mới cho đến khi hoàn tất trả sách/thanh toán phí phạt." +
-                "\nGhi chú: " + item.getPenaltyNote()
+                    "Mã phiếu: " + item.getTicketCode() +
+                    "\nTrạng thái: " + item.getStatus() +
+                    "\nHạn chế áp dụng: Không còn quyền gia hạn trực tuyến hoặc mượn thêm sách mới cho đến khi hoàn tất trả sách/thanh toán phí phạt." +
+                    "\nGhi chú: " + item.getPenaltyNote()
             );
             alert.showAndWait();
         }
-    }
-
-    private Rectangle createRect(double x, double y, double w, double h, double radius, String hexColor, double opacity) {
-        Rectangle r = new Rectangle(w, h);
-        r.setLayoutX(x);
-        r.setLayoutY(y);
-        r.setArcWidth(radius * 2);
-        r.setArcHeight(radius * 2);
-        r.setFill(Color.web(hexColor));
-        r.setOpacity(opacity);
-        return r;
-    }
-
-    private Label createHeaderLabel(String text, double x, double y, double width) {
-        Label lbl = new Label(text);
-        lbl.setLayoutX(x);
-        lbl.setLayoutY(y);
-        lbl.setPrefSize(width, 35);
-        lbl.setAlignment(Pos.CENTER);
-        lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.SEMI_BOLD, 20));
-        return lbl;
-    }
-
-    private Label createCellLabel(String text, double x, double y, double width, double height, Pos alignment) {
-        Label lbl = new Label(text);
-        lbl.setLayoutX(x + 8);
-        lbl.setLayoutY(y);
-        lbl.setPrefSize(width - 16, height);
-        lbl.setAlignment(alignment);
-        lbl.setTextFill(Color.BLACK);
-        lbl.setFont(Font.font("Inter", FontWeight.NORMAL, 18));
-        return lbl;
-    }
-
-    private Line createHLine(double x, double y, double width, String hexColor, double strokeWidth) {
-        Line line = new Line(x, y, x + width, y);
-        line.setStroke(Color.web(hexColor));
-        line.setStrokeWidth(strokeWidth);
-        return line;
-    }
-
-    private Line createVLine(double x, double y, double height, String hexColor, double strokeWidth) {
-        Line line = new Line(x, y, x, y + height);
-        line.setStroke(Color.web(hexColor));
-        line.setStrokeWidth(strokeWidth);
-        return line;
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }

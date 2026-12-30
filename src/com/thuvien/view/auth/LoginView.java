@@ -9,6 +9,8 @@ import com.thuvien.view.MainKhachView;
 import com.thuvien.view.MainView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -22,6 +24,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 public class LoginView extends Pane {
@@ -270,7 +273,7 @@ public class LoginView extends Pane {
                     SessionManager.setCurrentTaiKhoan(tk);
                     MainView mainView = new MainView();
                     targetStage.setTitle("Hệ Thống Quản Lý Thư Viện - " + tk.getHoTen() + " (" + tk.getVaiTro() + ")");
-                    targetStage.setScene(new Scene(mainView, 1440, 900));
+                    switchScene(targetStage, mainView, true);
                     return;
                 }
             } else {
@@ -281,7 +284,7 @@ public class LoginView extends Pane {
                     SessionManager.setCurrentKhachHang(kh);
                     MainKhachView khView = new MainKhachView();
                     targetStage.setTitle("Thư Viện - Khách Hàng: " + kh.getHoTen());
-                    targetStage.setScene(new Scene(khView, 1440, 900));
+                    switchScene(targetStage, khView, true);
                     return;
                 }
             }
@@ -318,7 +321,7 @@ public class LoginView extends Pane {
         linkRegister.setOnAction(e -> {
             Stage targetStage = (stage != null) ? stage : (Stage) linkRegister.getScene().getWindow();
             targetStage.setTitle("Hệ Thống Quản Lý Thư Viện - Đăng Ký");
-            targetStage.setScene(new Scene(new RegisterView(targetStage), 1440, 900));
+            switchScene(targetStage, new RegisterView(targetStage), false);
         });
 
         this.getChildren().addAll(
@@ -326,5 +329,20 @@ public class LoginView extends Pane {
                 lblRole, cboRole,
                 lblUsername, lblStarUser, txtUsername, lblPassword, lblStarPass,
                 txtPassword, lblError, linkForgot, btnLogin, lblNoAccount, linkRegister);
+    }
+
+    private void switchScene(Stage targetStage, Parent root, boolean maximize) {
+        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+        Scene currentScene = targetStage.getScene();
+        double width = (currentScene != null && currentScene.getWidth() > 0)
+                ? Math.min(currentScene.getWidth(), bounds.getWidth())
+                : Math.min(1200, bounds.getWidth());
+        double height = (currentScene != null && currentScene.getHeight() > 0)
+                ? Math.min(currentScene.getHeight(), bounds.getHeight())
+                : Math.min(720, bounds.getHeight());
+        targetStage.setScene(new Scene(root, width, height));
+        if (maximize) {
+            targetStage.setMaximized(true);
+        }
     }
 }
