@@ -21,18 +21,18 @@ public class IndexKhachHangView extends Pane {
 
     private List<String[]> danhSachKhachHang = new ArrayList<>();
 
-    // Các sự kiện điều hướng để MainView gắn vào
+  
     private Runnable suKienVeTrangChu;
     private Consumer<String[]> suKienXemChiTiet;
     private Consumer<String[]> suKienSuaKhachHang;
     private Consumer<String[]> suKienXoaKhachHang;
 
     public IndexKhachHangView() {
-        // BƯỚC 1: Cài đặt kích thước 1000 x 760 vừa khít contentArea của MainView
+    
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề "Khách hàng" và Breadcrumb "Trang chủ / Danh sách khách hàng"
+   
         Label chuKhachHang = new Label("Khách hàng");
         chuKhachHang.setLayoutX(35);
         chuKhachHang.setLayoutY(22);
@@ -54,7 +54,7 @@ public class IndexKhachHangView extends Pane {
         chuDanhSachKH.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B4ECE;");
         getChildren().add(chuDanhSachKH);
 
-        // Nút "+ Thêm khách hàng" (Rectangle 7) căn thẳng mép phải x = 965
+ 
         nutThemKhachHang = new Button("+ Thêm khách hàng");
         nutThemKhachHang.setLayoutX(715);
         nutThemKhachHang.setLayoutY(45);
@@ -62,7 +62,7 @@ public class IndexKhachHangView extends Pane {
         nutThemKhachHang.setStyle("-fx-background-color: #EAEAEA; -fx-border-color: #0E65C8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #000000; -fx-cursor: hand;");
         getChildren().add(nutThemKhachHang);
 
-        // BƯỚC 3: Khung nền xám nhạt (Rectangle 8)
+     
         Pane khungNenXam = new Pane();
         khungNenXam.setLayoutX(20);
         khungNenXam.setLayoutY(120);
@@ -70,7 +70,7 @@ public class IndexKhachHangView extends Pane {
         khungNenXam.setStyle("-fx-background-color: #F5F5F5; -fx-background-radius: 8;");
         getChildren().add(khungNenXam);
 
-        // Tiêu đề "Danh sách" và ô "Tìm kiếm" (Rectangle 9)
+    
         Label chuDanhSach = new Label("Danh sách");
         chuDanhSach.setLayoutX(25);
         chuDanhSach.setLayoutY(15);
@@ -86,14 +86,14 @@ public class IndexKhachHangView extends Pane {
         oTimKiem.textProperty().addListener((obs, cu, moi) -> veCacDongDuLieu(moi.trim().toLowerCase()));
         khungNenXam.getChildren().add(oTimKiem);
 
-        // Đường kẻ ngang phân cách lớn
+   
         Separator duongKeLon = new Separator();
         duongKeLon.setLayoutX(20);
         duongKeLon.setLayoutY(74);
         duongKeLon.setPrefWidth(920);
         khungNenXam.getChildren().add(duongKeLon);
 
-        // BƯỚC 4: Tiêu đề 4 cột thẳng hàng ngang (Mã KH | Tên KH | SĐT | Thao tác)
+   
         taoTieuDeCot("Mã KH", 30, 140, khungNenXam);
         taoTieuDeCot("Tên KH", 170, 310, khungNenXam);
         taoTieuDeCot("SĐT", 480, 200, khungNenXam);
@@ -105,15 +105,22 @@ public class IndexKhachHangView extends Pane {
         line1.setPrefWidth(900);
         khungNenXam.getChildren().add(line1);
 
-        // BƯỚC 5: Khung danh sách 7 dòng khách hàng (KH01 -> KH07)
         khungDanhSachDong = new VBox();
         khungDanhSachDong.setLayoutX(30);
         khungDanhSachDong.setLayoutY(143);
         khungDanhSachDong.setPrefWidth(900);
         khungNenXam.getChildren().add(khungDanhSachDong);
 
-        khoiTaoDuLieuMau();
         veCacDongDuLieu("");
+    }
+
+    public void setDanhSachKhachHang(List<String[]> danhSach) {
+        this.danhSachKhachHang.clear();
+        if (danhSach != null) {
+            this.danhSachKhachHang.addAll(danhSach);
+        }
+        String kw = oTimKiem != null && oTimKiem.getText() != null ? oTimKiem.getText().trim().toLowerCase() : "";
+        veCacDongDuLieu(kw);
     }
 
     private void taoTieuDeCot(String tenCot, double x, double rong, Pane cha) {
@@ -153,7 +160,7 @@ public class IndexKhachHangView extends Pane {
             Pane hang = new Pane();
             hang.setPrefSize(900, 56);
 
-            // Dòng KH04 có màu nền tô sáng (Rectangle 14) mặc định như thiết kế Figma
+       
             String mauNenMacDinh = maKH.equals("KH04") ? "rgba(217, 217, 217, 0.67)" : "transparent";
             hang.setStyle("-fx-background-color: " + mauNenMacDinh + "; -fx-border-color: transparent transparent #D9D9D9 transparent; -fx-border-width: 1;");
 
@@ -164,7 +171,7 @@ public class IndexKhachHangView extends Pane {
             Label lblTenKH = taoOVanBan(tenKH, 140, 310);
             Label lblSdt = taoOVanBan(sdt, 450, 200);
 
-            // 3 nút thao tác: Xem, Sửa, Xóa
+        
             Button nutXem = new Button("Xem");
             nutXem.setLayoutX(665);
             nutXem.setLayoutY(11);
@@ -207,7 +214,7 @@ public class IndexKhachHangView extends Pane {
         return lbl;
     }
 
-    // Các hàm kết nối với MainView.java
+ 
     public void setOnNavigateTrangChu(Runnable suKien) { this.suKienVeTrangChu = suKien; }
     public Button getBtnThemKhachHang() { return nutThemKhachHang; }
     public void setOnViewChiTiet(Consumer<String[]> suKien) { this.suKienXemChiTiet = suKien; }

@@ -23,11 +23,11 @@ public class ThemSuaSachView extends Pane {
     private Runnable suKienVeQuanLySach;
 
     public ThemSuaSachView() {
-        // BƯỚC 1: Kích thước chuẩn 1000 x 760 vừa khít contentArea của MainView
+     
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Thanh điều hướng "Trang chủ / Quản lý sách / Thêm/sửa sách"
+     
         nutQuanLySach = new Button("Trang chủ / Quản lý sách /");
         nutQuanLySach.setLayoutX(30);
         nutQuanLySach.setLayoutY(28);
@@ -43,7 +43,7 @@ public class ThemSuaSachView extends Pane {
         nhanCheDo.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0E65C8;");
         getChildren().add(nhanCheDo);
 
-        // Nút Quay lại góc phải (căn thẳng mép phải x = 960)
+  
         nutQuayLai = new Button("← Quay lại");
         nutQuayLai.setLayoutX(830);
         nutQuayLai.setLayoutY(26);
@@ -51,14 +51,14 @@ public class ThemSuaSachView extends Pane {
         nutQuayLai.setStyle("-fx-background-color: #EAEAEA; -fx-background-radius: 10; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;");
         getChildren().add(nutQuayLai);
 
-        // BƯỚC 3: Tiêu đề lớn "Thông tin sách"
+   
         Label tieuDeChinh = new Label("Thông tin sách");
         tieuDeChinh.setLayoutX(40);
         tieuDeChinh.setLayoutY(88);
         tieuDeChinh.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(tieuDeChinh);
 
-        // BƯỚC 4: CỘT TRÁI (3 ô nhập liệu bo tròn 16px: Tên sách *, Ngày xuất bản, Thể loại)
+    
         taoNhan("Tên sách", 45, 165, true);
         oTenSach = taoONhap("", 45, 205, 410, 48);
 
@@ -68,7 +68,7 @@ public class ThemSuaSachView extends Pane {
         taoNhan("Thể loại", 45, 405, false);
         oTheLoai = taoONhap("", 45, 445, 410, 48);
 
-        // BƯỚC 5: CỘT PHẢI (3 ô nhập liệu bo tròn 16px: NXB, Số lượng, Vị trí lưu trữ)
+  
         taoNhan("NXB", 545, 165, false);
         oNhaXuatBan = taoONhap("", 545, 205, 410, 48);
 
@@ -78,7 +78,7 @@ public class ThemSuaSachView extends Pane {
         taoNhan("Vị trí lưu trữ", 545, 405, false);
         oViTriLuuTru = taoONhap("", 545, 445, 410, 48);
 
-        // BƯỚC 6: Nút "Lưu" màu xanh #0E77EF bo tròn 16px (Rectangle 24)
+      
         nutLuu = new Button("Lưu");
         nutLuu.setLayoutX(760);
         nutLuu.setLayoutY(565);
@@ -86,7 +86,7 @@ public class ThemSuaSachView extends Pane {
         nutLuu.setStyle("-fx-background-color: #0E77EF; -fx-background-radius: 16; -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #F5F5F5; -fx-cursor: hand;");
         getChildren().add(nutLuu);
 
-        // Sự kiện kiểm tra dữ liệu khi bấm Lưu
+   
         nutLuu.setOnAction(e -> {
             if (oTenSach.getText().trim().isEmpty()) {
                 Alert canhBao = new Alert(Alert.AlertType.WARNING);
@@ -109,7 +109,7 @@ public class ThemSuaSachView extends Pane {
         lbl.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(lbl);
 
-        // Dấu * màu đỏ (#F00707) cho trường bắt buộc nhập
+    
         if (batBuoc) {
             Label dauSao = new Label("*");
             dauSao.setLayoutX(x + 105);
@@ -129,7 +129,7 @@ public class ThemSuaSachView extends Pane {
         return tf;
     }
 
-    // Các hàm kết nối với MainView.java
+ 
     public void setCheDoThemMoi() {
         nhanCheDo.setText("Thêm sách");
         oTenSach.clear();
@@ -153,4 +153,10 @@ public class ThemSuaSachView extends Pane {
     public void setOnNavigateQuanLySach(Runnable suKien) { this.suKienVeQuanLySach = suKien; }
     public Button getBtnQuayLai() { return nutQuayLai; }
     public Button getBtnLuu() { return nutLuu; }
+    public TextField getOTenSach() { return oTenSach; }
+    public TextField getONgayXuatBan() { return oNgayXuatBan; }
+    public TextField getOTheLoai() { return oTheLoai; }
+    public TextField getONhaXuatBan() { return oNhaXuatBan; }
+    public TextField getOSoLuong() { return oSoLuong; }
+    public TextField getOViTriLuuTru() { return oViTriLuuTru; }
 }

@@ -23,11 +23,11 @@ public class IndexTreHanView extends Pane {
     private Consumer<String[]> suKienXemChiTiet; // <-- Đã thêm sẵn ở đây
 
     public IndexTreHanView() {
-        // BƯỚC 1: Kích thước chuẩn 1000 x 760 vừa khít contentArea của MainView
+
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề "Thư viện" và Breadcrumb "Trang chủ / Trễ hạn"
+
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(38);
         chuThuVien.setLayoutY(20);
@@ -49,7 +49,7 @@ public class IndexTreHanView extends Pane {
         chuTreHanNav.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B4ECE;");
         getChildren().add(chuTreHanNav);
 
-        // BƯỚC 3: Tiêu đề "Danh sách" và ô "Tìm kiếm"
+
         Label chuDanhSach = new Label("Danh sách");
         chuDanhSach.setLayoutX(38);
         chuDanhSach.setLayoutY(135);
@@ -65,7 +65,7 @@ public class IndexTreHanView extends Pane {
         oTimKiem.textProperty().addListener((obs, cu, moi) -> veCacDongDuLieu(moi.trim().toLowerCase()));
         getChildren().add(oTimKiem);
 
-        // BƯỚC 4: Tiêu đề 5 cột thẳng hàng ngang
+
         taoTieuDeCot("Mã khách", 38, 140);
         taoTieuDeCot("Mã sách", 178, 140);
         taoTieuDeCot("Tên sách", 318, 320);
@@ -78,15 +78,22 @@ public class IndexTreHanView extends Pane {
         line1.setPrefWidth(924);
         getChildren().add(line1);
 
-        // BƯỚC 5: Khung chứa các dòng dữ liệu sách trễ hạn
         khungDanhSachDong = new VBox();
         khungDanhSachDong.setLayoutX(38);
         khungDanhSachDong.setLayoutY(278);
         khungDanhSachDong.setPrefWidth(924);
         getChildren().add(khungDanhSachDong);
 
-        khoiTaoDuLieuMau();
         veCacDongDuLieu("");
+    }
+
+    public void setDanhSachTreHan(List<String[]> danhSach) {
+        this.danhSachTreHan.clear();
+        if (danhSach != null) {
+            this.danhSachTreHan.addAll(danhSach);
+        }
+        String kw = oTimKiem != null && oTimKiem.getText() != null ? oTimKiem.getText().trim().toLowerCase() : "";
+        veCacDongDuLieu(kw);
     }
 
     private void taoTieuDeCot(String tenCot, double x, double rong) {
@@ -123,7 +130,7 @@ public class IndexTreHanView extends Pane {
             hang.setOnMouseEntered(e -> hang.setStyle("-fx-background-color: #FFF5F5; -fx-border-color: transparent transparent #D9D9D9 transparent; -fx-border-width: 1; -fx-cursor: hand;"));
             hang.setOnMouseExited(e -> hang.setStyle("-fx-background-color: transparent; -fx-border-color: transparent transparent #D9D9D9 transparent; -fx-border-width: 1; -fx-cursor: hand;"));
 
-            // Click vào dòng -> mở Chi tiết trễ hạn
+
             hang.setOnMouseClicked(e -> {
                 if (suKienXemChiTiet != null) {
                     suKienXemChiTiet.accept(dong);
@@ -157,7 +164,7 @@ public class IndexTreHanView extends Pane {
         return lbl;
     }
 
-    // Các hàm kết nối với MainView.java
+
     public void setOnNavigateTrangChu(Runnable suKien) { this.suKienVeTrangChu = suKien; }
     public void setOnViewChiTiet(Consumer<String[]> suKien) { this.suKienXemChiTiet = suKien; }
 }

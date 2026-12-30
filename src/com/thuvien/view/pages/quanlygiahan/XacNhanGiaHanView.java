@@ -31,11 +31,11 @@ public class XacNhanGiaHanView extends Pane {
     private Runnable suKienVeGiaHan;
 
     public XacNhanGiaHanView() {
-        // BƯỚC 1: Kích thước chuẩn 1000 x 760 vừa khít contentArea của MainView
+      
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề "Thư viện" và thanh điều hướng "Gia hạn / Gia hạn sách"
+  
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(45);
         chuThuVien.setLayoutY(14);
@@ -57,14 +57,14 @@ public class XacNhanGiaHanView extends Pane {
         chuGiaHanSach.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0E65C8;");
         getChildren().add(chuGiaHanSach);
 
-        // Tiêu đề chính "Xác nhận gia hạn"
+  
         Label tieuDeChinh = new Label("Xác nhận gia hạn");
         tieuDeChinh.setLayoutX(45);
         tieuDeChinh.setLayoutY(108);
         tieuDeChinh.setStyle("-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(tieuDeChinh);
 
-        // BƯỚC 3: Khối "Thông tin phiếu mượn" (3 cột thẳng hàng ngang)
+     
         Label tieuDeThongTin = new Label("Thông tin phiếu mượn");
         tieuDeThongTin.setLayoutX(45);
         tieuDeThongTin.setLayoutY(165);
@@ -80,14 +80,14 @@ public class XacNhanGiaHanView extends Pane {
         taoTieuDeThongTin("Tên khách hàng", 615, 210, 300);
         giaTriTenKH = taoGiaTriThongTin("Nguyễn Phương Thuý", 615, 245, 300);
 
-        // BƯỚC 4: Khối "Danh sách sách gia hạn"
+    
         Label tieuDeDsSach = new Label("Danh sách sách gia hạn");
         tieuDeDsSach.setLayoutX(45);
         tieuDeDsSach.setLayoutY(305);
         tieuDeDsSach.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(tieuDeDsSach);
 
-        // Header bảng 3 cột (Tên sách | SL mượn | SL trả) rộng 820px
+    
         taoTieuDeCot("Tên sách", 45, 360);
         taoTieuDeCot("SL mượn", 405, 230);
         taoTieuDeCot("SL trả", 635, 230);
@@ -105,11 +105,11 @@ public class XacNhanGiaHanView extends Pane {
         khungDanhSachSach.setPrefWidth(820);
         getChildren().add(khungDanhSachSach);
 
-        // Dữ liệu mẫu 2 cuốn sách như bản thiết kế Figma
+  
         themDongSach("Lập trình Java", "2", "2");
         themDongSach("Cơ sở dữ liệu", "1", "1");
 
-        // BƯỚC 5: Khối "Thông tin trả sách"
+    
         Label tieuDeTraSach = new Label("Thông tin trả sách");
         tieuDeTraSach.setLayoutX(45);
         tieuDeTraSach.setLayoutY(505);
@@ -155,7 +155,7 @@ public class XacNhanGiaHanView extends Pane {
         oLyDoGiaHan.setStyle("-fx-background-color: #EFEFEF; -fx-background-radius: 6; -fx-font-size: 18px; -fx-padding: 0 10 0 10;");
         getChildren().add(oLyDoGiaHan);
 
-        // BƯỚC 6: Nút "Huỷ" (Rectangle 21) và nút "Xác nhận gia hạn" màu xanh lá #5FB844 (Rectangle 24)
+   
         nutHuy = new Button("Huỷ");
         nutHuy.setLayoutX(615);
         nutHuy.setLayoutY(650);
@@ -231,7 +231,7 @@ public class XacNhanGiaHanView extends Pane {
         return lbl;
     }
 
-    // Các hàm truyền dữ liệu từ IndexGiaHanView / MainView vào
+ 
     public void setThongTinGiaHan(String maPhieu, String maKH, String tenKH, String ngayMuon, String hanTraCu, String hanTraMoi) {
         giaTriMaPhieu.setText(maPhieu);
         giaTriMaKH.setText(maKH);
@@ -251,6 +251,7 @@ public class XacNhanGiaHanView extends Pane {
     }
 
     public void setOnNavigateGiaHan(Runnable suKien) { this.suKienVeGiaHan = suKien; }
+    public TextField getONgayTraMoi() { return oNgayTraMoi; }
     public Button getBtnHuy() { return nutHuy; }
     public Button getBtnXacNhan() { return nutXacNhan; }
 }

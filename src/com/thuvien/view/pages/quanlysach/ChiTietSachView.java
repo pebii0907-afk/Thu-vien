@@ -19,11 +19,11 @@ public class ChiTietSachView extends Pane {
     private Runnable suKienVeThuVienSach;
 
     public ChiTietSachView() {
-        // BƯỚC 1: Kích thước chuẩn 1000 x 760 vừa khít contentArea của MainView
+    
         setPrefSize(1000, 760);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề "Thư viện" và thanh điều hướng "Thư viện sách / Chi tiết sách"
+      
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(35);
         chuThuVien.setLayoutY(22);
@@ -45,7 +45,7 @@ public class ChiTietSachView extends Pane {
         chuChiTietSach.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #3765EF;");
         getChildren().add(chuChiTietSach);
 
-        // Nút điều hướng góc phải (căn thẳng mép phải x = 965)
+    
         nutQuayLai = new Button("← Quay lại");
         nutQuayLai.setLayoutX(695);
         nutQuayLai.setLayoutY(45);
@@ -60,7 +60,7 @@ public class ChiTietSachView extends Pane {
         nutSuaSach.setStyle("-fx-background-color: #3765EF; -fx-text-fill: #FFFFFF; -fx-font-size: 17px; -fx-font-weight: bold; -fx-cursor: hand;");
         getChildren().add(nutSuaSach);
 
-        // BƯỚC 3: Khung nền xám nhạt ngoài (Rectangle 28: #F5F5F5)
+      
         Pane khungNgoai = new Pane();
         khungNgoai.setLayoutX(35);
         khungNgoai.setLayoutY(125);
@@ -74,7 +74,7 @@ public class ChiTietSachView extends Pane {
         tieuDeThongTin.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-font-style: italic; -fx-text-fill: #000000;");
         khungNgoai.getChildren().add(tieuDeThongTin);
 
-        // BƯỚC 4: Khung xám đậm bên trong (Rectangle 31: #D9D9D9) chứa 4 trường thông tin
+   
         Pane khungNoiDung = new Pane();
         khungNoiDung.setLayoutX(55);
         khungNoiDung.setLayoutY(80);
@@ -82,7 +82,7 @@ public class ChiTietSachView extends Pane {
         khungNoiDung.setStyle("-fx-background-color: #D9D9D9; -fx-background-radius: 8;");
         khungNgoai.getChildren().add(khungNoiDung);
 
-        // Căn thẳng mép trái 4 nhãn chữ tại x = 55 và các ô hiển thị dữ liệu tại x = 320
+    
         taoNhan("Tên sách:", 55, 45, khungNoiDung);
         oTenSach = taoOHienThi("Tin học đại cương", 320, 45, 440, khungNoiDung);
 
@@ -116,7 +116,7 @@ public class ChiTietSachView extends Pane {
         return tf;
     }
 
-    // Các hàm truyền dữ liệu và điều hướng để MainView.java gọi vào
+  
     public void setThongTinSach(String tenSach, String ngayXuatBan, String tacGia, String soLuongCon) {
         oTenSach.setText(tenSach);
         oNgayXuatBan.setText(ngayXuatBan);

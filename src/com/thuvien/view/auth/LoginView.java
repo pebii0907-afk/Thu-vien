@@ -1,11 +1,18 @@
 package com.thuvien.view.auth;
 
+import com.thuvien.dao.KhachHangDAO;
+import com.thuvien.dao.TaiKhoanDAO;
+import com.thuvien.model.KhachHang;
+import com.thuvien.model.TaiKhoan;
+import com.thuvien.util.SessionManager;
 import com.thuvien.view.MainKhachView;
 import com.thuvien.view.MainView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -76,13 +83,15 @@ public class LoginView extends Pane {
         sloganBox.setLayoutX(48);
         sloganBox.setLayoutY(680);
         sloganBox.setPrefSize(690, 76);
+        sloganBox.setPadding(new Insets(0, 16, 0, 16));
         sloganBox.setStyle("-fx-background-color: #FFFFFF; -fx-background-radius: 16px;");
 
         Label lblSlogan = new Label("Quản lý thông minh – Kết nối tri thức");
+        lblSlogan.setAlignment(Pos.CENTER);
         lblSlogan.setStyle(
                 "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
                         "-fx-font-weight: bold;" +
-                        "-fx-font-size: 32px;" +
+                        "-fx-font-size: 28px;" +
                         "-fx-text-fill: #0A3887;");
         sloganBox.getChildren().add(lblSlogan);
 
@@ -95,7 +104,7 @@ public class LoginView extends Pane {
 
         Label lblTitle = new Label("Quản lý thư viện");
         lblTitle.setLayoutX(849);
-        lblTitle.setLayoutY(136);
+        lblTitle.setLayoutY(130);
         lblTitle.setPrefSize(419, 60);
         lblTitle.setAlignment(Pos.CENTER);
         lblTitle.setStyle(
@@ -106,7 +115,7 @@ public class LoginView extends Pane {
 
         Label lblSubtitle = new Label("Chào mừng bạn đã quay trở lại !");
         lblSubtitle.setLayoutX(875);
-        lblSubtitle.setLayoutY(208);
+        lblSubtitle.setLayoutY(196);
         lblSubtitle.setPrefSize(366, 28);
         lblSubtitle.setAlignment(Pos.CENTER);
         lblSubtitle.setStyle(
@@ -114,6 +123,28 @@ public class LoginView extends Pane {
                         "-fx-font-size: 20px;" +
                         "-fx-text-fill: #706C6C;");
 
+        // --- Ô CHỌN VAI TRÒ ---
+        Label lblRole = new Label("Đăng nhập với tư cách");
+        lblRole.setLayoutX(780);
+        lblRole.setLayoutY(246);
+        lblRole.setStyle(
+                "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
+                        "-fx-font-size: 18px;" +
+                        "-fx-text-fill: #2159B9;");
+
+        ComboBox<String> cboRole = new ComboBox<>();
+        cboRole.getItems().addAll("Admin", "Khách hàng");
+        cboRole.setValue("Khách hàng"); // Mặc định chọn Khách hàng
+        cboRole.setLayoutX(1000);
+        cboRole.setLayoutY(238);
+        cboRole.setPrefSize(336, 42);
+        cboRole.setStyle(
+                "-fx-background-color: #D9D9D9;" +
+                        "-fx-background-radius: 12px;" +
+                        "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
+                        "-fx-font-size: 18px;");
+
+        // --- TÀI KHOẢN ---
         Label lblUsername = new Label("Tài khoản");
         lblUsername.setLayoutX(780);
         lblUsername.setLayoutY(307);
@@ -134,7 +165,7 @@ public class LoginView extends Pane {
         txtUsername.setPromptText("Hãy nhập tài khoản");
         txtUsername.setLayoutX(780);
         txtUsername.setLayoutY(352);
-        txtUsername.setPrefSize(547, 61.5);
+        txtUsername.setPrefSize(556, 61.5);
         txtUsername.setPadding(new Insets(0, 20, 0, 24));
         txtUsername.setStyle(
                 "-fx-background-color: #D9D9D9;" +
@@ -144,6 +175,7 @@ public class LoginView extends Pane {
                         "-fx-text-fill: #1E1E1E;" +
                         "-fx-prompt-text-fill: #4E4A4A;");
 
+        // --- MẬT KHẨU ---
         Label lblPassword = new Label("Mật khẩu");
         lblPassword.setLayoutX(780);
         lblPassword.setLayoutY(441);
@@ -164,7 +196,7 @@ public class LoginView extends Pane {
         txtPassword.setPromptText("Hãy nhập mật khẩu");
         txtPassword.setLayoutX(780);
         txtPassword.setLayoutY(480);
-        txtPassword.setPrefSize(547, 61);
+        txtPassword.setPrefSize(556, 61);
         txtPassword.setPadding(new Insets(0, 20, 0, 24));
         txtPassword.setStyle(
                 "-fx-background-color: #D9D9D9;" +
@@ -176,15 +208,19 @@ public class LoginView extends Pane {
 
         Label lblError = new Label("");
         lblError.setLayoutX(780);
-        lblError.setLayoutY(546);
+        lblError.setLayoutY(556);
+        lblError.setPrefWidth(365);
+        lblError.setWrapText(true);
         lblError.setStyle(
                 "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
                         "-fx-font-size: 15px;" +
                         "-fx-text-fill: #E81313;");
 
         Hyperlink linkForgot = new Hyperlink("Quên mật khẩu ?");
-        linkForgot.setLayoutX(1160);
+        linkForgot.setLayoutX(1150);
         linkForgot.setLayoutY(562);
+        linkForgot.setPrefWidth(186);
+        linkForgot.setAlignment(Pos.CENTER_RIGHT);
         linkForgot.setStyle(
                 "-fx-font-family: 'Inter', 'Segoe UI', sans-serif;" +
                         "-fx-font-size: 20px;" +
@@ -204,33 +240,63 @@ public class LoginView extends Pane {
                         "-fx-text-fill: #FFFFFF;" +
                         "-fx-cursor: hand;");
 
-        // SỰ KIỆN ĐĂNG NHẬP -> CHUYỂN SANG GIAO DIỆN TƯƠNG ỨNG
+        // ==================== SỰ KIỆN ĐĂNG NHẬP CÓ CHỌN VAI TRÒ ====================
+        TaiKhoanDAO taiKhoanDAO = new TaiKhoanDAO();
+        KhachHangDAO khachHangDAO = new KhachHangDAO();
+
         btnLogin.setOnAction(e -> {
             String user = txtUsername.getText().trim();
             String pass = txtPassword.getText().trim();
+            String selectedRole = cboRole.getValue();
+            Stage targetStage = (stage != null) ? stage : (Stage) btnLogin.getScene().getWindow();
 
             if (user.isEmpty() || pass.isEmpty()) {
                 lblError.setText("Vui lòng nhập đầy đủ tài khoản và mật khẩu!");
                 return;
             }
 
-            // 1. Tài khoản khách hàng -> mở giao diện khách hàng
-            if (user.equals("khach") && pass.equals("123")) {
-                lblError.setText("");
-                MainKhachView mainView = new MainKhachView();
-                stage.setScene(new Scene(mainView, 1440, 900));
+            // KIỂM TRA ĐỊNH DẠNG MẬT KHẨU CHUNG CHO CẢ ADMIN VÀ KHÁCH HÀNG
+            String passRegex = "^(?=.*[A-Z])(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{8,}$";
+            if (!pass.matches(passRegex)) {
+                lblError.setText("Mật khẩu phải từ 8 ký tự, gồm ít nhất 1 chữ hoa và 1 ký tự đặc biệt!");
                 return;
             }
 
-            // 2. Tài khoản admin -> mở giao diện quản lý chính
-            if (user.equals("admin") && pass.equals("123")) {
-                lblError.setText("");
-                MainView mainView = new MainView();
-                stage.setScene(new Scene(mainView, 1440, 900));
+            if ("Admin".equals(selectedRole)) {
+                // Kiểm tra tài khoản nhân viên / admin trong bảng tai_khoan
+                TaiKhoan tk = taiKhoanDAO.dangNhap(user, pass);
+                if (tk != null) {
+                    lblError.setText("");
+                    SessionManager.setCurrentTaiKhoan(tk);
+                    MainView mainView = new MainView();
+                    targetStage.setTitle("Hệ Thống Quản Lý Thư Viện - " + tk.getHoTen() + " (" + tk.getVaiTro() + ")");
+                    targetStage.setScene(new Scene(mainView, 1440, 900));
+                    return;
+                }
             } else {
-                lblError.setText("Sai tài khoản hoặc mật khẩu!");
-                System.out.println("Sai tài khoản hoặc mật khẩu!");
+                // Kiểm tra tài khoản khách hàng trong bảng khach_hang
+                KhachHang kh = khachHangDAO.dangNhap(user, pass);
+                if (kh != null) {
+                    lblError.setText("");
+                    SessionManager.setCurrentKhachHang(kh);
+                    MainKhachView khView = new MainKhachView();
+                    targetStage.setTitle("Thư Viện - Khách Hàng: " + kh.getHoTen());
+                    targetStage.setScene(new Scene(khView, 1440, 900));
+                    return;
+                }
             }
+
+            lblError.setText("Sai tài khoản, mật khẩu hoặc vai trò!");
+        });
+
+        txtPassword.setOnAction(e -> btnLogin.fire());
+
+        linkForgot.setOnAction(e -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Quên mật khẩu");
+            alert.setHeaderText(null);
+            alert.setContentText("Vui lòng liên hệ quản trị viên thư viện để cấp lại mật khẩu.");
+            alert.showAndWait();
         });
 
         Label lblNoAccount = new Label("Chưa có tài khoản ?");
@@ -249,9 +315,15 @@ public class LoginView extends Pane {
                         "-fx-font-size: 20px;" +
                         "-fx-text-fill: #2159B9;" +
                         "-fx-border-color: transparent;");
+        linkRegister.setOnAction(e -> {
+            Stage targetStage = (stage != null) ? stage : (Stage) linkRegister.getScene().getWindow();
+            targetStage.setTitle("Hệ Thống Quản Lý Thư Viện - Đăng Ký");
+            targetStage.setScene(new Scene(new RegisterView(targetStage), 1440, 900));
+        });
 
         this.getChildren().addAll(
                 imageContainer, sloganBox, loginCard, lblTitle, lblSubtitle,
+                lblRole, cboRole,
                 lblUsername, lblStarUser, txtUsername, lblPassword, lblStarPass,
                 txtPassword, lblError, linkForgot, btnLogin, lblNoAccount, linkRegister);
     }

@@ -39,11 +39,11 @@ public class ThemSuaPhieuMuonView extends Pane {
     private int[] danhSachSoLuongCon = {10, 20, 10, 15, 10, 30, 15};
 
     public ThemSuaPhieuMuonView() {
-        // BƯỚC 1: Cài đặt kích thước khung nền (Frame 15: 1120 x 817)
+      
         setPrefSize(1120, 817);
         setStyle("-fx-background-color: #FFFFFF;");
 
-        // BƯỚC 2: Tiêu đề và nút trên cùng
+    
         Label chuThuVien = new Label("Thư viện");
         chuThuVien.setLayoutX(48);
         chuThuVien.setLayoutY(18);
@@ -76,7 +76,7 @@ public class ThemSuaPhieuMuonView extends Pane {
         tieuDeChinh.setStyle("-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #000000;");
         getChildren().add(tieuDeChinh);
 
-        // BƯỚC 3: A. Thông tin khách hàng
+      
         Label tieuDeA = new Label("A. Thông tin khách hàng");
         tieuDeA.setLayoutX(85);
         tieuDeA.setLayoutY(200);
@@ -92,7 +92,7 @@ public class ThemSuaPhieuMuonView extends Pane {
         taoNhan("Sđt", 85, 396, false);
         oSdt = taoONhap("0912345678", 265, 396, 230, 48);
 
-        // BƯỚC 4: C. Thời gian mượn
+     
         Label tieuDeC = new Label("C. Thời gian mượn");
         tieuDeC.setLayoutX(680);
         tieuDeC.setLayoutY(200);
@@ -107,7 +107,7 @@ public class ThemSuaPhieuMuonView extends Pane {
         oNgayHenTra = taoONhap("DD/MM/YYYY", 855, 328, 180, 44);
         oNgayHenTra.setAlignment(Pos.CENTER);
 
-        // BƯỚC 5: B. Thông tin sách mượn
+     
         Label tieuDeB = new Label("B. Thông tin sách mượn");
         tieuDeB.setLayoutX(85);
         tieuDeB.setLayoutY(485);
@@ -142,7 +142,7 @@ public class ThemSuaPhieuMuonView extends Pane {
         oSoLuongCon.setAlignment(Pos.CENTER);
         oSoLuongCon.setEditable(false);
 
-        // BƯỚC 6: Nút Huỷ & Tạo phiếu mượn
+ 
         nutHuy = new Button("Huỷ");
         nutHuy.setLayoutX(715);
         nutHuy.setLayoutY(705);
@@ -157,7 +157,7 @@ public class ThemSuaPhieuMuonView extends Pane {
         nutTaoPhieu.setStyle("-fx-background-color: #2952BA; -fx-background-radius: 8; -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF; -fx-cursor: hand;");
         getChildren().add(nutTaoPhieu);
 
-        // BƯỚC 7: Sự kiện tương tác
+    
         hopChonSach.setOnAction(e -> {
             int viTri = hopChonSach.getSelectionModel().getSelectedIndex();
             if (viTri >= 0) {
@@ -206,7 +206,7 @@ public class ThemSuaPhieuMuonView extends Pane {
         return tf;
     }
 
-    // Các hàm kết nối với MainView.java
+ 
     public void setCheDoThemMoi() {
         tieuDeChinh.setText("Tạo phiếu mượn sách");
         nutTaoPhieu.setText("Tạo phiếu mượn");
@@ -231,6 +231,33 @@ public class ThemSuaPhieuMuonView extends Pane {
         if (hanTra != null) oNgayHenTra.setText(hanTra.format(dtf));
     }
 
+    public void setDanhSachSach(List<com.thuvien.model.Sach> dsSach) {
+        if (dsSach == null || dsSach.isEmpty()) return;
+        danhSachMaSach = new String[dsSach.size()];
+        danhSachTenSach = new String[dsSach.size()];
+        danhSachSoLuongCon = new int[dsSach.size()];
+        hopChonSach.getItems().clear();
+        for (int i = 0; i < dsSach.size(); i++) {
+            com.thuvien.model.Sach s = dsSach.get(i);
+            danhSachMaSach[i] = s.getMaSach();
+            danhSachTenSach[i] = s.getTenSach();
+            danhSachSoLuongCon[i] = s.getSoLuongTon();
+            hopChonSach.getItems().add(s.getMaSach());
+        }
+        hopChonSach.setValue(danhSachMaSach[0]);
+        oTimKiemSach.setText(danhSachMaSach[0] + " - " + danhSachTenSach[0]);
+        oSoLuongCon.setText(String.valueOf(danhSachSoLuongCon[0]));
+    }
+
+    public TextField getOMaKH() { return oMaKH; }
+    public TextField getOHoTen() { return oHoTen; }
+    public TextField getOSdt() { return oSdt; }
+    public ComboBox<String> getHopChonSach() { return hopChonSach; }
+    public TextField getOSoLuongMuon() { return oSoLuongMuon; }
+    public TextField getOSoLuongCon() { return oSoLuongCon; }
+    public TextField getONgayMuon() { return oNgayMuon; }
+    public TextField getONgayHenTra() { return oNgayHenTra; }
+    public Button getBtnTaoPhieu() { return nutTaoPhieu; }
     public Button getBtnQuayLai() { return nutQuayLai; }
     public Button getBtnHuy() { return nutHuy; }
 }
